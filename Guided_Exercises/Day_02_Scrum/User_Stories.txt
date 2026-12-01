@@ -1,0 +1,63 @@
+# Day 2 – Activity 2: User Stories for CLI Expense Tracker
+
+## What is a User Story?
+
+A user story is a simple way of explaining what a user expects from an application and why they need that feature.
+
+A common format is:
+
+**As a [user], I want [a feature], so that [a benefit].**
+
+### 1. Add a New Expense
+
+**User Story:**  
+As a user, I want to enter my daily expenses along with the amount, date, category, and a short note so that I can keep track of where my money goes.
+
+**Acceptance Criteria:**
+- The application should allow the user to enter the expense amount.
+- The user should be able to provide a category, date, and description.
+- The application should not accept negative amounts or invalid values.
+- A valid expense should be added to the records.
+
+### 2. View Expense Details
+
+**User Story:**  
+As a user, I want to see the expenses I have entered so that I can easily check my previous spending.
+
+**Acceptance Criteria:**
+- The application should display all the saved expenses.
+- Each record should include its amount, date, category, and description.
+- If no expenses have been added, the application should inform the user that the list is empty.
+
+### 3. Edit an Expense
+
+**User Story:**  
+As a user, I want to make changes to an expense that I have already entered so that I can fix any incorrect information.
+
+**Acceptance Criteria:**
+- The user should be able to choose an expense to edit.
+- The application should allow changes to the expense details.
+- The modified information should be saved correctly.
+- The updated expense should appear when the user views the records.
+
+### 4. Remove an Expense
+
+**User Story:**  
+As a user, I want to remove an expense from my records so that I can get rid of entries that I no longer need or have entered by mistake.
+
+**Acceptance Criteria:**
+- The user should be able to select the expense they want to remove.
+- The application should ask the user to confirm before deleting it.
+- The expense should be removed only if the user confirms.
+- If the user cancels, the expense should remain unchanged.
+
+### 5. Calculate Total Spending
+
+**User Story:**  
+As a user, I want to know the total amount of my recorded expenses so that I can get a clear idea of my overall spending.
+
+**Acceptance Criteria:**
+- The application should add up the amounts of all recorded expenses.
+- The total spending should be displayed clearly.
+- If there are no expenses, the total should be displayed as zero.
+- The total should be updated whenever an expense is added, edited, or removed.
