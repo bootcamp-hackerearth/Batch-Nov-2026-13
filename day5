@@ -1,0 +1,28 @@
+def add(a, b):
+    return a + b
+
+
+def multiply(a, b):
+    return a * b
+
+
+def subtract(a, b):
+    return a - b
+
+
+def divide(a, b):
+    if b == 0:
+        return "Cannot divide by zero"
+    return a / b
+
+
+def total_pay(base_pay, bonus=500):
+    return base_pay + bonus
+
+
+print("Add:", add(10, 5))
+print("Multiply:", multiply(10, 5))
+print("Subtract:", subtract(10, 5))
+print("Divide:", divide(10, 2))
+print("Divide by zero:", divide(10, 0))
+print("Total pay:", total_pay(10000))
