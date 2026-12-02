@@ -1,0 +1,17 @@
+# List (can change, keeps order)
+fruits = ["apple", "banana", "mango"]
+fruits.append("orange")
+print("List:", fruits)
+
+# Tuple (cannot change, keeps order)
+point = (10, 20)
+print("Tuple:", point)
+
+# Set (no duplicates)
+nums = {1, 2, 2, 3}
+print("Set:", nums)
+
+# Dictionary (key: value pairs)
+student = {"name": "Manish", "age": 23}
+student["city"] = "Hyderabad"
+print("Dict:", student)
