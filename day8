@@ -1,0 +1,44 @@
+from functools import wraps
+
+# Closure: an inner function that remembers variables from an outer function even after the outer function finishes running.
+def make_multiplier(factor):
+    # 'factor' is remembered by 'multiply' even after make_multiplier finishes
+    def multiply(value):
+        return value * factor
+
+    return multiply
+
+
+# Decorator: a function that wraps another function to add extra behavior before or after it runs.
+def add_stars(func):
+    # Keeps the original function name and info
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+        # Runs before the normal function
+        print("***")
+        # Calls the normal function
+        result = func(*args, **kwargs)
+        # Runs after the normal function
+        print("***")
+        return result
+
+    return wrapper
+
+
+# Wraps say_hello with add_stars
+@add_stars
+def say_hello(name):
+    # Simple greeting message
+    print(f"Hello, {name}!")
+
+
+if __name__ == "__main__":
+    # Closure example: remembers 2 and 3
+    double = make_multiplier(2)
+    triple = make_multiplier(3)
+
+    print("Double 10:", double(10))
+    print("Triple 10:", triple(10))
+
+    # Decorator example: prints stars before and after greeting
+    say_hello("Nitish")
