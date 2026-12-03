@@ -1,0 +1,25 @@
+class BankAccount:
+    def __init__(self, owner, balance=0):
+        self.owner = owner
+        self.balance = balance
+        self.history = []
+
+    def deposit(self, amount):
+        self.balance += amount
+        self.history.append(f"Deposited {amount}")
+
+    def withdraw(self, amount):
+        if amount > self.balance:
+            raise ValueError("Not enough balance")
+        self.balance -= amount
+        self.history.append(f"Withdrew {amount}")
+
+
+if __name__ == "__main__":
+    acc = BankAccount("Manish", 1000)
+    acc.deposit(500)
+    acc.withdraw(300)
+
+    print("Owner:", acc.owner)
+    print("Balance:", acc.balance)
+    print("History:", acc.history)
