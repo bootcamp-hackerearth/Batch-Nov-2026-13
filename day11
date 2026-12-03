@@ -1,0 +1,32 @@
+class Employee:
+    def __init__(self, name, base_salary):
+        self.name = name
+        self.base_salary = base_salary
+
+    def calculate_salary(self):
+        return self.base_salary
+
+
+class Engineer(Employee):
+    def __init__(self, name, base_salary, bonus):
+        super().__init__(name, base_salary)
+        self.bonus = bonus
+
+    def calculate_salary(self):
+        return self.base_salary + self.bonus
+
+
+class Consultant(Engineer):
+    def __init__(self, name, base_salary, bonus, hourly_rate, hours):
+        super().__init__(name, base_salary, bonus)
+        self.hourly_rate = hourly_rate
+        self.hours = hours
+
+    def calculate_salary(self):
+        extra_pay = self.hourly_rate * self.hours
+        return super().calculate_salary() + extra_pay
+
+
+c = Consultant("Meera", 50000, 5000, 500, 10)
+print(c.calculate_salary())
+print(Consultant.__mro__)
