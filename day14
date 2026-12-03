@@ -1,0 +1,41 @@
+class InvalidAmountError(Exception):
+    pass
+
+
+class InsufficientFundsError(Exception):
+    pass
+
+
+def divide_numbers(a: float, b: float) -> float | None:
+    try:
+        if b == 0:
+            raise InvalidAmountError("Divisor cannot be zero")
+        result = a / b
+    except InvalidAmountError as exc:
+        print("Validation error:", exc)
+        return None
+    else:
+        print("Calculation succeeded")
+        return result
+    finally:
+        print("Finished divide_numbers attempt")
+
+
+def withdraw_amount(balance: float, amount: float) -> float:
+    if amount <= 0:
+        raise InvalidAmountError("Amount must be greater than zero")
+    if amount > balance:
+        raise InsufficientFundsError("Not enough balance")
+    return balance - amount
+
+
+if __name__ == "__main__":
+    print("Divide 10 / 2:", divide_numbers(10.0, 2.0))
+    print("Divide 10 / 0:", divide_numbers(10.0, 0.0))
+
+    try:
+        new_bal = withdraw_amount(500.0, 200.0)
+        print("New balance:", new_bal)
+        withdraw_amount(new_bal, 999.0)
+    except (InvalidAmountError, InsufficientFundsError) as exc:
+        print("Account error:", exc)
