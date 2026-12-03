@@ -1,0 +1,56 @@
+import pytest
+
+
+class InvalidAmountError(Exception):
+    pass
+
+
+class InsufficientFundsError(Exception):
+    pass
+
+
+def divide_numbers(a: float, b: float) -> float | None:
+    try:
+        if b == 0:
+            raise InvalidAmountError("Divisor cannot be zero")
+        result = a / b
+    except InvalidAmountError as exc:
+        print("Validation error:", exc)
+        return None
+    else:
+        print("Calculation succeeded")
+        return result
+    finally:
+        print("Finished divide_numbers attempt")
+
+
+def withdraw_amount(balance: float, amount: float) -> float:
+    if amount <= 0:
+        raise InvalidAmountError("Amount must be greater than zero")
+    if amount > balance:
+        raise InsufficientFundsError("Not enough balance")
+    return balance - amount
+
+
+def test_divide_numbers_valid():
+    assert divide_numbers(10.0, 2.0) == 5.0
+
+
+def test_divide_numbers_by_zero_returns_none():
+    assert divide_numbers(10.0, 0.0) is None
+
+
+def test_withdraw_amount_success():
+    assert withdraw_amount(500.0, 200.0) == 300.0
+
+
+def test_withdraw_amount_invalid_raises():
+    with pytest.raises(InvalidAmountError):
+        withdraw_amount(500.0, 0.0)
+    with pytest.raises(InvalidAmountError):
+        withdraw_amount(500.0, -50.0)
+
+
+def test_withdraw_amount_insufficient_raises():
+    with pytest.raises(InsufficientFundsError):
+        withdraw_amount(200.0, 500.0)
