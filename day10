@@ -1,0 +1,39 @@
+
+from abc import ABC, abstractmethod
+
+
+# 1. Encapsulation
+class Animal(ABC):
+    def __init__(self, name):
+        self.__name = name
+
+    def show_name(self):
+        print("Name:", self.__name)
+
+    # 4. Abstraction
+    @abstractmethod
+    def sound(self):
+        pass
+
+
+# 2. Inheritance
+class Dog(Animal):
+    def sound(self):
+        print("Dog barks")
+
+
+class Cat(Animal):
+    def sound(self):
+        print("Cat meows")
+
+
+# Creating objects
+dog = Dog("Tommy")
+cat = Cat("Kitty")
+
+# Encapsulation
+dog.show_name()
+
+# Polymorphism
+dog.sound()
+cat.sound()
