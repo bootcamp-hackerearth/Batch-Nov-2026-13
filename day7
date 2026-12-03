@@ -1,0 +1,21 @@
+from collections import Counter, defaultdict
+
+scores = [85, 40, 95, 70]
+
+asc_scores = sorted(scores)
+desc_scores = sorted(scores, reverse=True)
+
+print("Ascending:", asc_scores)
+print("Descending:", desc_scores)
+
+orders = [
+    {"item": "PUMP-1", "qty": 10},
+    {"item": "VALVE-2", "qty": 25},
+    {"item": "PUMP-1", "qty": 5},
+]
+
+by_qty_asc = sorted(orders, key=lambda x: x["qty"])
+by_qty_desc = sorted(orders, key=lambda x: x["qty"], reverse=True)
+
+print("Orders low to high qty:", by_qty_asc)
+print("Orders high to low qty:", by_qty_desc)
