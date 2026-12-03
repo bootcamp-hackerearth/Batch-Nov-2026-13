@@ -1,0 +1,22 @@
+
+from itertools import islice
+
+
+def even_numbers(limit):
+    for num in range(0, limit + 1, 2):
+        yield num
+
+
+def fibonacci():
+    a, b = 0, 1
+
+    while True:
+        yield a
+        a, b = b, a + b
+
+
+if __name__ == "__main__":
+
+    print("Even Numbers:", list(even_numbers(10)))
+
+    print("Fibonacci Numbers:", list(islice(fibonacci(), 7)))
