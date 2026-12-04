@@ -1,14 +1,15 @@
 
-# Store bicycle raw materials
+from models import RawMaterial
+
 
 materials = {
-    1: {"name": "Bicycle Frame", "quantity": 20, "price": 1500},
-    2: {"name": "Wheels", "quantity": 40, "price": 800},
-    3: {"name": "Tyres", "quantity": 40, "price": 500},
-    4: {"name": "Handlebar", "quantity": 20, "price": 300},
-    5: {"name": "Seat", "quantity": 20, "price": 400},
-    6: {"name": "Brake Set", "quantity": 20, "price": 600},
-    7: {"name": "Chain", "quantity": 20, "price": 250}
+    1: RawMaterial("Bicycle Frame", 20, 1500),
+    2: RawMaterial("Wheels", 40, 800),
+    3: RawMaterial("Tyres", 40, 500),
+    4: RawMaterial("Handlebar", 20, 300),
+    5: RawMaterial("Seat", 20, 400),
+    6: RawMaterial("Brake Set", 20, 600),
+    7: RawMaterial("Chain", 20, 250)
 }
 
 
@@ -16,12 +17,7 @@ def display_materials():
     print("\n--- AVAILABLE RAW MATERIALS ---")
 
     for material_id, material in materials.items():
-        print(
-            material_id,
-            material["name"],
-            "| Quantity:", material["quantity"],
-            "| Price:", material["price"]
-        )
+        print(material_id, material)
 
 
 def add_material():
@@ -31,10 +27,6 @@ def add_material():
 
     new_id = max(materials.keys()) + 1
 
-    materials[new_id] = {
-        "name": name,
-        "quantity": quantity,
-        "price": price
-    }
+    materials[new_id] = RawMaterial(name, quantity, price)
 
     print("Material added successfully!")

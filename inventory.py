@@ -8,9 +8,9 @@ def display_inventory():
     for material_id, material in materials.items():
         print(
             material_id,
-            material["name"],
+            material.name,
             "| Available Stock:",
-            material["quantity"]
+            material.get_quantity()
         )
 
 
@@ -30,7 +30,7 @@ def update_stock():
             print("Quantity must be greater than zero!")
             return
 
-        materials[material_id]["quantity"] += quantity
+        materials[material_id].add_stock(quantity)
 
         print("Stock updated successfully!")
 

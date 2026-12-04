@@ -1,3 +1,4 @@
+
 from products import products, display_products
 
 
@@ -6,11 +7,11 @@ def test_products_are_available():
 
 
 def test_mountain_bicycle_exists():
-    assert products[1]["name"] == "Mountain Bicycle"
+    assert products[1].name == "Mountain Bicycle"
 
 
 def test_mountain_bicycle_price():
-    assert products[1]["price"] == 12000
+    assert products[1].price == 12000
 
 
 def test_display_products(capsys):

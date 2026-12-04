@@ -7,9 +7,8 @@ from products import products
 def calculate_requirements():
     print("\n--- MATERIAL REQUIREMENTS PLANNING ---")
 
-    # Display available products
     for product_id, product in products.items():
-        print(product_id, ".", product["name"])
+        print(product_id, ".", product.name)
 
     try:
         product_id = int(input("\nSelect Product ID: "))
@@ -24,8 +23,7 @@ def calculate_requirements():
             print("Production quantity must be greater than zero!")
             return
 
-        product_name = products[product_id]["name"]
-
+        product_name = products[product_id].name
         required_materials = bom[product_name]
 
         print("\n--- MATERIAL REQUIREMENTS ---")
@@ -39,8 +37,8 @@ def calculate_requirements():
             available_quantity = 0
 
             for material in materials.values():
-                if material["name"] == material_name:
-                    available_quantity = material["quantity"]
+                if material.name == material_name:
+                    available_quantity = material.get_quantity()
                     break
 
             shortage = total_required - available_quantity
@@ -54,5 +52,6 @@ def calculate_requirements():
             else:
                 print("Shortage: 0")
                 print("Stock is sufficient.")
+
     except ValueError:
         print("Please enter valid numbers.")

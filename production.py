@@ -7,9 +7,8 @@ from products import products
 def plan_production():
     print("\n--- PRODUCTION PLANNING ---")
 
-    # Display available products
     for product_id, product in products.items():
-        print(product_id, ".", product["name"])
+        print(product_id, ".", product.name)
 
     try:
         product_id = int(input("\nSelect Product ID: "))
@@ -24,28 +23,29 @@ def plan_production():
             print("Production quantity must be greater than zero!")
             return
 
-        product_name = products[product_id]["name"]
+        product_name = products[product_id].name
         required_materials = bom[product_name]
 
-        # Check whether enough materials are available
         shortages = {}
 
+        # Step 1: Check all material requirements
         for material_name, required_quantity in required_materials.items():
 
             total_required = required_quantity * quantity
-            available_quantity = 0
 
             for material in materials.values():
-                if material["name"] == material_name:
-                    available_quantity = material["quantity"]
+                if material.name == material_name:
+
+                    available_quantity = material.get_quantity()
+
+                    if total_required > available_quantity:
+                        shortages[material_name] = (
+                            total_required - available_quantity
+                        )
+
                     break
 
-            if total_required > available_quantity:
-                shortages[material_name] = (
-                    total_required - available_quantity
-                )
-
-        # Stop production if materials are insufficient
+        # Step 2: Stop if materials are insufficient
         if shortages:
             print("\nProduction cannot start!")
             print("Insufficient materials:")
@@ -55,14 +55,14 @@ def plan_production():
 
             return
 
-        # Deduct the required materials from inventory
+        # Step 3: Deduct materials after successful checking
         for material_name, required_quantity in required_materials.items():
 
             total_required = required_quantity * quantity
 
             for material in materials.values():
-                if material["name"] == material_name:
-                    material["quantity"] -= total_required
+                if material.name == material_name:
+                    material.deduct_stock(total_required)
                     break
 
         print("\nProduction completed successfully!")
