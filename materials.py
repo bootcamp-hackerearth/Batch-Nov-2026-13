@@ -1,82 +1,89 @@
-materials = {
-    "Wooden Seat": 20,
-    "Wooden Legs": 60,
-    "Screws": 300
-}
+class Material:
+
+    def __init__(self, name, quantity):
+        self.name = name
+        self.__quantity = quantity
+
+    @property
+    def quantity(self):
+        return self.__quantity
+
+    def add_stock(self, quantity):
+        self.__quantity += quantity
+
+    def deduct_stock(self, quantity):
+        self.__quantity -= quantity
 
 
-def view_materials():
-    print("AVAILABLE MATERIALS")
-    print("------------------------------")
+class MaterialManager:
 
-    for material, quantity in materials.items():
-        print(f"{material}: {quantity}")
+    def __init__(self):
+        self.materials = {
+            "Wooden Seat": Material("Wooden Seat", 20),
+            "Wooden Legs": Material("Wooden Legs", 60),
+            "Screws": Material("Screws", 300)
+        }
 
+    def view_materials(self):
+        print("\nAVAILABLE MATERIALS")
+        print("------------------------------")
 
-def add_material():
-    material_name = input("Enter material name: ").strip()
+        for material in self.materials.values():
+            print(material.name, ":", material.quantity)
 
-    if material_name == "":
+    
+def add_material(self):
+    name = input("Enter material name: ").strip()
+
+    if not name:
         print("Material name cannot be empty!")
         return
 
-    if material_name in materials:
-        print("Material already exists!")
-        return
+    try:
+        quantity_input = input("Enter quantity: ").strip()
 
-    quantity_input = input("Enter available quantity: ").strip()
+        if not quantity_input.isdigit():
+            print("Please enter a valid positive number!")
+            return
 
-    if not quantity_input.isdigit():
-        print("Please enter a valid positive number!")
-        return
+        quantity = int(quantity_input)
 
-    materials[material_name] = int(quantity_input)
-    print("Material added successfully!")
+        if quantity == 0:
+            print("Quantity must be greater than zero!")
+            return
 
-
-def update_stock():
-    view_materials()
-
-    material_name = input("\nEnter material name to update: ").strip()
-
-    if material_name not in materials:
-        print("Material not found!")
-        return
-
-    quantity_input = input("Enter received stock quantity: ").strip()
-
-    if not quantity_input.isdigit():
-        print("Please enter a valid positive number!")
-        return
-
-    materials[material_name] += int(quantity_input)
-
-    print("Stock added successfully!")
-    print("New available stock:", materials[material_name])
-
-
-def material_menu():
-    while True:
-        print("MATERIAL MANAGEMENT")
-        print("------------------------------")
-        print("1. View Materials")
-        print("2. Add Material")
-        print("3. Update Stock")
-        print("4. Back")
-
-        choice = input("Enter your choice: ")
-
-        if choice == "1":
-            view_materials()
-
-        elif choice == "2":
-            add_material()
-
-        elif choice == "3":
-            update_stock()
-
-        elif choice == "4":
-            break
-
+        if name in self.materials:
+            self.materials[name].add_stock(quantity)
         else:
-            print("Invalid choice!")
+            self.materials[name] = Material(name, quantity)
+
+        print("Material added successfully!")
+
+    except ValueError:
+        print("Please enter a valid quantity!")
+
+
+    def update_stock(self):
+        self.view_materials()
+
+        name = input("\nEnter material name: ").strip()
+
+        if name not in self.materials:
+            print("Material not found!")
+            return
+
+        try:
+            quantity = int(input("Enter quantity to add: "))
+
+            if quantity <= 0:
+                print("Quantity must be greater than zero!")
+                return
+
+            self.materials[name].add_stock(quantity)
+            print("Stock updated successfully!")
+
+        except ValueError:
+            print("Please enter a valid quantity!")
+
+    def get_material(self, name):
+        return self.materials.get(name)

@@ -1,72 +1,82 @@
-from materials import materials
-from products import bill_of_materials
+class MRP:
 
+    def __init__(self, material_manager, product_manager):
+        self.material_manager = material_manager
+        self.product_manager = product_manager
 
-def calculate_material_requirements(production_quantity):
+    def calculate_material_requirements(self, production_quantity):
 
-    print("MATERIAL REQUIREMENTS REPORT")
-    print("==========================================")
-    print("Production Quantity:", production_quantity)
+        product = self.product_manager.get_product("Wooden Chair")
 
-    total_shortage = False
+        print("\nMATERIAL REQUIREMENTS REPORT")
+        print("==========================================")
+        print("Production Quantity:", production_quantity)
 
-    for material, quantity_per_product in bill_of_materials.items():
+        total_shortage = False
 
-        required_quantity = quantity_per_product * production_quantity
-        available_quantity = materials.get(material, 0)
+        for material, quantity_per_product in product.bill_of_materials.items():
 
-        shortage = required_quantity - available_quantity
+            required_quantity = quantity_per_product * production_quantity
 
-        print("Material:", material)
-        print("Required Quantity:", required_quantity)
-        print("Available Quantity:", available_quantity)
+            stock = self.material_manager.get_material(material)
 
-        if shortage > 0:
-            print("Shortage:", shortage)
-            total_shortage = True
+            available_quantity = stock.quantity if stock else 0
 
+            shortage = required_quantity - available_quantity
+
+            print("\nMaterial:", material)
+            print("Required Quantity:", required_quantity)
+            print("Available Quantity:", available_quantity)
+
+            if shortage > 0:
+                print("Shortage:", shortage)
+                total_shortage = True
+            else:
+                print("Shortage: 0")
+                print("Extra Available:", abs(shortage))
+
+        print("==========================================")
+
+        if total_shortage:
+            print("Production Status: INSUFFICIENT MATERIALS")
         else:
-            print("Shortage: 0")
-            print("Extra Available:", abs(shortage))
+            print("Production Status: MATERIALS AVAILABLE")
 
-    print("==========================================")
+    def complete_production(self, production_quantity):
 
-    if total_shortage:
-        print("Production Status: INSUFFICIENT MATERIALS")
-    else:
-        print("Production Status: MATERIALS AVAILABLE")
+        product = self.product_manager.get_product("Wooden Chair")
 
+        print("\nPRODUCTION COMPLETION")
+        print("==========================================")
 
-def complete_production(production_quantity):
+        # Check all materials before deduction
+        for material, quantity_per_product in product.bill_of_materials.items():
 
-    print("PRODUCTION COMPLETION")
-    print("==========================================")
+            required_quantity = quantity_per_product * production_quantity
 
-    # Check material availability
-    for material, quantity_per_product in bill_of_materials.items():
+            stock = self.material_manager.get_material(material)
 
-        required_quantity = quantity_per_product * production_quantity
-        available_quantity = materials.get(material, 0)
+            available_quantity = stock.quantity if stock else 0
 
-        if available_quantity < required_quantity:
+            if required_quantity > available_quantity:
+                print("Production cannot be completed!")
+                print("Insufficient material:", material)
+                print("Required:", required_quantity)
+                print("Available:", available_quantity)
+                return
 
-            print("Production cannot be completed!")
-            print("Insufficient material:", material)
-            print("Required:", required_quantity)
-            print("Available:", available_quantity)
-            return
+        for material, quantity_per_product in product.bill_of_materials.items():
 
-    
-    for material, quantity_per_product in bill_of_materials.items():
+            used_quantity = quantity_per_product * production_quantity
 
-        used_quantity = quantity_per_product * production_quantity
-        materials[material] -= used_quantity
+            stock = self.material_manager.get_material(material)
 
-    print("Production completed successfully!")
-    print("Produced Quantity:", production_quantity)
+            stock.deduct_stock(used_quantity)
 
-    print("UPDATED MATERIAL STOCK")
-    print("------------------------------")
+        print("Production completed successfully!")
+        print("Produced Quantity:", production_quantity)
 
-    for material, quantity in materials.items():
-        print(material, ":", quantity)
+        print("\nUPDATED MATERIAL STOCK")
+        print("------------------------------")
+
+        self.material_manager.view_materials()
