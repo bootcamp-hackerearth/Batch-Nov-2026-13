@@ -1,0 +1,4 @@
+Python is a programming language.
+Generators save memory.
+Files can be read line by line.
+This is a sample large file.
