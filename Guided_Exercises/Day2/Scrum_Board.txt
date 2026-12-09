@@ -1,0 +1,67 @@
+# DAY 02 – SCRUM BOARD
+
+## OBJECTIVE
+To understand Scrum roles, events and task management using a Scrum board.
+
+## 1. SCRUM ROLES
+
+**Product Owner:**
+Defines product requirements and prioritizes the product backlog.
+
+**Scrum Master:**
+Facilitates Scrum activities and helps remove obstacles.
+
+**Developers:**
+Work together to develop and deliver the product increment.
+
+## 2. SCRUM EVENTS
+
+- **Sprint:** A fixed-length period in which work is completed.
+- **Sprint Planning:** Team decides what work to complete during the sprint.
+- **Daily Scrum:** Short daily meeting to discuss progress and blockers.
+- **Sprint Review:** Demonstrate completed work and collect feedback.
+- **Sprint Retrospective:** Discuss improvements for the next sprint.
+
+## 3. SCRUM BOARD – CLI EXPENSE TRACKER
+
+Create the following columns in GitHub Projects:
+
+1. **Backlog:** Tasks waiting to be started.
+2. **To Do:** Tasks selected for upcoming work.
+3. **Doing:** Tasks currently in progress.
+4. **Done:** Completed tasks.
+
+## 4. TASKS TO ADD TO THE BOARD
+
+- User Story 1 – Add Expense
+- User Story 2 – View Expenses
+- User Story 3 – Update Expense
+- User Story 4 – Delete Expense
+- User Story 5 – View Total Expenses
+
+Initially, add all five stories to the Backlog column. Move them between columns as work progresses.
+
+## 5. MOCK DAILY STAND-UP
+
+**Yesterday:** Reviewed Scrum concepts and prepared user stories.
+
+**Today:** Create the Scrum board and organize the five user stories.
+
+**Blockers:** No blockers.
+
+## 6. SPRINT RETROSPECTIVE
+
+**What went well?**
+- Understood Scrum roles and responsibilities.
+- Prepared five user stories with acceptance criteria.
+
+**What can be improved?**
+- Improve task prioritization.
+- Practice managing tasks using GitHub Projects.
+
+## 7. LEARNING OUTCOMES
+
+- Understood Scrum roles and events.
+- Practised writing and organizing user stories.
+- Learned how to create and manage a Scrum board.
+- Understood daily stand-ups and sprint retrospectives.

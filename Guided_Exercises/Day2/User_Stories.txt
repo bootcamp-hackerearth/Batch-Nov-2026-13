@@ -1,0 +1,56 @@
+# DAY 02 – USER STORIES
+
+## OBJECTIVE
+To understand how to write user stories with acceptance criteria using Agile principles.
+
+## PROJECT: CLI EXPENSE TRACKER
+
+### USER STORY 1 – ADD EXPENSE
+As a user, I want to add an expense with amount, category and description so that I can record my spending.
+
+**Acceptance Criteria:**
+- User should enter a valid expense amount.
+- User should select or enter an expense category.
+- User should provide an expense description.
+- The expense should be saved successfully.
+- Invalid or negative amounts should be rejected.
+
+### USER STORY 2 – VIEW EXPENSES
+As a user, I want to view all my expenses so that I can track my spending history.
+
+**Acceptance Criteria:**
+- Display all saved expenses.
+- Show amount, category and description.
+- Display a message when no expenses are available.
+
+### USER STORY 3 – UPDATE EXPENSE
+As a user, I want to update an existing expense so that I can correct incorrect information.
+
+**Acceptance Criteria:**
+- User should identify the expense to update.
+- Allow modification of amount, category and description.
+- Save the updated information.
+- Display an error if the expense does not exist.
+
+### USER STORY 4 – DELETE EXPENSE
+As a user, I want to delete an expense so that I can remove incorrect or unwanted records.
+
+**Acceptance Criteria:**
+- User should select an existing expense.
+- Ask for confirmation before deletion.
+- Remove the selected expense after confirmation.
+- Display a message if the expense is not found.
+
+### USER STORY 5 – VIEW TOTAL EXPENSES
+As a user, I want to calculate my total expenses so that I can understand how much money I have spent.
+
+**Acceptance Criteria:**
+- Calculate the sum of all saved expenses.
+- Display the total expense amount.
+- Display zero when there are no expenses.
+- Update the total whenever an expense is added or deleted.
+
+## LEARNING OUTCOMES
+- Learned to write user stories using the As a / I want / So that format.
+- Understood acceptance criteria.
+- Identified functional requirements for an expense tracker.
