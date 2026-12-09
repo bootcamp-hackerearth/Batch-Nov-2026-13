@@ -1,0 +1,21 @@
+# Day 2 – Activity 3: Scrum Board
+
+## Project: CLI Expense Tracker
+
+### Backlog
+- Add an option to search expenses by category.
+- Generate a monthly expense summary.
+
+### To Do
+- Add a new expense.
+- View all recorded expenses.
+
+### Doing
+- Update an existing expense.
+
+### Done
+- Delete an expense.
+- Calculate total expenses.
+
+## Purpose
+This board helps the team organise the project work and understand the current status of each task. Tasks can be moved between columns as the work progresses.
