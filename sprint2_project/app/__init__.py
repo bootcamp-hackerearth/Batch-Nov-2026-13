@@ -1,3 +1,4 @@
+
 from flask import Flask
 from flask_sqlalchemy import SQLAlchemy
 
@@ -14,5 +15,14 @@ def create_app():
     # Register Items API
     from app.routes.items import items_bp
     app.register_blueprint(items_bp)
+
+    # Register BOM API
+    from app.routes.bom import bom_bp
+    app.register_blueprint(bom_bp)
+    
+    # Register MPS API
+    from app.routes.mps import mps_bp
+    app.register_blueprint(mps_bp)
+ 
 
     return app

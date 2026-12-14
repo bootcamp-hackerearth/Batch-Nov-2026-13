@@ -148,3 +148,45 @@ Verified all six project tables:
 - Verified the complete test suite.
 
 **Test result:** 32 passed.
+
+
+
+## Day 20 – BOM Replacement and MPS CSV Import
+
+### 1. BOM API
+Implemented `PUT /api/v1/bom/<parent_item>/lines`.
+
+Features:
+- Replaces BOM lines for a parent item.
+- Validates child items, quantities, and scrap percentages.
+- Detects circular BOM relationships.
+- Recomputes item low-level codes.
+- Returns HTTP 422 for cycles and invalid scrap percentages.
+
+### 2. MPS CSV Import API
+Implemented `POST /api/v1/mps/import`.
+
+Features:
+- Accepts CSV file uploads.
+- Validates required CSV headers:
+  - item_id
+  - week_start
+  - quantity
+  - source
+- Imports valid MPS records.
+- Counts rejected rows.
+- Returns HTTP 400 for invalid CSV headers.
+
+### 3. Testing
+
+Added:
+- `tests/test_bom_api.py`
+- `tests/test_mps_api.py`
+
+Complete test suite:
+
+```bash
+pytest -v
+```
+
+**Result: 40 tests passed, 0 failed.**
