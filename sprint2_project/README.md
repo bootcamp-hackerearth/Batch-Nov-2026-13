@@ -51,3 +51,31 @@ Stores Bill of Materials information, including:
 
 ## Test Results
 11 automated tests passed for model structure, primary keys, foreign keys, and check constraints.
+
+## Day 17 – MPSLine and Inventory Models
+
+Implemented two additional SQLAlchemy models:
+
+### MPSLine
+- Stores weekly production plans.
+- Uses `mps_line_id` as the primary key.
+- References the Item table through `item_id`.
+- Stores week start date, planned quantity, and source.
+
+### Inventory
+- Stores current stock information.
+- Uses `item_id` as its primary key and foreign key.
+- Stores on-hand quantity.
+- Stores scheduled receipts using MySQL JSON.
+- Stores inventory timestamp.
+
+### Database
+Created and verified the following MySQL tables:
+- item
+- bom_line
+- mps_line
+- inventory
+
+### Testing
+- 19 pytest tests passed.
+- Python to MySQL connection verified.

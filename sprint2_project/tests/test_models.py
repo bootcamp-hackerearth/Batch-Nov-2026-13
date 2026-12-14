@@ -114,3 +114,66 @@ def test_bom_has_scrap_constraint():
     }
 
     assert "chk_bom_scrap" in constraints
+    
+from app.models import MPSLine, Inventory
+
+
+def test_mps_line_table_name():
+    assert MPSLine.__tablename__ == "mps_line"
+
+
+def test_mps_line_columns():
+    columns = MPSLine.__table__.columns.keys()
+
+    assert "mps_line_id" in columns
+    assert "item_id" in columns
+    assert "week_start" in columns
+    assert "quantity" in columns
+    assert "source" in columns
+
+
+def test_mps_line_primary_key():
+    primary_keys = [
+        column.name
+        for column in MPSLine.__table__.primary_key.columns
+    ]
+
+    assert primary_keys == ["mps_line_id"]
+
+
+def test_mps_line_foreign_key():
+    foreign_keys = list(
+        MPSLine.__table__.c.item_id.foreign_keys
+    )
+
+    assert foreign_keys[0].target_fullname == "item.item_id"
+
+
+def test_inventory_table_name():
+    assert Inventory.__tablename__ == "inventory"
+
+
+def test_inventory_columns():
+    columns = Inventory.__table__.columns.keys()
+
+    assert "item_id" in columns
+    assert "on_hand" in columns
+    assert "scheduled_receipts" in columns
+    assert "as_of" in columns
+
+
+def test_inventory_primary_key():
+    primary_keys = [
+        column.name
+        for column in Inventory.__table__.primary_key.columns
+    ]
+
+    assert primary_keys == ["item_id"]
+
+
+def test_inventory_foreign_key():
+    foreign_keys = list(
+        Inventory.__table__.c.item_id.foreign_keys
+    )
+
+    assert foreign_keys[0].target_fullname == "item.item_id"
