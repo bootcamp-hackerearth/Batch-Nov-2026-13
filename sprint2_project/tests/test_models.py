@@ -239,3 +239,25 @@ def test_requirement_foreign_keys():
     }
     assert "mrp_run.run_id" in foreign_keys
     assert "item.item_id" in foreign_keys
+
+from datetime import date
+import uuid
+
+from app.models import MRPException, MRPRun
+
+
+def test_exception_model_tablename():
+    assert MRPException.__tablename__ == "exception"
+
+
+def test_exception_model_columns():
+    columns = MRPException.__table__.columns
+
+    assert "exception_id" in columns
+    assert "run_id" in columns
+    assert "item_id" in columns
+    assert "week_start" in columns
+    assert "type" in columns
+    assert "quantity" in columns
+    assert "earliest_parent" in columns
+    assert "message" in columns

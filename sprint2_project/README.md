@@ -127,3 +127,24 @@ Verified all six project tables:
 6. `requirement`
 
 **Status:** Day 18 model implementation and MySQL table creation completed successfully.
+
+## Day 19 – Exception Model and Items API
+
+### 1. Exception Model
+- Created the `MRPException` SQLAlchemy model.
+- Added the `exception` MySQL table.
+- Added a foreign key from `run_id` to `mrp_run.run_id`.
+- Added a CHECK constraint for exception types: `shortage` and `past_due`.
+
+### 2. Items API
+- Implemented `PUT /api/v1/items/<item_id>`.
+- Supports creating a new item and updating an existing item.
+- Validates `lot_size_rule` (`L4L`, `FOQ`, `POQ`).
+- Validates `lead_time_days` (0–365).
+- Returns HTTP 422 for invalid values.
+
+### 3. Testing
+- Added API tests for item creation, updating, and validation errors.
+- Verified the complete test suite.
+
+**Test result:** 32 passed.

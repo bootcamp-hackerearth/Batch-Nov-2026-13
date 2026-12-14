@@ -5,6 +5,7 @@ from app.models.mps_line import MPSLine
 from app.models.inventory import Inventory
 from app.models.mrp_run import MRPRun
 from app.models.requirement import Requirement
+from app.models.exception import MRPException
 
 __all__ = [
     "Item",
@@ -13,4 +14,5 @@ __all__ = [
     "Inventory",
     "MRPRun",
     "Requirement",
+    "MRPException",
 ]

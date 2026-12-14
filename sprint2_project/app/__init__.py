@@ -1,4 +1,3 @@
-
 from flask import Flask
 from flask_sqlalchemy import SQLAlchemy
 
@@ -11,5 +10,9 @@ def create_app():
     app.config.from_object("app.config.Config")
 
     db.init_app(app)
+
+    # Register Items API
+    from app.routes.items import items_bp
+    app.register_blueprint(items_bp)
 
     return app
