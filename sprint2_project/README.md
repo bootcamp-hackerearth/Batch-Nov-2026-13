@@ -79,3 +79,51 @@ Created and verified the following MySQL tables:
 ### Testing
 - 19 pytest tests passed.
 - Python to MySQL connection verified.
+
+## Day 18 – MRP Run and Requirement Models
+
+### Completed Tasks
+
+- Created the `MRPRun` SQLAlchemy model.
+- Created the `Requirement` SQLAlchemy model.
+- Registered both models in `app/models/__init__.py`.
+- Created the `mrp_run` table in MySQL.
+- Created the `requirement` table in MySQL.
+- Added primary key, composite primary key, foreign key, and CHECK constraints.
+
+### Database Tables
+
+**mrp_run**
+- Primary key: `run_id`
+- Stores MRP execution mode, planning horizon, timestamps, and status.
+- CHECK constraints validate mode, status, and planning horizon.
+
+**requirement**
+- Composite primary key: `run_id`, `item_id`, `week_start`
+- Foreign keys reference `mrp_run` and `item`.
+- Stores gross requirements, scheduled receipts, projected stock, net requirements, planned receipts, and release week.
+
+### Testing
+
+- Total tests: 26
+- Passed: 26
+- Failed: 0
+
+Command used:
+
+```bash
+pytest -v
+```
+
+### MySQL Verification
+
+Verified all six project tables:
+
+1. `item`
+2. `bom_line`
+3. `mps_line`
+4. `inventory`
+5. `mrp_run`
+6. `requirement`
+
+**Status:** Day 18 model implementation and MySQL table creation completed successfully.
