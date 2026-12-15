@@ -190,3 +190,60 @@ pytest -v
 ```
 
 **Result: 40 tests passed, 0 failed.**
+
+## Day 21 – MRP Run API and Database Migrations
+
+### 1. Flask-Migrate Integration
+- Installed and configured Flask-Migrate.
+- Initialized the migrations directory.
+- Generated the initial migration for all seven MRP database tables.
+- Established the existing `mrp_db` schema as the migration baseline.
+
+### 2. MRP Run API
+Implemented `POST /api/v1/mrp/runs`.
+
+Features:
+- Starts an MRP calculation.
+- Supports `full` and `net_change` modes.
+- Validates the planning horizon.
+- Prevents a new run when another run is already running.
+- Tracks run status.
+
+### 3. Planned Orders API
+Implemented `GET /api/v1/mrp/runs/<run_id>/planned-orders`.
+
+Features:
+- Retrieves planned requirements for an MRP run.
+- Supports optional filtering by `item_id`.
+- Returns 404 for an unknown run.
+
+### 4. Exceptions API
+Implemented `GET /api/v1/mrp/runs/<run_id>/exceptions`.
+
+Features:
+- Retrieves exceptions associated with an MRP run.
+- Returns 404 for an unknown run.
+
+### 5. MRP Run Diff API
+Implemented `GET /api/v1/mrp/runs/<run_id>/diff?against=<run_id>`.
+
+Features:
+- Compares two MRP runs.
+- Identifies added, removed, and changed requirement records.
+- Verified reproducibility by comparing two runs with identical inputs.
+
+### 6. Testing
+
+Complete test suite:
+
+```bash
+pytest -v
+```
+
+**Result: 52 tests passed, 0 failed.**
+
+Three non-blocking `datetime.utcnow()` deprecation warnings remain.
+
+### Status
+Day 21 API implementation, migration setup, and automated testing completed. SQL aggregates and remaining acceptance-test coverage are subject to verification.
+
