@@ -180,3 +180,18 @@ def test_get_planned_orders_filter_by_item(client):
 
     assert len(data["planned_orders"]) == 1
     assert data["planned_orders"][0]["item_id"] == "ITEM001"
+
+def test_get_exceptions_unknown_run(client):
+    response = client.get(
+        "/api/v1/mrp/runs/unknown-run/exceptions"
+    )
+
+    assert response.status_code == 404
+
+
+def test_get_run_diff_unknown_run(client):
+    response = client.get(
+        "/api/v1/mrp/runs/unknown-run/diff?against=another-unknown-run"
+    )
+
+    assert response.status_code == 404

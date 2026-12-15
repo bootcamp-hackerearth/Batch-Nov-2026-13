@@ -247,3 +247,32 @@ Three non-blocking `datetime.utcnow()` deprecation warnings remain.
 ### Status
 Day 21 API implementation, migration setup, and automated testing completed. SQL aggregates and remaining acceptance-test coverage are subject to verification.
 
+
+## Day 22 – SQL JOINs and MRP Run APIs
+
+### MRP Project Tasks
+
+Implemented and verified the following APIs:
+
+1. `GET /api/v1/mrp/runs/{run_id}/exceptions`
+   - Retrieves shortages and past-due exceptions for an MRP run.
+   - Returns 404 if the MRP run does not exist.
+
+2. `GET /api/v1/mrp/runs/{run_id}/diff?against={run_id}`
+   - Compares requirements between two MRP runs.
+   - Returns added, removed, and changed records.
+   - Returns 404 if either MRP run does not exist.
+
+### Verification
+
+- Successfully created MRP runs.
+- Verified the Exceptions API.
+- Verified the Diff API using two valid runs.
+- Verified 404 responses for unknown runs.
+- Full automated test suite: **54 passed**.
+
+### Test Coverage
+
+Added tests:
+- `test_get_exceptions_unknown_run`
+- `test_get_run_diff_unknown_run`
