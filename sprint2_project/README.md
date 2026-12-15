@@ -276,3 +276,42 @@ Implemented and verified the following APIs:
 Added tests:
 - `test_get_exceptions_unknown_run`
 - `test_get_run_diff_unknown_run`
+
+
+## Day 23 – MRP Acceptance Tests (T-01 to T-04)
+
+### Acceptance Tests Implemented
+
+1. **T-01: BOM Explosion with Scrap**
+   - Verified parent demand of 100.
+   - Component quantity per parent: 2.
+   - Scrap percentage: 5%.
+   - Expected component gross requirement: 210.
+
+2. **T-02: Lot-for-Lot (L4L)**
+   - Verified net requirement of 37.
+   - Planned receipt: 37.
+
+3. **T-03: Fixed Order Quantity (FOQ)**
+   - Verified net requirement of 37.
+   - Fixed order quantity: 50.
+   - Planned receipt: 50.
+
+4. **T-04: Safety Stock**
+   - Gross requirement: 30.
+   - On-hand inventory: 10.
+   - Safety stock: 15.
+   - Net requirement: 35.
+   - Planned receipt: 35.
+   - Projected on-hand: 15.
+
+### Test Verification
+
+- MRP engine tests: 9 passed.
+- Complete project test suite: 58 passed.
+- SQLite test database verified through a safety assertion.
+- MySQL project database protected from test cleanup.
+
+### Result
+
+Acceptance tests T-01 through T-04 passed successfully.

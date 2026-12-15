@@ -1,3 +1,4 @@
+
 import sys
 from pathlib import Path
 
@@ -13,15 +14,21 @@ if str(PROJECT_ROOT) not in sys.path:
 def app():
     from app import create_app, db
 
-    application = create_app()
-    application.config.update({
+    # Configure SQLite before SQLAlchemy initializes.
+    application = create_app({
         "TESTING": True,
         "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:",
     })
 
     with application.app_context():
+
+        # Safety check: tests must NEVER use MySQL.
+        assert db.engine.url.get_backend_name() == "sqlite"
+
         db.create_all()
+
         yield application
+
         db.session.remove()
         db.drop_all()
 
