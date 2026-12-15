@@ -12,10 +12,8 @@ def create_app(config_class=DevelopmentConfig):
 
     app.config.from_object(config_class)
 
-    # Initialize database
     db.init_app(app)
 
-    # Enable CORS for frontend running on port 5001
     CORS(
         app,
         resources={
@@ -25,12 +23,22 @@ def create_app(config_class=DevelopmentConfig):
         }
     )
 
-    # Register blueprints
+    # Student API
     from app.routes.student_routes import student_bp
-
     app.register_blueprint(student_bp)
 
-    # Register JSON error handlers
+    # Item API
+    from routes.item_routes import item_bp
+    app.register_blueprint(item_bp)
+
+    # BOM API
+    from routes.bom_routes import bom_bp
+    app.register_blueprint(bom_bp)
+
+    # MPS API
+    from routes.mps_routes import mps_bp
+    app.register_blueprint(mps_bp)
+
     register_error_handlers(app)
 
     return app
