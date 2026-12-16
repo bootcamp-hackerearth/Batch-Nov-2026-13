@@ -1,118 +1,124 @@
 {
   "info": {
-    "_postman_id": "390d3c8e-b59e-4905-bc39-155b71279f8d",
     "name": "MFG-CP-01",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "_exporter_id": "60868491",
-    "_collection_link": "https://go.postman.co/collection/60868491-390d3c8e-b59e-4905-bc39-155b71279f8d?source=collection_link"
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:5000"
+    },
+    {
+      "key": "runId",
+      "value": ""
+    },
+    {
+      "key": "againstRunId",
+      "value": ""
+    }
+  ],
   "item": [
+    {
+      "name": "Create or Update Item",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"description\": \"Finished Product\", \"make_or_buy\": \"make\", \"lot_size_rule\": \"L4L\", \"lead_time_days\": 7, \"foq_qty\": null, \"poq_periods\": null, \"safety_stock\": 10, \"moq\": 1, \"unit_cost\": 100}"
+        },
+        "url": "{{baseUrl}}/api/v1/items/FG-001"
+      }
+    },
+    {
+      "name": "Replace BOM Lines",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "[{\"child_item\": \"COMP-001\", \"qty_per\": 2, \"scrap_pct\": 5, \"operation_seq\": 1, \"effective_from\": \"2026-01-01\", \"effective_to\": null}]"
+        },
+        "url": "{{baseUrl}}/api/v1/bom/FG-001/lines"
+      }
+    },
+    {
+      "name": "Import MPS CSV",
+      "request": {
+        "method": "POST",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": ""
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/api/v1/mps/import"
+      }
+    },
+    {
+      "name": "Start MRP Run",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "if (pm.response.code === 202 || pm.response.code === 200) {",
+              "  const body = pm.response.json();",
+              "  if (body.run_id) pm.collectionVariables.set('runId', body.run_id);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"mode\": \"full\",\n  \"horizon_weeks\": 26\n}"
+        },
+        "url": "{{baseUrl}}/api/v1/mrp/runs"
+      }
+    },
     {
       "name": "Get Planned Orders",
       "request": {
         "method": "GET",
-        "header": [],
-        "body": {
-          "mode": "raw",
-          "raw": "{\r\n    \"mode\": \"full\",\r\n    \"horizon_weeks\": 26\r\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        },
-        "url": {
-          "raw": "http://127.0.0.1:5000/api/v1/mrp/runs/2eb051ca-caad-484b-9d63-968a665c8bcb/planned-orders",
-          "protocol": "http",
-          "host": [
-            "127",
-            "0",
-            "0",
-            "1"
-          ],
-          "port": "5000",
-          "path": [
-            "api",
-            "v1",
-            "mrp",
-            "runs",
-            "2eb051ca-caad-484b-9d63-968a665c8bcb",
-            "planned-orders"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Start MRP Run – POST",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "http://127.0.0.1:5000/api/v1/mrp/runs/01ca1519-0767-4189-a73e-e473b825887a/exceptions",
-          "protocol": "http",
-          "host": [
-            "127",
-            "0",
-            "0",
-            "1"
-          ],
-          "port": "5000",
-          "path": [
-            "api",
-            "v1",
-            "mrp",
-            "runs",
-            "01ca1519-0767-4189-a73e-e473b825887a",
-            "exceptions"
-          ]
-        }
-      },
-      "response": []
+        "url": "{{baseUrl}}/api/v1/mrp/runs/{{runId}}/planned-orders"
+      }
     },
     {
       "name": "Get MRP Exceptions",
       "request": {
         "method": "GET",
-        "header": [],
-        "url": {
-          "raw": ""
-        }
-      },
-      "response": []
+        "url": "{{baseUrl}}/api/v1/mrp/runs/{{runId}}/exceptions"
+      }
     },
     {
       "name": "Get MRP Diff",
       "request": {
         "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "http://127.0.0.1:5000/api/v1/mrp/runs/01ca1519-0767-4189-a73e-e473b825887a/diff?against=d85a2454-b6c0-41bd-a810-d740c2f5f966",
-          "protocol": "http",
-          "host": [
-            "127",
-            "0",
-            "0",
-            "1"
-          ],
-          "port": "5000",
-          "path": [
-            "api",
-            "v1",
-            "mrp",
-            "runs",
-            "01ca1519-0767-4189-a73e-e473b825887a",
-            "diff"
-          ],
-          "query": [
-            {
-              "key": "against",
-              "value": "d85a2454-b6c0-41bd-a810-d740c2f5f966"
-            }
-          ]
-        }
-      },
-      "response": []
+        "url": "{{baseUrl}}/api/v1/mrp/runs/{{runId}}/diff?against={{againstRunId}}"
+      }
     }
   ]
 }

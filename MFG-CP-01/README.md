@@ -1,148 +1,86 @@
-﻿# MFG-CP-01 – Material Requirements Planning API
+# MFG-CP-01 – Material Requirements Planning API
 
-## 1. Project Overview
+## 1. Project overview
 
-MFG-CP-01 is a Flask-based Material Requirements Planning (MRP) API.
+Flask REST API for item master maintenance, BOM management, MPS CSV import,
+MRP execution, planned-order retrieval, exception retrieval, and run comparison.
 
-The application supports:
-- Item creation and updates
-- Bill of Materials (BOM) management
-- Master Production Schedule (MPS) CSV import
-- MRP execution
-- Planned order retrieval
-- MRP exception retrieval
-- Comparison of two MRP runs
+## 2. Technology stack
 
-## 2. Technology Stack
+Python, Flask, Flask-SQLAlchemy, Flask-Migrate/Alembic, SQLAlchemy, MySQL,
+PyMySQL, python-dotenv, pytest, and Postman.
 
-- Python
-- Flask
-- SQLAlchemy
-- Flask-Migrate
-- MySQL
-- PyMySQL
-- python-dotenv
-- Postman
-
-## 3. Project Setup
-
-### Prerequisites
-
-- Python installed
-- MySQL Server installed and running
-- Postman installed
-
-### Create and activate virtual environment
+## 3. Setup (Windows PowerShell)
 
 ```powershell
-python -m venv .venv
-.venv\Scripts\Activate.ps1
+py -3.14 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-### Install dependencies
+Create a local `.env` from the template:
 
 ```powershell
-python -m pip install Flask Flask-SQLAlchemy Flask-Migrate PyMySQL python-dotenv
+Copy-Item .env.example .env
+notepad .env
 ```
 
-## 4. Environment Configuration
+Set `DATABASE_URL` to your MySQL connection string and set a strong `SECRET_KEY`.
+URL-encode special characters in the database password (for example, `@` becomes
+`%40`). Never commit or share `.env`.
 
-Create a `.env` file in the project root.
-
-Add the following variables:
-
-```env
-DB_PASSWORD=your_mysql_password
-SECRET_KEY=your_secret_key
-```
-
-Replace the placeholder values with your local configuration.
-
-Do not commit `.env` or expose its secret values.
-
-## 5. Database Configuration
-
-Create the MySQL database:
+Create the database once in MySQL:
 
 ```sql
-CREATE DATABASE mfg_cp_01;
+CREATE DATABASE cp_mrp_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
 
-The application uses the following database configuration:
+## 4. Database migrations
 
-- Database: mfg_cp_01
-- Username: root
-- Host: localhost
-- Port: 3306
-
-The database password is loaded from `.env`.
-
-## 6. Database Migrations
-
-Initialize migrations only if the migrations directory does not already exist:
+The repository already contains a migration history. Do **not** run `flask db init`
+again. Apply migrations with:
 
 ```powershell
-python -m flask --app app db init
+.\.venv\Scripts\python.exe -m flask --app app db upgrade
 ```
 
-Generate a migration when model or schema changes are made:
+To inspect migration state:
 
 ```powershell
-python -m flask --app app db migrate -m "Initial migration"
+.\.venv\Scripts\python.exe -m flask --app app db current
+.\.venv\Scripts\python.exe -m flask --app app db history
 ```
 
-Apply migrations:
+If tables already exist but Alembic reports an inconsistent revision, stop and
+inspect the database before stamping or dropping anything.
+
+## 5. Run the API
 
 ```powershell
-python -m flask --app app db upgrade
+py -3.14 -m flask --app app run --debug
 ```
 
-Check the current migration:
+Base URL: `http://127.0.0.1:5000`
 
-```powershell
-python -m flask --app app db current
-```
+## 6. API endpoints
 
-## 7. Run the Application
-
-```powershell
-python app.py
-```
-
-The Flask development server runs at:
-
-`http://127.0.0.1:5000`
-
-## 8. API Endpoints
-
-All endpoints use the `/api/v1` prefix.
-
-| Method | Endpoint | Description |
+| Method | Endpoint | Purpose |
 |---|---|---|
-| PUT | `/api/v1/items/{item_id}` | Create or update an item |
+| PUT | `/api/v1/items/{item_id}` | Create or update item |
 | PUT | `/api/v1/bom/{parent_item}/lines` | Replace BOM lines |
-| POST | `/api/v1/mps/import` | Import MPS data from CSV |
-| POST | `/api/v1/mrp/runs` | Start an MRP run |
-| GET | `/api/v1/mrp/runs/{run_id}/planned-orders` | Get planned orders |
-| GET | `/api/v1/mrp/runs/{run_id}/exceptions` | Get MRP exceptions |
-| GET | `/api/v1/mrp/runs/{run_id}/diff?against={other_run_id}` | Compare two MRP runs |
+| POST | `/api/v1/mps/import` | Import MPS CSV (`file` form field) |
+| POST | `/api/v1/mrp/runs` | Start full or net-change MRP run |
+| GET | `/api/v1/mrp/runs/{run_id}/planned-orders` | Retrieve planned orders; optional `item_id` |
+| GET | `/api/v1/mrp/runs/{run_id}/exceptions` | Retrieve run exceptions |
+| GET | `/api/v1/mrp/runs/{run_id}/diff?against={run_id}` | Compare requirement rows |
 
-### 8.1 Create or Update Item
-
-Method: `PUT`
-
-Endpoint:
-
-`/api/v1/items/{item_id}`
-
-Example request:
+### Item request example
 
 ```json
 {
   "description": "Finished Product",
   "make_or_buy": "make",
   "lot_size_rule": "L4L",
-  "lead_time": 7,
+  "lead_time_days": 7,
   "foq_qty": null,
   "poq_periods": null,
   "safety_stock": 10,
@@ -151,17 +89,7 @@ Example request:
 }
 ```
 
-Supported lot size rules: `L4L`, `FOQ`, `POQ`.
-
-### 8.2 Replace BOM Lines
-
-Method: `PUT`
-
-Endpoint:
-
-`/api/v1/bom/{parent_item}/lines`
-
-Example request:
+### BOM request example
 
 ```json
 [
@@ -176,33 +104,18 @@ Example request:
 ]
 ```
 
-### 8.3 Import MPS CSV
+### MPS CSV format
 
-Method: `POST`
-
-Endpoint:
-
-`/api/v1/mps/import`
-
-Send a multipart form-data request with the key `file` and attach a CSV file.
-
-Required CSV columns, in this order:
+The exact header order is `item_id,week_start,quantity`. `week_start` must be a Monday.
 
 ```csv
 item_id,week_start,quantity
+FG-001,2026-12-21,100
 ```
 
-The week_start date must be a Monday.
+Upload as multipart form-data using the key `file`.
 
-### 8.4 Start MRP Run
-
-Method: `POST`
-
-Endpoint:
-
-`/api/v1/mrp/runs`
-
-Example request:
+### Start an MRP run
 
 ```json
 {
@@ -211,68 +124,37 @@ Example request:
 }
 ```
 
-Supported modes: `full`, `net_change`.
+Allowed modes: `full`, `net_change`.
 
-The response contains the MRP run details, including the run ID.
+**Implementation note:** Both modes currently execute a deterministic full recalculation.
+A selective net-change run requires persisted input snapshots/change tracking, which is
+not represented by the current schema; it must not be described as selective until that
+data model is added.
 
-### 8.5 Get Planned Orders
-
-Method: `GET`
-
-Endpoint:
-
-`/api/v1/mrp/runs/{run_id}/planned-orders`
-
-Optional query parameter: `item_id`.
-
-### 8.6 Get MRP Exceptions
-
-Method: `GET`
-
-Endpoint:
-
-`/api/v1/mrp/runs/{run_id}/exceptions`
-
-Returns exceptions for the specified MRP run.
-
-### 8.7 Compare MRP Runs
-
-Method: `GET`
-
-Endpoint:
-
-`/api/v1/mrp/runs/{run_id}/diff?against={other_run_id}`
-
-Returns added, removed, and changed requirement records.
-
-## 9. API Testing with Postman
-
-The exported Postman collection is available in:
-
-`MFG-CP-01.postman_collection.json`
-
-To test the APIs:
-
-1. Open Postman.
-2. Import the collection JSON file.
-3. Start the Flask application.
-4. Set the request base URL to `http://127.0.0.1:5000`.
-5. Execute the requests in the collection.
-
-For MRP GET requests, use valid run IDs returned by the MRP run endpoint.
-
-## 10. Testing
-
-Run the project tests using:
+## 7. Tests
 
 ```powershell
-python -m pytest -v
+.\.venv\Scripts\python.exe -m pytest .\tests -v
 ```
 
-## 11. Security Notes
+Acceptance coverage includes:
+- T-01 BOM explosion with scrap
+- T-02 L4L lot sizing
+- T-03 FOQ lot sizing
+- T-04 safety stock
+- T-05 BOM effectivity
+- T-06 shortage and past-due exceptions
+- T-07 BOM cycle detection
+- T-08 deterministic planning output
 
-- Keep `.env` private.
-- Do not commit database passwords or secret keys.
-- Use environment variables for sensitive configuration.
-- Do not share credentials in Postman exports.
+## 8. Postman
 
+Import `MFG-CP-01.postman_collection.json` into Postman. The collection uses a
+`baseUrl` variable set to `http://127.0.0.1:5000`. Run **Start MRP Run** first,
+then use its returned `run_id` in the GET requests.
+
+## 9. Security
+
+Keep `.env` private. The repository includes `.env.example` only. Rotate any
+database password or secret key that has been pasted into a chat, ticket, or
+repository.
