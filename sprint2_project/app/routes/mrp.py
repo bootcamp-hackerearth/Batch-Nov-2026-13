@@ -163,7 +163,7 @@ def get_run_exceptions(run_id):
                     e.week_start.isoformat()
                     if e.week_start else None
                 ),
-                "type": e.type,
+                "type": e.exception_type,
                 "quantity": float(e.quantity),
                 "earliest_parent": e.earliest_parent,
                 "message": e.message,

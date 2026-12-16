@@ -198,11 +198,6 @@ def run_mrp_calculation(run_id, planning_start=None):
         mps_lines = MPSLine.query.all()
         inventories = Inventory.query.all()
 
-        item_map = {
-            item.item_id: item
-            for item in items
-        }
-
         # Initialize weekly gross demand from MPS.
         gross_demand = {
             item.item_id: {
@@ -225,9 +220,7 @@ def run_mrp_calculation(run_id, planning_start=None):
             for inventory in inventories
         }
 
-        # IMPORTANT:
         # Process every parent before its components.
-        # This also handles components shared by multiple parents.
         ordered_items = get_parent_first_order(
             items,
             bom_lines
@@ -271,7 +264,9 @@ def run_mrp_calculation(run_id, planning_start=None):
 
             safety = Decimal(str(item.safety_stock or ZERO))
 
-            # POQ calculation.
+            # -----------------------------------------
+            # POQ calculation
+            # -----------------------------------------
             if item.lot_size_rule == "POQ":
 
                 periods = int(item.poq_periods or 0)
@@ -285,64 +280,68 @@ def run_mrp_calculation(run_id, planning_start=None):
 
                 while index < horizon:
 
-                    available = (
-                        balance + scheduled_by_week[weeks[index]]
-                    )
+                    end = min(index + periods, horizon)
 
-                    net = max(
-                        ZERO,
-                        gross_values[index] + safety - available
-                    )
+                    cumulative_gross = ZERO
+                    cumulative_scheduled = ZERO
+                    group_receipt = ZERO
 
-                    net_values[index] = net
+                    # Calculate the minimum receipt needed
+                    # to cover all weeks in this POQ period.
+                    for current in range(index, end):
 
-                    if net > ZERO:
+                        cumulative_gross += gross_values[current]
 
-                        end = min(index + periods, horizon)
+                        cumulative_scheduled += (
+                            scheduled_by_week[weeks[current]]
+                        )
 
-                        group_net = net
+                        required = max(
+                            ZERO,
+                            cumulative_gross
+                            + safety
+                            - balance
+                            - cumulative_scheduled
+                        )
 
-                        for future in range(index + 1, end):
+                        group_receipt = max(
+                            group_receipt,
+                            required
+                        )
 
-                            future_available = (
-                                balance
-                                + sum(
-                                    scheduled_by_week[weeks[k]]
-                                    for k in range(index, future + 1)
-                                )
-                                - sum(
-                                    gross_values[k]
-                                    for k in range(index, future)
-                                )
-                            )
+                    # Place the grouped receipt in the first week.
+                    planned_values[index] = group_receipt
 
-                            future_net = max(
-                                ZERO,
-                                gross_values[future]
-                                + safety
-                                - future_available
-                            )
+                    # Calculate inventory for every week.
+                    for current in range(index, end):
 
-                            group_net += future_net
+                        week = weeks[current]
 
-                        planned_values[index] = group_net
+                        available = (
+                            balance + scheduled_by_week[week]
+                        )
 
-                    receipt = planned_values[index]
+                        planned = planned_values[current]
 
-                    balance = (
-                        available
-                        + receipt
-                        - gross_values[index]
-                    )
+                        net = max(
+                            ZERO,
+                            gross_values[current] + safety - available
+                        )
 
-                    projected_values[index] = balance
+                        balance = (
+                            available
+                            + planned
+                            - gross_values[current]
+                        )
 
-                    if planned_values[index] > ZERO:
-                        index = min(index + periods, horizon)
-                    else:
-                        index += 1
+                        net_values[current] = net
+                        projected_values[current] = balance
 
-            # L4L and FOQ calculations.
+                    index = end
+
+            # -----------------------------------------
+            # L4L and FOQ calculation
+            # -----------------------------------------
             else:
 
                 for index, week in enumerate(weeks):
@@ -368,7 +367,9 @@ def run_mrp_calculation(run_id, planning_start=None):
                     planned_values[index] = planned
                     projected_values[index] = balance
 
-            # Save weekly requirement rows.
+            # -----------------------------------------
+            # Save weekly requirement rows
+            # -----------------------------------------
             for index, week in enumerate(weeks):
 
                 planned = planned_values[index]
@@ -401,7 +402,9 @@ def run_mrp_calculation(run_id, planning_start=None):
                         "release_week": release_week,
                     }
 
-            # Explode parent planned orders into component demand.
+            # -----------------------------------------
+            # BOM explosion
+            # -----------------------------------------
             child_lines = [
                 line
                 for line in bom_lines

@@ -1,317 +1,190 @@
-# MRP Project – Sprint 2
+# MRP Sprint 2 – Flask API
 
-## Overview
-Material Requirements Planning (MRP) project developed using Python, Flask, MySQL, and SQLAlchemy.
+## 1. Project Description
 
-## Sprint 2 – Day 16
-Implemented the Item Master and Bill of Materials (BOM) database models.
+This project is part of the Material Requirements Planning (MRP) application.
 
-## Technologies
-- Python 3.12
+Sprint 2 focuses on developing a Flask REST API connected to a MySQL database. The API allows users to manage items, Bill of Materials (BOM), Master Production Schedule (MPS), inventory, and MRP runs.
+
+## 2. Technologies Used
+
+- Python
 - Flask
+- MySQL
 - Flask-SQLAlchemy
-- MySQL 8.0
-- PyMySQL
-- pytest
+- Flask-Migrate
+- Python dotenv
+- Postman
+- Pytest
 
-## Database Tables
+## 3. Database Tables
 
-### 1. item
-Stores item master information, including:
-- Item ID and description
-- Make or buy
-- Lot sizing rules
-- Lead time
-- Safety stock
-- Minimum order quantity
-- Unit cost
+The project uses the following seven database tables:
 
-### 2. bom_line
-Stores Bill of Materials information, including:
-- Parent item
-- Child item
-- Quantity per
-- Scrap percentage
-- Operation sequence
-- Effective dates
+1. `item` – Stores item details.
+2. `bom_line` – Stores Bill of Materials components.
+3. `mps_line` – Stores production schedule details.
+4. `inventory` – Stores available inventory.
+5. `mrp_run` – Stores MRP run information.
+6. `requirement` – Stores material requirements.
+7. `exception` – Stores MRP exceptions.
 
-## Project Structure
-- `app/` – Flask application and SQLAlchemy models
-- `tests/` – Automated tests
-- `requirements.txt` – Python dependencies
-- `.env.example` – Sample environment configuration
+## 4. Project Setup
 
-## Setup
+### Step 1: Extract the Project
 
-1. Create and activate a virtual environment.
-2. Install dependencies using `pip install -r requirements.txt`.
-3. Create the MySQL database `mrp_db`.
-4. Configure your local `.env` file using `.env.example`.
-5. Run tests using `pytest -v`.
+Extract the project ZIP file and open the project folder in Command Prompt or VS Code.
 
-## Test Results
-11 automated tests passed for model structure, primary keys, foreign keys, and check constraints.
-
-## Day 17 – MPSLine and Inventory Models
-
-Implemented two additional SQLAlchemy models:
-
-### MPSLine
-- Stores weekly production plans.
-- Uses `mps_line_id` as the primary key.
-- References the Item table through `item_id`.
-- Stores week start date, planned quantity, and source.
-
-### Inventory
-- Stores current stock information.
-- Uses `item_id` as its primary key and foreign key.
-- Stores on-hand quantity.
-- Stores scheduled receipts using MySQL JSON.
-- Stores inventory timestamp.
-
-### Database
-Created and verified the following MySQL tables:
-- item
-- bom_line
-- mps_line
-- inventory
-
-### Testing
-- 19 pytest tests passed.
-- Python to MySQL connection verified.
-
-## Day 18 – MRP Run and Requirement Models
-
-### Completed Tasks
-
-- Created the `MRPRun` SQLAlchemy model.
-- Created the `Requirement` SQLAlchemy model.
-- Registered both models in `app/models/__init__.py`.
-- Created the `mrp_run` table in MySQL.
-- Created the `requirement` table in MySQL.
-- Added primary key, composite primary key, foreign key, and CHECK constraints.
-
-### Database Tables
-
-**mrp_run**
-- Primary key: `run_id`
-- Stores MRP execution mode, planning horizon, timestamps, and status.
-- CHECK constraints validate mode, status, and planning horizon.
-
-**requirement**
-- Composite primary key: `run_id`, `item_id`, `week_start`
-- Foreign keys reference `mrp_run` and `item`.
-- Stores gross requirements, scheduled receipts, projected stock, net requirements, planned receipts, and release week.
-
-### Testing
-
-- Total tests: 26
-- Passed: 26
-- Failed: 0
-
-Command used:
+### Step 2: Create a Virtual Environment
 
 ```bash
-pytest -v
+python -m venv venv
 ```
 
-### MySQL Verification
+### Step 3: Activate the Virtual Environment
 
-Verified all six project tables:
-
-1. `item`
-2. `bom_line`
-3. `mps_line`
-4. `inventory`
-5. `mrp_run`
-6. `requirement`
-
-**Status:** Day 18 model implementation and MySQL table creation completed successfully.
-
-## Day 19 – Exception Model and Items API
-
-### 1. Exception Model
-- Created the `MRPException` SQLAlchemy model.
-- Added the `exception` MySQL table.
-- Added a foreign key from `run_id` to `mrp_run.run_id`.
-- Added a CHECK constraint for exception types: `shortage` and `past_due`.
-
-### 2. Items API
-- Implemented `PUT /api/v1/items/<item_id>`.
-- Supports creating a new item and updating an existing item.
-- Validates `lot_size_rule` (`L4L`, `FOQ`, `POQ`).
-- Validates `lead_time_days` (0–365).
-- Returns HTTP 422 for invalid values.
-
-### 3. Testing
-- Added API tests for item creation, updating, and validation errors.
-- Verified the complete test suite.
-
-**Test result:** 32 passed.
-
-
-
-## Day 20 – BOM Replacement and MPS CSV Import
-
-### 1. BOM API
-Implemented `PUT /api/v1/bom/<parent_item>/lines`.
-
-Features:
-- Replaces BOM lines for a parent item.
-- Validates child items, quantities, and scrap percentages.
-- Detects circular BOM relationships.
-- Recomputes item low-level codes.
-- Returns HTTP 422 for cycles and invalid scrap percentages.
-
-### 2. MPS CSV Import API
-Implemented `POST /api/v1/mps/import`.
-
-Features:
-- Accepts CSV file uploads.
-- Validates required CSV headers:
-  - item_id
-  - week_start
-  - quantity
-  - source
-- Imports valid MPS records.
-- Counts rejected rows.
-- Returns HTTP 400 for invalid CSV headers.
-
-### 3. Testing
-
-Added:
-- `tests/test_bom_api.py`
-- `tests/test_mps_api.py`
-
-Complete test suite:
+For Windows:
 
 ```bash
-pytest -v
+venv\Scripts\activate
 ```
 
-**Result: 40 tests passed, 0 failed.**
-
-## Day 21 – MRP Run API and Database Migrations
-
-### 1. Flask-Migrate Integration
-- Installed and configured Flask-Migrate.
-- Initialized the migrations directory.
-- Generated the initial migration for all seven MRP database tables.
-- Established the existing `mrp_db` schema as the migration baseline.
-
-### 2. MRP Run API
-Implemented `POST /api/v1/mrp/runs`.
-
-Features:
-- Starts an MRP calculation.
-- Supports `full` and `net_change` modes.
-- Validates the planning horizon.
-- Prevents a new run when another run is already running.
-- Tracks run status.
-
-### 3. Planned Orders API
-Implemented `GET /api/v1/mrp/runs/<run_id>/planned-orders`.
-
-Features:
-- Retrieves planned requirements for an MRP run.
-- Supports optional filtering by `item_id`.
-- Returns 404 for an unknown run.
-
-### 4. Exceptions API
-Implemented `GET /api/v1/mrp/runs/<run_id>/exceptions`.
-
-Features:
-- Retrieves exceptions associated with an MRP run.
-- Returns 404 for an unknown run.
-
-### 5. MRP Run Diff API
-Implemented `GET /api/v1/mrp/runs/<run_id>/diff?against=<run_id>`.
-
-Features:
-- Compares two MRP runs.
-- Identifies added, removed, and changed requirement records.
-- Verified reproducibility by comparing two runs with identical inputs.
-
-### 6. Testing
-
-Complete test suite:
+### Step 4: Install Dependencies
 
 ```bash
-pytest -v
+pip install -r requirements.txt
 ```
 
-**Result: 52 tests passed, 0 failed.**
+## 5. MySQL Database Configuration
 
-Three non-blocking `datetime.utcnow()` deprecation warnings remain.
+Create a MySQL database for the MRP project.
 
-### Status
-Day 21 API implementation, migration setup, and automated testing completed. SQL aggregates and remaining acceptance-test coverage are subject to verification.
+Create a `.env` file in the project folder and configure the database connection and secret key.
 
+Example:
 
-## Day 22 – SQL JOINs and MRP Run APIs
+```env
+DATABASE_URL=mysql+pymysql://USERNAME:PASSWORD@localhost/mrp_database
+SECRET_KEY=your-secret-key
+```
 
-### MRP Project Tasks
+Replace `USERNAME` and `PASSWORD` with your own MySQL credentials.
 
-Implemented and verified the following APIs:
+Do not upload your actual database password or secret key to GitHub.
 
-1. `GET /api/v1/mrp/runs/{run_id}/exceptions`
-   - Retrieves shortages and past-due exceptions for an MRP run.
-   - Returns 404 if the MRP run does not exist.
+## 6. Database Migrations
 
-2. `GET /api/v1/mrp/runs/{run_id}/diff?against={run_id}`
-   - Compares requirements between two MRP runs.
-   - Returns added, removed, and changed records.
-   - Returns 404 if either MRP run does not exist.
+The project uses Flask-Migrate to manage database changes.
 
-### Verification
+If migrations have not been initialized, run:
 
-- Successfully created MRP runs.
-- Verified the Exceptions API.
-- Verified the Diff API using two valid runs.
-- Verified 404 responses for unknown runs.
-- Full automated test suite: **54 passed**.
+```bash
+flask db init
+```
 
-### Test Coverage
+Then create and apply migrations:
 
-Added tests:
-- `test_get_exceptions_unknown_run`
-- `test_get_run_diff_unknown_run`
+```bash
+flask db migrate -m "Initial migration"
+flask db upgrade
+```
 
+If a migrations folder already exists, do not initialize it again.
 
-## Day 23 – MRP Acceptance Tests (T-01 to T-04)
+## 7. Running the Application
 
-### Acceptance Tests Implemented
+Activate the virtual environment and start the Flask application.
 
-1. **T-01: BOM Explosion with Scrap**
-   - Verified parent demand of 100.
-   - Component quantity per parent: 2.
-   - Scrap percentage: 5%.
-   - Expected component gross requirement: 210.
+Use the project's configured entry point. For example, if the application starts from `app.py`:
 
-2. **T-02: Lot-for-Lot (L4L)**
-   - Verified net requirement of 37.
-   - Planned receipt: 37.
+```bash
+python app.py
+```
 
-3. **T-03: Fixed Order Quantity (FOQ)**
-   - Verified net requirement of 37.
-   - Fixed order quantity: 50.
-   - Planned receipt: 50.
+The Flask server should start and display its local address in the terminal.
 
-4. **T-04: Safety Stock**
-   - Gross requirement: 30.
-   - On-hand inventory: 10.
-   - Safety stock: 15.
-   - Net requirement: 35.
-   - Planned receipt: 35.
-   - Projected on-hand: 15.
+## 8. API Features
 
-### Test Verification
+The API provides the following main operations:
 
-- MRP engine tests: 9 passed.
-- Complete project test suite: 58 passed.
-- SQLite test database verified through a safety assertion.
-- MySQL project database protected from test cleanup.
+- Create and update item details.
+- Create and update BOM components.
+- Import MPS data from a CSV file.
+- Run Material Requirements Planning.
+- View planned orders.
+- View exceptions.
+- Compare MRP runs.
 
-### Result
+Refer to the project's Flask route definitions and Postman collection for the exact endpoint URLs and request formats.
 
-Acceptance tests T-01 through T-04 passed successfully.
+## 9. API Validation and Error Handling
+
+The API includes validation and error handling for invalid requests.
+
+Expected error cases include:
+
+- `400 Bad Request` – Invalid CSV header.
+- `404 Not Found` – Requested run does not exist.
+- `409 Conflict` – Another MRP run is already running.
+- `422 Unprocessable Entity` – Invalid input values, such as an invalid lot rule, lead time, cycle, or scrap percentage.
+
+## 10. MRP Requirements
+
+The application supports important MRP calculations and validations, including:
+
+- BOM component requirements and scrap percentage.
+- Lot-for-Lot (L4L) planning.
+- Fixed Order Quantity (FOQ) planning.
+- Safety stock calculation.
+- BOM effectivity.
+- Shortage exception handling.
+- Cycle validation.
+- Reproducibility of MRP runs.
+
+## 11. Automated Testing
+
+The project includes automated tests using Pytest.
+
+The acceptance tests cover the main MRP requirements:
+
+- T-01: Scrap BOM explosion.
+- T-02: Lot-for-Lot calculation.
+- T-03: Fixed Order Quantity calculation.
+- T-04: Safety stock.
+- T-05: BOM effectivity.
+- T-06: Shortage exception.
+- T-07: Cycle rejection.
+- T-08: Reproducibility.
+
+Run the tests using:
+
+```bash
+pytest
+```
+
+## 12. Postman Testing
+
+The API can be tested using Postman.
+
+Import the provided Postman collection and execute the requests to test the API operations.
+
+Postman can be used to check:
+
+- Request and response data.
+- API status codes.
+- Input validation.
+- Error handling.
+- MRP run results.
+
+## 13. Security
+
+- Database credentials are stored in the `.env` file.
+- The secret key is configured using environment variables.
+- The `.env` file should not be committed to GitHub.
+- A `.gitignore` file should be used to exclude sensitive files and the virtual environment.
+
+## 14. Conclusion
+
+Sprint 2 develops the backend API for the Material Requirements Planning application using Flask and MySQL.
+
+It provides database management, API endpoints, MRP calculations, input validation, automated testing, and Postman testing. This backend can be used as the foundation for the frontend application in the next sprint.
