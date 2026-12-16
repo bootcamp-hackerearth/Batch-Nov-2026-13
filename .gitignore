@@ -13,3 +13,6 @@ venv/
 .env
 .env.*
 !.env.example
+
+# Project backup ZIP
+MFG-CP-01.zip
