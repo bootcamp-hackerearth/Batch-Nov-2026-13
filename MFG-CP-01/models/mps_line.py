@@ -18,14 +18,15 @@ mps_line = Table(
     Column(
         "item_id",
         String(255),
-        ForeignKey("item.item_id")
+        ForeignKey("item.item_id"),
+        primary_key=True
     ),
 
-    Column("week_start", Date),
+    Column("week_start", Date, primary_key=True),
 
-    Column("quantity", Numeric(12, 2)),
+    Column("quantity", Numeric(12, 2), nullable=False),
 
-    Column("source", String(50)),
+    Column("source", String(50), nullable=False, server_default="forecast"),
 
     CheckConstraint(
         "DAYOFWEEK(week_start) = 2",

@@ -20,13 +20,15 @@ bom_line = Table(
     Column(
         "parent_item",
         String(255),
-        ForeignKey("item.item_id")
+        ForeignKey("item.item_id"),
+        primary_key=True
     ),
 
     Column(
         "child_item",
         String(255),
-        ForeignKey("item.item_id")
+        ForeignKey("item.item_id"),
+        primary_key=True
     ),
 
     Column("qty_per", Numeric(12, 4)),
@@ -35,7 +37,7 @@ bom_line = Table(
 
     Column("operation_seq", Integer),
 
-    Column("effective_from", Date),
+    Column("effective_from", Date, primary_key=True),
 
     Column("effective_to", Date, nullable=True),
 
