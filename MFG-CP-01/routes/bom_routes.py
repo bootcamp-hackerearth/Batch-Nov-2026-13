@@ -1,5 +1,6 @@
 
 from collections import deque
+from datetime import date
 
 from flask import Blueprint, jsonify, request
 from sqlalchemy import delete, insert, select
@@ -79,14 +80,28 @@ def replace_bom_lines(parent_item):
                 "error": "scrap_pct out of range"
             }), 422
 
+        try:
+            effective_from = date.fromisoformat(line.get("effective_from", ""))
+            effective_to_raw = line.get("effective_to")
+            effective_to = (
+                date.fromisoformat(effective_to_raw)
+                if effective_to_raw else None
+            )
+            if effective_to and effective_to < effective_from:
+                raise ValueError
+        except (TypeError, ValueError):
+            return jsonify({
+                "error": "effective_from/effective_to must be valid ISO dates"
+            }), 422
+
         new_lines.append({
             "parent_item": parent_item,
             "child_item": child_item,
             "qty_per": qty_per,
             "scrap_pct": scrap_pct,
             "operation_seq": line.get("operation_seq"),
-            "effective_from": line.get("effective_from"),
-            "effective_to": line.get("effective_to")
+            "effective_from": effective_from,
+            "effective_to": effective_to
         })
 
     # Building BOM dependency graph

@@ -44,6 +44,24 @@ def create_or_update_item(item_id):
             "error": "lead_time out of range"
         }), 422
 
+    make_or_buy = data.get("make_or_buy")
+    if make_or_buy not in ["make", "buy"]:
+        return jsonify({
+            "error": "make_or_buy must be make or buy"
+        }), 422
+
+    if lot_size_rule == "FOQ":
+        try:
+            if float(data.get("foq_qty")) <= 0:
+                raise ValueError
+        except (TypeError, ValueError):
+            return jsonify({"error": "foq_qty must be greater than zero"}), 422
+
+    if lot_size_rule == "POQ":
+        poq_periods = data.get("poq_periods")
+        if isinstance(poq_periods, bool) or not isinstance(poq_periods, int) or poq_periods <= 0:
+            return jsonify({"error": "poq_periods must be a positive integer"}), 422
+
     # Checking whether item already exists
 
     item = db.session.get(Item, item_id)

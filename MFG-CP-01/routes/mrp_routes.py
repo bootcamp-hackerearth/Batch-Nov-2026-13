@@ -66,7 +66,7 @@ def start_mrp_run():
 
     try:
         result = run_mrp(run_id)
-        return jsonify(result), 200
+        return jsonify(result), 202
 
     except Exception:
         return jsonify({

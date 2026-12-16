@@ -70,7 +70,7 @@ def import_mps():
                     "item_id": item_id,
                     "week_start": week_start,
                     "quantity": quantity,
-                    "source": None
+                    "source": "forecast"
                 })
 
                 rows_loaded += 1
