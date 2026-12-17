@@ -1,39 +1,77 @@
-# MRP Sprint 2 – Flask API
+# MRP Sprint 2 – Flask REST API
 
 ## 1. Project Description
 
-This project is part of the Material Requirements Planning (MRP) application.
+This project is part of the Material Requirements Planning (MRP) application, MFG-CP-01.
 
-Sprint 2 focuses on developing a Flask REST API connected to a MySQL database. The API allows users to manage items, Bill of Materials (BOM), Master Production Schedule (MPS), inventory, and MRP runs.
+Sprint 2 focuses on developing a Flask REST API connected to a MySQL database. The application manages item details, Bill of Materials (BOM), Master Production Schedule (MPS), inventory, and Material Requirements Planning (MRP) runs.
+
+The backend provides APIs for managing production data, calculating material requirements, generating planned orders, handling exceptions, and comparing MRP runs.
 
 ## 2. Technologies Used
 
-- Python
+- Python 3.12
 - Flask
 - MySQL
 - Flask-SQLAlchemy
 - Flask-Migrate
-- Python dotenv
+- SQLAlchemy
+- PyMySQL
+- Python-dotenv
 - Postman
 - Pytest
 
-## 3. Database Tables
+## 3. Project Structure
 
-The project uses the following seven database tables:
+```text
+sprint2_project/
+│
+├── app/
+│   ├── __init__.py
+│   ├── config.py
+│   ├── models/
+│   ├── routes/
+│   │   ├── items.py
+│   │   ├── bom.py
+│   │   ├── mps.py
+│   │   └── mrp.py
+│   └── services/
+│       └── mrp_engine.py
+│
+├── migrations/
+├── tests/
+├── .env
+├── .env.example
+├── .gitignore
+├── requirements.txt
+├── seed_data.sql
+├── valid_mps.csv
+├── invalid_mps.csv
+├── MRP.postman_collection.json
+└── README.md
+```
 
-1. `item` – Stores item details.
-2. `bom_line` – Stores Bill of Materials components.
-3. `mps_line` – Stores production schedule details.
-4. `inventory` – Stores available inventory.
+## 4. Database Tables
+
+The project uses seven main application tables:
+
+1. `item` – Stores item details, lot sizing rules, and lead times.
+2. `bom_line` – Stores Bill of Materials components and their quantities.
+3. `mps_line` – Stores Master Production Schedule details.
+4. `inventory` – Stores available inventory and stock information.
 5. `mrp_run` – Stores MRP run information.
-6. `requirement` – Stores material requirements.
-7. `exception` – Stores MRP exceptions.
+6. `requirement` – Stores calculated material requirements and planned orders.
+7. `exception` – Stores MRP planning exceptions.
 
-## 4. Project Setup
+Flask-Migrate also maintains an `alembic_version` table to track database migrations.
 
-### Step 1: Extract the Project
+## 5. Project Setup
 
-Extract the project ZIP file and open the project folder in Command Prompt or VS Code.
+### Step 1: Open the Project
+
+Extract the project and open the `sprint2_project` folder in VS Code.
+
+Open the terminal inside this folder.
 
 ### Step 2: Create a Virtual Environment
 
@@ -55,136 +93,201 @@ venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-## 5. MySQL Database Configuration
+## 6. MySQL Database Configuration
 
-Create a MySQL database for the MRP project.
+Create the project database in MySQL:
 
-Create a `.env` file in the project folder and configure the database connection and secret key.
+```sql
+CREATE DATABASE mrp_db;
+```
 
-Example:
+Create a `.env` file inside the `sprint2_project` folder.
+
+Configure the database URL and secret key:
 
 ```env
-DATABASE_URL=mysql+pymysql://USERNAME:PASSWORD@localhost/mrp_database
+DATABASE_URL=mysql+pymysql://USERNAME:PASSWORD@localhost:3306/mrp_db
 SECRET_KEY=your-secret-key
 ```
 
-Replace `USERNAME` and `PASSWORD` with your own MySQL credentials.
+Replace `USERNAME` and `PASSWORD` with your MySQL credentials.
 
-Do not upload your actual database password or secret key to GitHub.
+The application loads these environment variables using Python-dotenv.
 
-## 6. Database Migrations
+**Security:** Never commit your actual `.env` file, database password, or secret key to GitHub. Use `.env.example` as a configuration template.
 
-The project uses Flask-Migrate to manage database changes.
+## 7. Database Migrations
 
-If migrations have not been initialized, run:
+The project uses Flask-Migrate and Alembic to manage database schema changes.
 
-```bash
-flask db init
-```
+The migrations folder is already included in the project.
 
-Then create and apply migrations:
+To check the current migration:
 
 ```bash
-flask db migrate -m "Initial migration"
-flask db upgrade
+flask --app app db current
 ```
 
-If a migrations folder already exists, do not initialize it again.
-
-## 7. Running the Application
-
-Activate the virtual environment and start the Flask application.
-
-Use the project's configured entry point. For example, if the application starts from `app.py`:
+To check available migration heads:
 
 ```bash
-python app.py
+flask --app app db heads
 ```
 
-The Flask server should start and display its local address in the terminal.
+When making new model changes, generate and apply a migration:
 
-## 8. API Features
+```bash
+flask --app app db migrate -m "Describe schema changes"
+flask --app app db upgrade
+```
 
-The API provides the following main operations:
+**Note:** Run `flask db init` only when setting up migrations for the first time. Do not initialize migrations again when the migrations folder already exists.
 
+## 8. Running the Flask Application
+
+Activate the virtual environment and make sure you are inside the `sprint2_project` folder.
+
+Start the application using:
+
+```bash
+flask --app app run --debug
+```
+
+The Flask development server will start at:
+
+```text
+http://127.0.0.1:5000
+```
+
+The application uses the Flask application factory defined in `app/__init__.py`.
+
+## 9. API Features
+
+The application provides the following major API operations:
+
+### Items API
 - Create and update item details.
-- Create and update BOM components.
-- Import MPS data from a CSV file.
-- Run Material Requirements Planning.
-- View planned orders.
-- View exceptions.
-- Compare MRP runs.
+- Validate item information.
+- Manage lot sizing rules and lead times.
 
-Refer to the project's Flask route definitions and Postman collection for the exact endpoint URLs and request formats.
+### BOM API
+- Manage Bill of Materials components.
+- Replace BOM lines for a parent item.
+- Validate quantities, scrap percentages, and effectivity dates.
+- Detect circular BOM relationships.
 
-## 9. API Validation and Error Handling
+### MPS API
+- Import production schedule data through CSV files.
+- Validate CSV headers and input data.
+- Handle invalid CSV uploads.
 
-The API includes validation and error handling for invalid requests.
+### MRP API
+- Create full and net-change MRP runs.
+- Calculate material requirements.
+- Retrieve planned orders.
+- Retrieve MRP exceptions.
+- Compare two MRP runs.
 
-Expected error cases include:
+Refer to the Flask route definitions and `MRP.postman_collection.json` for exact endpoint URLs, HTTP methods, and request formats.
 
-- `400 Bad Request` – Invalid CSV header.
-- `404 Not Found` – Requested run does not exist.
-- `409 Conflict` – Another MRP run is already running.
-- `422 Unprocessable Entity` – Invalid input values, such as an invalid lot rule, lead time, cycle, or scrap percentage.
+## 10. API Validation and Error Handling
 
-## 10. MRP Requirements
+The application includes input validation and error handling.
 
-The application supports important MRP calculations and validations, including:
+Expected error responses include:
 
-- BOM component requirements and scrap percentage.
+- `400 Bad Request` – Invalid request data or CSV header.
+- `404 Not Found` – Requested resource or MRP run does not exist.
+- `409 Conflict` – An MRP run is already running.
+- `422 Unprocessable Entity` – Invalid input values, such as an invalid lot rule, lead time, BOM cycle, or scrap percentage.
+
+## 11. MRP Calculation Requirements
+
+The MRP engine supports:
+
+- BOM explosion and component requirements.
+- Scrap percentage calculations.
 - Lot-for-Lot (L4L) planning.
 - Fixed Order Quantity (FOQ) planning.
+- Period Order Quantity (POQ) planning.
 - Safety stock calculation.
-- BOM effectivity.
-- Shortage exception handling.
-- Cycle validation.
+- BOM effectivity validation.
+- Lead-time-based planning.
+- Inventory and net requirement calculations.
+- Shortage and past-due exception handling.
+- BOM cycle detection.
 - Reproducibility of MRP runs.
 
-## 11. Automated Testing
+## 12. Automated Testing
 
-The project includes automated tests using Pytest.
+The project uses Pytest for automated testing.
 
-The acceptance tests cover the main MRP requirements:
+The acceptance tests cover the following requirements:
 
-- T-01: Scrap BOM explosion.
-- T-02: Lot-for-Lot calculation.
-- T-03: Fixed Order Quantity calculation.
-- T-04: Safety stock.
-- T-05: BOM effectivity.
-- T-06: Shortage exception.
-- T-07: Cycle rejection.
-- T-08: Reproducibility.
+| Test ID | Description |
+|---|---|
+| T-01 | Scrap BOM explosion |
+| T-02 | Lot-for-Lot calculation |
+| T-03 | Fixed Order Quantity calculation |
+| T-04 | Safety stock |
+| T-05 | BOM effectivity |
+| T-06 | Shortage exception |
+| T-07 | Cycle rejection |
+| T-08 | Reproducibility |
 
-Run the tests using:
+Run the complete test suite from the `sprint2_project` folder:
 
 ```bash
-pytest
+pytest -v
 ```
 
-## 12. Postman Testing
+The project test suite previously completed with **62 passing tests**.
 
-The API can be tested using Postman.
+## 13. Postman API Testing
 
-Import the provided Postman collection and execute the requests to test the API operations.
+The project includes a Postman collection:
 
-Postman can be used to check:
+`MRP.postman_collection.json`
 
-- Request and response data.
-- API status codes.
-- Input validation.
-- Error handling.
-- MRP run results.
+Import this file into Postman to test the APIs.
 
-## 13. Security
+The collection includes requests for:
 
-- Database credentials are stored in the `.env` file.
-- The secret key is configured using environment variables.
-- The `.env` file should not be committed to GitHub.
-- A `.gitignore` file should be used to exclude sensitive files and the virtual environment.
+- Update Item
+- Replace BOM Lines
+- Import MPS CSV
+- Create MRP Run
+- Get Planned Orders
+- Get MRP Exceptions
+- Compare MRP Runs
 
-## 14. Conclusion
+Configure the collection variables:
 
-Sprint 2 develops the backend API for the Material Requirements Planning application using Flask and MySQL.
+```text
+base_url = http://127.0.0.1:5000
+item_id = RM001
+parent_item = FG001
+```
 
-It provides database management, API endpoints, MRP calculations, input validation, automated testing, and Postman testing. This backend can be used as the foundation for the frontend application in the next sprint.
+The MRP run ID can be captured from the Create MRP Run response and used in subsequent requests.
+
+The project also includes:
+
+- `valid_mps.csv` – Sample CSV with valid MPS data.
+- `invalid_mps.csv` – Sample CSV with an invalid header for validation testing.
+
+## 14. Security
+
+- Database credentials are stored in the local `.env` file.
+- The secret key is loaded through environment variables.
+- `.env` is excluded from Git using `.gitignore`.
+- `.env.example` provides a safe configuration template.
+- The virtual environment and generated cache files are excluded from version control.
+
+## 15. Conclusion
+
+Sprint 2 develops the backend API for the MFG-CP-01 Material Requirements Planning application using Flask and MySQL.
+
+The application provides database management, REST API endpoints, MRP calculations, input validation, exception handling, database migrations, automated testing, and Postman API verification.
+
+This backend serves as the foundation for further development and frontend integration in the upcoming sprint.
