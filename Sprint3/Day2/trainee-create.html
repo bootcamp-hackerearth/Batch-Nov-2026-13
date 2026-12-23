@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Trainee</title>
+</head>
+<body>
+    <a href="#main-content">Skip to main content</a>
+
+    <header>
+        <h1>Trainee Management</h1>
+        <nav aria-label="Main navigation">
+            <a href="index.html">Home</a> |
+            <a href="trainees.html">Trainees</a> |
+            <a href="trainee-create.html" aria-current="page">Create Trainee</a>
+        </nav>
+    </header>
+
+    <main id="main-content">
+        <h2>Create Trainee</h2>
+
+        <form action="#" method="post">
+            <fieldset>
+                <legend>Trainee Details</legend>
+
+                <p>
+                    <label for="name">Full Name</label><br>
+                    <input type="text" id="name" name="name"
+                           minlength="3" maxlength="50" required>
+                </p>
+
+                <p>
+                    <label for="email">Email</label><br>
+                    <input type="email" id="email" name="email" required>
+                </p>
+
+                <p>
+                    <label for="score">Score</label><br>
+                    <input type="number" id="score" name="score"
+                           min="0" max="100" step="1" required>
+                </p>
+
+                <p>
+                    <label for="joined">Joined Date</label><br>
+                    <input type="date" id="joined" name="joined" required>
+                </p>
+
+                <p>
+                    <label for="batch">Batch</label><br>
+                    <select id="batch" name="batch" required>
+                        <option value="">Select a batch</option>
+                        <option value="batch-1">Batch 1</option>
+                        <option value="batch-2">Batch 2</option>
+                    </select>
+                </p>
+
+                <button type="submit">Create Trainee</button>
+
+                <!-- Without type="button", Cancel would submit the form
+                     because a button inside a form defaults to submit. -->
+                <button type="button" onclick="history.back()">Cancel</button>
+            </fieldset>
+        </form>
+
+        <!-- Validation reflection:
+             Empty score:
+             Score 200:
+             Browser validation behavior:
+        -->
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Trainee Management</p>
+    </footer>
+</body>
+</html>

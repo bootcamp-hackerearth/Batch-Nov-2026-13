@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trainees - Trainee Management</title>
+
+    <style>
+        body {
+            background-color: #ffffff;
+            color: #000000;
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        a {
+            color: #003399;
+        }
+
+        :focus-visible {
+            outline: 3px solid #003399;
+            outline-offset: 3px;
+        }
+
+        .skip-link {
+            display: inline-block;
+            padding: 10px;
+        }
+
+        header, footer {
+            padding: 10px;
+            background-color: #eeeeee;
+        }
+
+        main {
+            padding: 20px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid #000000;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #eeeeee;
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="#main-content" class="skip-link">
+        Skip to main content
+    </a>
+
+    <header>
+        <h1>Trainee Management System</h1>
+
+        <nav aria-label="Main navigation">
+            <a href="index.html">Home</a> |
+            <a href="trainees.html" aria-current="page">Trainees</a> |
+            <a href="trainee-create.html">Create Trainee</a>
+        </nav>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+
+        <h2>Trainee List</h2>
+
+        <p>
+            <a href="trainee-create.html">Add New Trainee</a>
+        </p>
+
+        <table>
+            <caption>List of Registered Trainees</caption>
+
+            <thead>
+                <tr>
+                    <th scope="col">ID</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Email</th>
+                    <th scope="col">Score</th>
+                    <th scope="col">Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>Arun Kumar</td>
+                    <td>arun@example.com</td>
+                    <td>85</td>
+                    <td>
+                        <a href="trainee-detail.html?id=1">
+                            View Details
+                        </a>
+                        |
+                        <a href="trainee-edit.html?id=1">
+                            Edit
+                        </a>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>2</td>
+                    <td>Priya</td>
+                    <td>priya@example.com</td>
+                    <td>90</td>
+                    <td>
+                        <a href="trainee-detail.html?id=2">
+                            View Details
+                        </a>
+                        |
+                        <a href="trainee-edit.html?id=2">
+                            Edit
+                        </a>
+                    </td>
+                </tr>
+
+            </tbody>
+        </table>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Trainee Management System</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Trainee</title>
+
+    <style>
+        body {
+            background-color: #ffffff;
+            color: #000000;
+            font-family: Arial, sans-serif;
+        }
+
+        a {
+            color: #003399;
+        }
+
+        :focus-visible {
+            outline: 3px solid #003399;
+            outline-offset: 3px;
+        }
+
+        .skip-link {
+            display: inline-block;
+            padding: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="#main-content" class="skip-link">
+        Skip to main content
+    </a>
+
+    <header>
+        <h1>Trainee Management</h1>
+
+        <nav aria-label="Main navigation">
+            <a href="index.html">Home</a> |
+            <a href="trainees.html">Trainees</a> |
+            <a href="trainee-create.html">Create Trainee</a> |
+            <a href="trainee-edit.html" aria-current="page">
+                Edit Trainee
+            </a>
+        </nav>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+
+        <h2>Edit Trainee</h2>
+
+        <form action="#" method="post">
+
+            <fieldset>
+                <legend>Update Trainee Details</legend>
+
+                <p>
+                    <label for="name">Full Name</label><br>
+                    <input type="text"
+                           id="name"
+                           name="name"
+                           value="Arun Kumar"
+                           minlength="3"
+                           maxlength="50"
+                           required>
+                </p>
+
+                <p>
+                    <label for="email">Email</label><br>
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           value="arun@example.com"
+                           required>
+                </p>
+
+                <p>
+                    <label for="score">Score</label><br>
+                    <input type="number"
+                           id="score"
+                           name="score"
+                           value="85"
+                           min="0"
+                           max="100"
+                           step="1"
+                           required>
+                </p>
+
+                <p>
+                    <label for="joined">Joined Date</label><br>
+                    <input type="date"
+                           id="joined"
+                           name="joined"
+                           value="2026-11-01"
+                           required>
+                </p>
+
+                <p>
+                    <label for="batch">Batch</label><br>
+
+                    <select id="batch" name="batch" required>
+                        <option value="">Select a batch</option>
+                        <option value="batch-1">Batch 1</option>
+                        <option value="batch-2" selected>
+                            Batch 2
+                        </option>
+                    </select>
+                </p>
+
+                <button type="submit">
+                    Update Trainee
+                </button>
+
+                <button type="button" onclick="history.back()">
+                    Cancel
+                </button>
+
+            </fieldset>
+
+        </form>
+
+        <!-- Jinja2 dynamic values example:
+
+             value="{{ trainee.name }}"
+             value="{{ trainee.email }}"
+             value="{{ trainee.score }}"
+
+             Existing batch can be selected dynamically
+             using Jinja2 conditional statements.
+
+             Accessibility Testing Reflection:
+
+             Skip link: Tested manually.
+             Keyboard navigation: Tested manually.
+             Contrast ratio: 21:1 for black text on white background.
+
+             Update these results based on actual testing.
+        -->
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Trainee Management</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Trainee Management</title>
+
+    <style>
+        body {
+            background-color: #ffffff;
+            color: #000000;
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        a {
+            color: #003399;
+        }
+
+        :focus-visible {
+            outline: 3px solid #003399;
+            outline-offset: 3px;
+        }
+
+        .skip-link {
+            display: inline-block;
+            padding: 10px;
+        }
+
+        header, footer {
+            padding: 10px;
+            background-color: #eeeeee;
+        }
+
+        main {
+            padding: 20px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="#main-content" class="skip-link">
+        Skip to main content
+    </a>
+
+    <header>
+        <h1>Trainee Management System</h1>
+
+        <nav aria-label="Main navigation">
+            <a href="index.html" aria-current="page">Home</a> |
+            <a href="trainees.html">Trainees</a> |
+            <a href="trainee-create.html">Create Trainee</a>
+        </nav>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+
+        <h2>Welcome to Trainee Management System</h2>
+
+        <p>
+            This application helps manage trainee information,
+            including personal details, scores, joining dates
+            and batch information.
+        </p>
+
+        <h3>Available Actions</h3>
+
+        <ul>
+            <li>
+                <a href="trainees.html">View All Trainees</a>
+            </li>
+
+            <li>
+                <a href="trainee-create.html">Create New Trainee</a>
+            </li>
+        </ul>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Trainee Management System</p>
+    </footer>
+
+</body>
+</html>
