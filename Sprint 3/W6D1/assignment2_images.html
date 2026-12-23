@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Images Assignment</title>
+</head>
+<body>
+
+    <header>
+        <h1>HTML Images Assignment</h1>
+        <p>Learning how to add and use images in HTML5.</p>
+    </header>
+
+    <main>
+        <section>
+            <h2>1. Basic Image with Alt Text</h2>
+
+            <img
+                src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600"
+                alt="Student working on a laptop at a desk"
+                width="400">
+        </section>
+
+        <section>
+            <h2>2. Figure and Figcaption</h2>
+
+            <figure>
+                <img
+                    src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600"
+                    alt="Computer screen showing a software development workspace"
+                    width="400">
+
+                <figcaption>
+                    Figure 1: A software developer working on a computer.
+                </figcaption>
+            </figure>
+        </section>
+
+        <section>
+            <h2>3. Decorative Image</h2>
+
+            <img
+                src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=600"
+                alt=""
+                width="400">
+        </section>
+
+        <section>
+            <h2>4. Responsive Image Using Srcset</h2>
+
+            <img
+                src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400"
+                srcset="
+                    https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400 400w,
+                    https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800 800w
+                "
+                sizes="(max-width: 600px) 100vw, 400px"
+                alt="Student learning using a laptop"
+                width="400">
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 UST Elevate - HTML5 Images Assignment</p>
+    </footer>
+
+</body>
+</html>
