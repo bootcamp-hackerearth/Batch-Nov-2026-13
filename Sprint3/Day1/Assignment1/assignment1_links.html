@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML5 Links Assignment</title>
+</head>
+<body>
+
+    <header>
+        <h1>Welcome to My Website</h1>
+
+        <!-- Navigation links -->
+        <nav>
+            <!-- Relative link to another page -->
+            <a href="about.html">About Us</a>
+
+            <!-- Anchor link to a section on this page -->
+            <a href="#contact">Contact</a>
+
+            <!-- Email link -->
+            <a href="mailto:example@gmail.com">Email Us</a>
+
+            <!-- External link opened in a new tab -->
+            <a href="https://www.google.com"
+               target="_blank"
+               rel="noopener noreferrer">
+                Visit Google
+            </a>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h2>About This Website</h2>
+            <p>
+                This website demonstrates different types of
+                HTML hyperlinks and navigation.
+            </p>
+        </section>
+
+        <section>
+            <h2>Our Services</h2>
+            <p>
+                We provide information about HTML, CSS
+                and web development.
+            </p>
+        </section>
+
+        <section id="contact">
+            <h2>Contact Us</h2>
+            <p>You can contact us through email.</p>
+            <a href="mailto:example@gmail.com">Send an Email</a>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 My Website. All rights reserved.</p>
+    </footer>
+
+    <!--
+    Security Reflection:
+    The rel="noopener noreferrer" attribute is used with
+    target="_blank" to prevent the newly opened page from
+    accessing the original page through window.opener.
+    This improves security and privacy.
+
+    Learning Reflection:
+    I learned how to create relative links, anchor links,
+    email links and secure external links using HTML.
+    -->
+
+</body>
+</html>
