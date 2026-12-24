@@ -1,0 +1,47 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<section class="container my-4">
+    <h2>Run Material Requirements Planning</h2>
+
+    <form id="mrpForm">
+        <div class="mb-3">
+            <label for="mode" class="form-label">
+                MRP Run Mode
+            </label>
+
+            <select id="mode" name="mode" class="form-select" required>
+                <option value="full">Full Run</option>
+                <option value="net_change">Net Change</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label for="horizon_weeks" class="form-label">
+                Planning Horizon (Weeks)
+            </label>
+
+            <input
+                type="number"
+                id="horizon_weeks"
+                name="horizon_weeks"
+                class="form-control"
+                min="1"
+                step="1"
+                value="12"
+                required
+            >
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Run MRP
+        </button>
+    </form>
+
+    <div id="mrpResult" class="mt-4" role="status"
+         aria-live="polite"></div>
+</section>
+
+<script src="{{ url_for('static', filename='js/mrp.js') }}"></script>
+{% endblock %}
