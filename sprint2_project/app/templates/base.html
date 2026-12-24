@@ -19,6 +19,7 @@
             background-color: #f4f6f9;
             color: #333;
             min-height: 100vh;
+            line-height: 1.5;
         }
 
         header {
@@ -32,17 +33,34 @@
             background-color: #162d63;
             padding: 14px;
             text-align: center;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
         }
 
         nav a {
             color: white;
             text-decoration: none;
-            margin: 0 15px;
+            margin: 0 10px;
+            padding: 8px 12px;
             font-weight: bold;
+            border-radius: 4px;
         }
 
         nav a:hover {
             color: #ffd700;
+            text-decoration: underline;
+        }
+
+        /* Visible keyboard focus */
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        textarea:focus-visible {
+            outline: 3px solid #ffbf00;
+            outline-offset: 4px;
         }
 
         main {
@@ -66,6 +84,26 @@
         button {
             cursor: pointer;
         }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 24px;
+            }
+
+            nav {
+                gap: 5px;
+            }
+
+            nav a {
+                margin: 0;
+                padding: 8px;
+            }
+
+            main {
+                margin: 15px;
+                padding: 15px;
+            }
+        }
     </style>
 
     {% block extra_css %}{% endblock %}
@@ -78,15 +116,15 @@
         <p>MRP Management Dashboard</p>
     </header>
 
-    <nav>
+    <nav aria-label="Main navigation">
         <a href="/">Home</a>
-        <a href="/api/v1/items">Items</a>
-        <a href="/api/v1/bom">BOM</a>
-        <a href="/api/v1/mps">MPS</a>
+        <a href="/items">Items</a>
+        <a href="/bom">BOM</a>
+        <a href="/mps">MPS</a>
         <a href="/mrp">MRP Run</a>
     </nav>
 
-    <main>
+    <main id="main-content">
         {% block content %}
         {% endblock %}
     </main>
