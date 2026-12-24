@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CSS Theme Demonstration</title>
+
+    <link rel="stylesheet" href="theme.css">
+</head>
+
+<body>
+
+    <!-- Sticky Header -->
+    <header class="site-header">
+
+        <h1>CSS Design System</h1>
+
+        <div class="notification">
+            <span>Notifications</span>
+            <span class="badge">3</span>
+        </div>
+
+        <button id="themeToggle" type="button">
+            Switch to Dark Theme
+        </button>
+
+    </header>
+
+    <main>
+
+        <section class="card">
+
+            <h2>Welcome to CSS Typography and Variables</h2>
+
+            <p>
+                This demonstration shows how CSS variables,
+                typography, positioning and themes work together.
+            </p>
+
+            <button type="button" class="primary-button">
+                Explore More
+            </button>
+
+        </section>
+
+        <section class="card">
+
+            <h2>What We Are Learning</h2>
+
+            <ul>
+                <li>CSS Typography</li>
+                <li>CSS Variables</li>
+                <li>Light and Dark Themes</li>
+                <li>Sticky Positioning</li>
+                <li>Absolute Positioning</li>
+                <li>Hover and Focus Effects</li>
+            </ul>
+
+        </section>
+
+    </main>
+
+    <script>
+        const themeToggle = document.getElementById("themeToggle");
+
+        themeToggle.addEventListener("click", function () {
+
+            const currentTheme = document.documentElement.getAttribute("data-theme");
+
+            if (currentTheme === "dark") {
+
+                document.documentElement.setAttribute("data-theme", "light");
+
+                themeToggle.textContent = "Switch to Dark Theme";
+
+            } else {
+
+                document.documentElement.setAttribute("data-theme", "dark");
+
+                themeToggle.textContent = "Switch to Light Theme";
+
+            }
+
+        });
+    </script>
+
+</body>
+
+</html>

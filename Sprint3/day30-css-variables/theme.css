@@ -1,0 +1,225 @@
+/* Global Reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Typography and Design Variables */
+:root {
+    --font-family: Arial, Helvetica, sans-serif;
+    --font-size: 16px;
+
+    --primary-color: #1f3c88;
+    --secondary-color: #162d63;
+    --header-background: #1f3c88;
+    --accent-color: #ffbf00;
+
+    --background-color: #f4f6f9;
+    --card-background: #ffffff;
+    --text-color: #333333;
+    --border-color: #cccccc;
+
+    --spacing-small: 0.5rem;
+    --spacing-medium: 1rem;
+    --spacing-large: 1.5rem;
+
+    --card-radius: 0.5rem;
+    --transition-speed: 0.3s;
+}
+
+/* Dark Theme Variables */
+[data-theme="dark"] {
+    --primary-color: #90aef5;
+    --secondary-color: #172554;
+    --header-background: #294a8f;
+    --accent-color: #ffd700;
+
+    --background-color: #121826;
+    --card-background: #1e293b;
+    --text-color: #f1f5f9;
+    --border-color: #475569;
+}
+
+/* Body */
+body {
+    font-family: var(--font-family);
+    font-size: var(--font-size);
+    line-height: 1.6;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    min-height: 100vh;
+
+    transition:
+        background-color var(--transition-speed) ease,
+        color var(--transition-speed) ease;
+}
+
+/* Sticky Header */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+
+    padding: 1rem 1.5rem;
+
+    background-color: var(--header-background);
+    color: #ffffff;
+}
+
+.site-header h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+}
+
+/* Notification */
+.notification {
+    position: relative;
+    display: inline-block;
+    font-weight: bold;
+    padding: 0.5rem;
+}
+
+/* Notification Badge */
+.badge {
+    position: absolute;
+    top: -0.4rem;
+    right: -0.5rem;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 1.4rem;
+    height: 1.4rem;
+
+    background-color: #dc2626;
+    color: #ffffff;
+
+    border-radius: 50%;
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+
+/* Main Content */
+main {
+    width: 100%;
+    max-width: 1000px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+/* Cards */
+.card {
+    background-color: var(--card-background);
+    color: var(--text-color);
+
+    padding: var(--spacing-large);
+    margin-bottom: var(--spacing-large);
+
+    border: 1px solid var(--border-color);
+    border-radius: var(--card-radius);
+
+    transition:
+        background-color var(--transition-speed) ease,
+        color var(--transition-speed) ease,
+        border-color var(--transition-speed) ease;
+}
+
+.card h2 {
+    color: var(--primary-color);
+    font-size: 1.5rem;
+    margin-bottom: var(--spacing-medium);
+}
+
+.card p {
+    margin-bottom: var(--spacing-medium);
+}
+
+.card ul {
+    padding-left: 1.5rem;
+}
+
+.card li {
+    margin-bottom: var(--spacing-small);
+}
+
+/* Buttons */
+button {
+    padding: 0.75rem 1.25rem;
+    border: none;
+    border-radius: 0.375rem;
+
+    background-color: var(--secondary-color);
+    color: #ffffff;
+
+    font-family: var(--font-family);
+    font-size: 1rem;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition:
+        background-color var(--transition-speed) ease,
+        transform var(--transition-speed) ease;
+}
+
+button:hover {
+    background-color: var(--header-background);
+    transform: translateY(-2px);
+}
+
+button:focus-visible {
+    outline: 3px solid var(--accent-color);
+    outline-offset: 4px;
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+    .site-header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .site-header h1 {
+        font-size: 1.5rem;
+    }
+
+    main {
+        margin: 1.5rem auto;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .site-header {
+        flex-direction: column;
+        padding: 1rem;
+    }
+
+    .site-header h1 {
+        font-size: 1.3rem;
+    }
+
+    .card {
+        padding: 1rem;
+    }
+
+    .card h2 {
+        font-size: 1.25rem;
+    }
+
+    .site-header button {
+        width: 100%;
+    }
+}
