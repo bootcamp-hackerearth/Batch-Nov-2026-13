@@ -1,0 +1,219 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+    .bom-container {
+        max-width: 1000px;
+        margin: 20px auto;
+    }
+
+    .bom-container h2 {
+        color: #214486;
+    }
+
+    .bom-parent {
+        margin-bottom: 25px;
+    }
+
+    .bom-parent label,
+    .bom-line label {
+        display: block;
+        font-weight: bold;
+        margin-bottom: 7px;
+    }
+
+    .bom-parent input,
+    .bom-line input {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 10px;
+        border: 1px solid #bbb;
+        border-radius: 6px;
+    }
+
+    .bom-line {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 15px;
+        padding: 18px;
+        margin-bottom: 15px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        background: #f8f9fc;
+    }
+
+    .bom-container button {
+        padding: 11px 18px;
+        border: none;
+        border-radius: 6px;
+        background: #214486;
+        color: white;
+        cursor: pointer;
+    }
+
+    .bom-container .remove-btn {
+        background: #b83232;
+        grid-column: 1 / -1;
+    }
+
+    #message {
+        margin-top: 20px;
+        font-weight: bold;
+    }
+
+    @media (max-width: 650px) {
+        .bom-line {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="bom-container">
+
+    <h2>Bill of Materials Management</h2>
+    <p>Define the components required to manufacture a parent item.</p>
+
+    <div class="bom-parent">
+        <label for="parent_item">Parent Item ID</label>
+        <input type="text" id="parent_item" placeholder="Example: ITEM101" required>
+    </div>
+
+    <h3>Component Details</h3>
+
+    <div id="bomLines">
+
+        <div class="bom-line">
+            <div>
+                <label>Child Item ID</label>
+                <input type="text" class="child_item" required>
+            </div>
+
+            <div>
+                <label>Quantity Per</label>
+                <input type="number" class="qty_per" min="0.01" step="0.01" required>
+            </div>
+
+            <div>
+                <label>Scrap Percentage</label>
+                <input type="number" class="scrap_pct" min="0" max="25" value="0">
+            </div>
+
+            <div>
+                <label>Operation Sequence</label>
+                <input type="number" class="operation_seq" min="1">
+            </div>
+
+            <div>
+                <label>Effective From</label>
+                <input type="date" class="effective_from" required>
+            </div>
+
+            <div>
+                <label>Effective To</label>
+                <input type="date" class="effective_to">
+            </div>
+
+            <button type="button" class="remove-btn" onclick="removeLine(this)">
+                Remove Component
+            </button>
+        </div>
+
+    </div>
+
+    <button type="button" onclick="addLine()">+ Add Component</button>
+
+    <button type="button" onclick="saveBOM()">Save BOM</button>
+
+    <p id="message"></p>
+
+</div>
+
+<script>
+    function addLine() {
+        const container = document.getElementById("bomLines");
+
+        const newLine = document.querySelector(".bom-line").cloneNode(true);
+
+        newLine.querySelectorAll("input").forEach(input => {
+            input.value = "";
+        });
+
+        newLine.querySelector(".scrap_pct").value = "0";
+
+        container.appendChild(newLine);
+    }
+
+    function removeLine(button) {
+        const lines = document.querySelectorAll(".bom-line");
+
+        if (lines.length > 1) {
+            button.closest(".bom-line").remove();
+        } else {
+            document.getElementById("message").textContent =
+                "At least one component is required.";
+        }
+    }
+
+    async function saveBOM() {
+        const parentItem = document.getElementById("parent_item").value.trim();
+
+        if (!parentItem) {
+            document.getElementById("message").textContent =
+                "Please enter a Parent Item ID.";
+            return;
+        }
+
+        const lines = document.querySelectorAll(".bom-line");
+
+        const data = [];
+
+        for (const line of lines) {
+            const childItem = line.querySelector(".child_item").value.trim();
+            const qtyPer = line.querySelector(".qty_per").value;
+            const scrapPct = line.querySelector(".scrap_pct").value;
+            const operationSeq = line.querySelector(".operation_seq").value;
+            const effectiveFrom = line.querySelector(".effective_from").value;
+            const effectiveTo = line.querySelector(".effective_to").value;
+
+            if (!childItem || !qtyPer || !effectiveFrom) {
+                document.getElementById("message").textContent =
+                    "Please complete all required component fields.";
+                return;
+            }
+
+            data.push({
+                child_item: childItem,
+                qty_per: Number(qtyPer),
+                scrap_pct: Number(scrapPct || 0),
+                operation_seq: operationSeq ? Number(operationSeq) : null,
+                effective_from: effectiveFrom,
+                effective_to: effectiveTo || null
+            });
+        }
+
+        try {
+            const response = await fetch(
+                `/api/v1/bom/${encodeURIComponent(parentItem)}/lines`,
+                {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(data)
+                }
+            );
+
+            const result = await response.json();
+
+            document.getElementById("message").textContent =
+                response.ok
+                    ? `BOM saved successfully! Low-level codes recomputed: ${result.low_level_codes_recomputed}`
+                    : (result.error || "Failed to save BOM.");
+
+        } catch (error) {
+            document.getElementById("message").textContent =
+                "Could not connect to the server.";
+        }
+    }
+</script>
+
+{% endblock %}

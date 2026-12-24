@@ -39,4 +39,8 @@ def create_app(test_config=None):
     from app.routes.mrp import mrp_bp
     app.register_blueprint(mrp_bp)
 
+    # Register HTML pages
+    from app.routes.pages import pages_bp
+    app.register_blueprint(pages_bp)
+
     return app

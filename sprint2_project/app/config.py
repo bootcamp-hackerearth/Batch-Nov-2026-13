@@ -2,7 +2,12 @@
 import os
 from dotenv import load_dotenv
 
-load_dotenv()
+# Get the sprint2_project folder path
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# Load .env from the project root
+ENV_FILE = os.path.join(BASE_DIR, ".env")
+load_dotenv(dotenv_path=ENV_FILE)
 
 
 class Config:

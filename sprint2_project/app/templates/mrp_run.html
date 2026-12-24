@@ -1,0 +1,260 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mrp-container">
+
+    <h2>Material Requirements Planning</h2>
+    <p>Generate planned material requirements using your production schedule.</p>
+
+    <form id="mrpForm" class="mrp-form">
+        <div class="form-group">
+            <label for="horizon">Planning Horizon (Weeks)</label>
+            <input type="number" id="horizon" min="1" max="26" value="12" required>
+        </div>
+        <button type="submit" id="runButton">Run MRP</button>
+    </form>
+
+    <div id="result" class="result-message" role="status" aria-live="polite"></div>
+
+    <section id="ordersSection" class="orders-section" hidden>
+        <h3>Planned Orders</h3>
+
+        <div class="table-wrapper">
+            <table class="orders-table">
+                <thead>
+                    <tr>
+                        <th>Item ID</th>
+                        <th>Week Start</th>
+                        <th>Gross</th>
+                        <th>Scheduled Receipts</th>
+                        <th>Projected On Hand</th>
+                        <th>Net</th>
+                        <th>Planned Receipt</th>
+                        <th>Release Week</th>
+                    </tr>
+                </thead>
+                <tbody id="ordersBody"></tbody>
+            </table>
+        </div>
+    </section>
+</div>
+
+<style>
+    .mrp-container {
+        width: 100%;
+        max-width: 1400px;
+        margin: 25px auto;
+        padding: 25px;
+        box-sizing: border-box;
+    }
+
+    .mrp-form {
+        display: flex;
+        align-items: end;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin: 20px 0;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+    }
+
+    .form-group input {
+        width: 150px;
+        max-width: 100%;
+        padding: 10px;
+        box-sizing: border-box;
+    }
+
+    .mrp-form button {
+        padding: 11px 20px;
+        border: none;
+        border-radius: 5px;
+        background: #1e40af;
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .mrp-form button:hover {
+        background: #1e3a8a;
+    }
+
+    .mrp-form button:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+    .result-message {
+        margin: 18px 0;
+        overflow-wrap: anywhere;
+    }
+
+    .orders-section {
+        margin-top: 25px;
+    }
+
+    .table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+    }
+
+    .orders-table {
+        width: 100%;
+        min-width: 900px;
+        border-collapse: collapse;
+        background: white;
+    }
+
+    .orders-table th,
+    .orders-table td {
+        padding: 12px;
+        border: 1px solid #d1d5db;
+        text-align: left;
+        white-space: nowrap;
+    }
+
+    .orders-table th {
+        background: #1e3a8a;
+        color: white;
+    }
+
+    .orders-table tbody tr:nth-child(even) {
+        background: #f1f5f9;
+    }
+
+    .orders-table tbody tr:hover {
+        background: #dbeafe;
+    }
+
+    @media (max-width: 768px) {
+        .mrp-container {
+            padding: 15px;
+            margin: 10px auto;
+        }
+
+        .mrp-form {
+            align-items: stretch;
+            flex-direction: column;
+        }
+
+        .form-group input {
+            width: 100%;
+        }
+
+        .mrp-form button {
+            width: 100%;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .mrp-container {
+            padding: 10px;
+        }
+
+        .mrp-container h2 {
+            font-size: 22px;
+        }
+
+        .orders-table th,
+        .orders-table td {
+            padding: 9px;
+            font-size: 13px;
+        }
+    }
+</style>
+
+<script>
+    document.getElementById("mrpForm").addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const horizon = Number(document.getElementById("horizon").value);
+        const result = document.getElementById("result");
+        const ordersSection = document.getElementById("ordersSection");
+        const ordersBody = document.getElementById("ordersBody");
+        const runButton = document.getElementById("runButton");
+
+        if (!Number.isInteger(horizon) || horizon < 1 || horizon > 26) {
+            result.textContent = "Enter a planning horizon between 1 and 26.";
+            return;
+        }
+
+        result.textContent = "Running MRP...";
+        ordersSection.hidden = true;
+        ordersBody.replaceChildren();
+        runButton.disabled = true;
+
+        try {
+            const runResponse = await fetch("/api/v1/mrp/runs", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    horizon_weeks: horizon,
+                    mode: "full"
+                })
+            });
+
+            const runData = await runResponse.json();
+
+            if (!runResponse.ok) {
+                throw new Error(runData.error || "MRP run failed");
+            }
+
+            result.textContent =
+                "MRP Status: " + runData.status +
+                " | Run ID: " + runData.run_id;
+
+            const ordersResponse = await fetch(
+                `/api/v1/mrp/runs/${encodeURIComponent(runData.run_id)}/planned-orders`
+            );
+
+            const ordersData = await ordersResponse.json();
+
+            if (!ordersResponse.ok) {
+                throw new Error(ordersData.error || "Could not fetch planned orders");
+            }
+
+            ordersData.planned_orders.forEach(order => {
+                const row = document.createElement("tr");
+
+                const values = [
+                    order.item_id,
+                    order.week_start,
+                    order.gross,
+                    order.scheduled_receipts,
+                    order.projected_on_hand,
+                    order.net,
+                    order.planned_receipt,
+                    order.release_week || "-"
+                ];
+
+                values.forEach(value => {
+                    const cell = document.createElement("td");
+                    cell.textContent = value;
+                    row.appendChild(cell);
+                });
+
+                ordersBody.appendChild(row);
+            });
+
+            ordersSection.hidden = false;
+
+            if (ordersData.planned_orders.length === 0) {
+                result.textContent += " | No planned orders found.";
+            }
+
+        } catch (error) {
+            result.textContent = "Error: " + error.message;
+        } finally {
+            runButton.disabled = false;
+        }
+    });
+</script>
+{% endblock %}
