@@ -1,0 +1,4 @@
+item_id,week_start,quantity,source
+BIKE001,2027-01-04,20,production
+BIKE001,2027-01-11,15,production
+BIKE001,2027-01-18,25,production
