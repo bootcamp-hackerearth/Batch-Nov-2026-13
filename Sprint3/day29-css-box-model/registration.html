@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Trainee Registration</h1>
+        <p>Enter your details to register</p>
+    </header>
+
+    <main>
+        <section class="card">
+            <h2>Registration Details</h2>
+
+            <form id="registrationForm">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name" required>
+
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" required>
+
+                <button type="submit">Register</button>
+            </form>
+
+            <p id="successMessage" class="success hidden">
+                Registration successful!
+            </p>
+        </section>
+    </main>
+
+    <script>
+        const form = document.getElementById("registrationForm");
+        const message = document.getElementById("successMessage");
+
+        form.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            message.classList.remove("hidden");
+            form.reset();
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,8 +1,134 @@
 {% extends "base.html" %}
 
-{% block title %}Home - MRP System{% endblock %}
+{% block title %}Home - MRP Management System{% endblock %}
 
 {% block content %}
+
+<style>
+    /* Dashboard Container */
+    .dashboard {
+        width: 100%;
+        max-width: 1100px;
+        margin: 1rem auto;
+    }
+
+    /* Dashboard Heading */
+    .dashboard h2 {
+        color: #1f3c88;
+        font-size: 1.75rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .dashboard>p {
+        color: #333333;
+        font-size: 1rem;
+        line-height: 1.6;
+        margin-bottom: 1.5rem;
+    }
+
+    .dashboard h3 {
+        color: #333333;
+        margin: 1.5rem 0 1rem;
+    }
+
+    /* Module Grid */
+    .modules {
+        display: grid;
+        grid-template-columns: repeat(auto-fit,
+                minmax(min(100%, 15rem), 1fr));
+        gap: 1.25rem;
+    }
+
+    /* Module Cards */
+    .module-card {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        min-width: 0;
+        padding: 1.375rem;
+        background-color: #f4f6f9;
+        border: 1px solid #cccccc;
+        border-radius: 0.5rem;
+    }
+
+    .module-card h3 {
+        color: #1f3c88;
+        font-size: 1.25rem;
+        margin: 0 0 0.75rem;
+    }
+
+    .module-card p {
+        color: #333333;
+        line-height: 1.6;
+        margin-bottom: 1.25rem;
+    }
+
+    /* Module Links */
+    .module-card a {
+        display: inline-block;
+        margin-top: auto;
+        padding: 0.75rem 1rem;
+        min-height: 44px;
+        background-color: #1f3c88;
+        color: #ffffff;
+        text-decoration: none;
+        font-weight: bold;
+        text-align: center;
+        border-radius: 0.375rem;
+    }
+
+    .module-card a:hover {
+        background-color: #162d63;
+        text-decoration: underline;
+    }
+
+    .module-card a:focus-visible {
+        outline: 3px solid #ffbf00;
+        outline-offset: 3px;
+    }
+
+    /* Tablet */
+    @media (max-width: 768px) {
+
+        .dashboard h2 {
+            font-size: 1.5rem;
+        }
+
+        .modules {
+            gap: 1rem;
+        }
+
+        .module-card {
+            padding: 1.125rem;
+        }
+
+    }
+
+    /* Mobile */
+    @media (max-width: 480px) {
+
+        .dashboard {
+            margin: 0.5rem auto;
+        }
+
+        .dashboard h2 {
+            font-size: 1.35rem;
+        }
+
+        .modules {
+            grid-template-columns: 1fr;
+        }
+
+        .module-card {
+            padding: 1rem;
+        }
+
+        .module-card a {
+            width: 100%;
+        }
+
+    }
+</style>
 
 <section class="dashboard">
 
@@ -17,79 +143,68 @@
 
     <div class="modules">
 
-        <div class="module-card">
+        <!-- Item Master Module -->
+        <article class="module-card">
+
             <h3>Item Master</h3>
-            <p>Manage item details, costs and inventory planning rules.</p>
-            <a href="/items">Manage Items</a>
-        </div>
 
-        <div class="module-card">
+            <p>
+                Manage item details, costs and inventory planning rules.
+            </p>
+
+            <a href="/items">
+                Manage Items
+            </a>
+
+        </article>
+
+        <!-- Bill of Materials Module -->
+        <article class="module-card">
+
             <h3>Bill of Materials</h3>
-            <p>Manage parent items and their component requirements.</p>
-            <a href="/bom">Manage BOM</a>
-        </div>
 
-        <div class="module-card">
+            <p>
+                Manage parent items and their component requirements.
+            </p>
+
+            <a href="/bom">
+                Manage BOM
+            </a>
+
+        </article>
+
+        <!-- Master Production Schedule Module -->
+        <article class="module-card">
+
             <h3>Master Production Schedule</h3>
-            <p>Manage production quantities and weekly schedules.</p>
-            <a href="/mps">Manage MPS</a>
-        </div>
 
-        <div class="module-card">
+            <p>
+                Manage production quantities and weekly schedules.
+            </p>
+
+            <a href="/mps">
+                Manage MPS
+            </a>
+
+        </article>
+
+        <!-- MRP Execution Module -->
+        <article class="module-card">
+
             <h3>MRP Execution</h3>
-            <p>Run material requirements planning and view results.</p>
-            <a href="/mrp">Run MRP</a>
-        </div>
+
+            <p>
+                Run material requirements planning and view results.
+            </p>
+
+            <a href="/mrp">
+                Run MRP
+            </a>
+
+        </article>
 
     </div>
 
 </section>
-
-<style>
-    .dashboard h2 {
-        color: #1f3c88;
-        margin-bottom: 15px;
-    }
-
-    .dashboard h3 {
-        margin: 25px 0 15px;
-    }
-
-    .modules {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        gap: 20px;
-    }
-
-    .module-card {
-        padding: 22px;
-        background: #f4f6f9;
-        border-radius: 8px;
-        border: 1px solid #ddd;
-    }
-
-    .module-card h3 {
-        margin-top: 0;
-        color: #1f3c88;
-    }
-
-    .module-card p {
-        margin-bottom: 20px;
-        line-height: 1.5;
-    }
-
-    .module-card a {
-        display: inline-block;
-        padding: 10px 15px;
-        background: #1f3c88;
-        color: white;
-        text-decoration: none;
-        border-radius: 5px;
-    }
-
-    .module-card a:hover {
-        background: #162d63;
-    }
-</style>
 
 {% endblock %}

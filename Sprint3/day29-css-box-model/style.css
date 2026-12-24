@@ -1,0 +1,118 @@
+/* 1. Global box sizing */
+* {
+    box-sizing: border-box;
+}
+
+/* 2. Basic page styling */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    font-size: 1rem;
+    background-color: #f1f4f9;
+    color: #333;
+}
+
+/* 3. Heading selectors */
+h1 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1.25rem;
+}
+
+/* 4. Header styling */
+header {
+    background-color: #1f3c88;
+    color: white;
+    text-align: center;
+    padding: 1.5rem;
+}
+
+/* 5. Main section */
+main {
+    max-width: 37.5rem;
+    margin: 2rem auto;
+    padding: 1rem;
+}
+
+/* 6. Card styling - box model */
+.card {
+    background-color: white;
+    padding: 1.5rem;
+    border: 1px solid #ccc;
+    margin: 1rem 0;
+    border-radius: 0.5rem;
+}
+
+/* 7. Form labels */
+label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: bold;
+}
+
+/* 8. Input selectors */
+input[type="text"],
+input[type="email"],
+input[type="tel"] {
+    display: block;
+    width: 100%;
+    padding: 0.75rem;
+    margin-bottom: 1rem;
+    border: 1px solid #888;
+    border-radius: 0.25rem;
+    font-size: 1rem;
+}
+
+/* 9. Input focus pseudo-class */
+input:focus {
+    outline: 2px solid #1f3c88;
+    border-color: #1f3c88;
+}
+
+/* 10. Button styling */
+button {
+    background-color: #1f3c88;
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 0.25rem;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #162d63;
+}
+
+/* 11. Success message */
+.success {
+    display: block;
+    color: #176b35;
+    background-color: #e3f5e9;
+    padding: 1rem;
+    margin-top: 1rem;
+    border: 1px solid #176b35;
+    border-radius: 0.25rem;
+}
+
+/* 12. Hide success message initially */
+.hidden {
+    display: none;
+}
+
+/* 13. Responsive design */
+@media (max-width: 600px) {
+    main {
+        margin: 1rem auto;
+        padding: 0.75rem;
+    }
+
+    .card {
+        padding: 1rem;
+    }
+}

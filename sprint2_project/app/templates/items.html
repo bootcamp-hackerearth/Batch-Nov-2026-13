@@ -1,78 +1,149 @@
 {% extends "base.html" %}
 
+{% block title %}Item Master - MRP System{% endblock %}
+
 {% block content %}
 
 <style>
+    /* Main Container */
     .item-container {
+        width: 100%;
         max-width: 850px;
-        margin: 20px auto;
+        margin: 1.25rem auto;
     }
 
     .item-container h2 {
         color: #214486;
-        margin-bottom: 10px;
+        font-size: 1.5rem;
+        margin-bottom: 0.625rem;
     }
 
+    /* Form Grid */
     .item-form {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 16px;
-        margin-top: 25px;
+        gap: 1rem;
+        width: 100%;
+        margin-top: 1.5rem;
     }
 
-    .form-group {
+    .item-form .form-group {
         display: flex;
         flex-direction: column;
-        gap: 7px;
+        gap: 0.5rem;
+        min-width: 0;
     }
 
-    .form-group label {
+    /* Labels */
+    .item-form label {
+        color: #333333;
         font-weight: bold;
-        color: #333;
     }
 
-    .form-group input,
-    .form-group select {
+    /* Inputs and Selects */
+    .item-form input,
+    .item-form select {
         width: 100%;
-        box-sizing: border-box;
-        padding: 11px;
-        border: 1px solid #bbb;
-        border-radius: 6px;
-        font-size: 15px;
+        min-width: 0;
+        padding: 0.75rem;
+        border: 1px solid #777777;
+        border-radius: 0.375rem;
+        background-color: #ffffff;
+        color: #222222;
+        font-size: 1rem;
     }
 
+    .item-form input:focus-visible,
+    .item-form select:focus-visible {
+        outline: 3px solid #214486;
+        outline-offset: 2px;
+    }
+
+    /* Submit Button */
     .item-form button {
         grid-column: 1 / -1;
-        padding: 12px;
-        background: #214486;
-        color: white;
+        min-height: 44px;
+        padding: 0.75rem;
+        background-color: #214486;
+        color: #ffffff;
         border: none;
-        border-radius: 6px;
-        font-size: 16px;
+        border-radius: 0.375rem;
+        font-size: 1rem;
+        font-weight: bold;
         cursor: pointer;
     }
 
     .item-form button:hover {
-        background: #142e60;
+        background-color: #142e60;
     }
 
-    #message {
-        margin-top: 20px;
+    .item-form button:focus-visible {
+        outline: 3px solid #ffbf00;
+        outline-offset: 3px;
+    }
+
+    .item-form button:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+    /* Status Messages */
+    .item-message {
+        margin-top: 1.25rem;
+        padding: 0.75rem;
+        border-radius: 0.375rem;
+        overflow-wrap: anywhere;
         font-weight: bold;
     }
 
+    .item-message.success {
+        color: #155724;
+        background-color: #d4edda;
+        border: 1px solid #155724;
+    }
+
+    .item-message.error {
+        color: #721c24;
+        background-color: #f8d7da;
+        border: 1px solid #721c24;
+    }
+
+    /* Tablet */
+    @media (max-width: 768px) {
+        .item-container {
+            margin: 1rem auto;
+        }
+
+        .item-form {
+            gap: 0.875rem;
+        }
+    }
+
+    /* Mobile */
     @media (max-width: 600px) {
+        .item-container h2 {
+            font-size: 1.35rem;
+        }
+
         .item-form {
             grid-template-columns: 1fr;
+        }
+
+        .item-form button {
+            width: 100%;
         }
     }
 </style>
 
-<div class="item-container">
+<section class="item-container">
 
     <h2>Item Master Management</h2>
-    <p>Add or update item details for material planning.</p>
 
+    <p>
+        Add or update item details for material planning.
+    </p>
+
+    <!-- Item Form -->
     <form id="itemForm" class="item-form">
 
         <div class="form-group">
@@ -106,17 +177,17 @@
 
         <div class="form-group">
             <label for="foq_qty">FOQ Quantity</label>
-            <input type="number" id="foq_qty" min="0">
+            <input type="number" id="foq_qty" min="0" step="0.01">
         </div>
 
         <div class="form-group">
             <label for="poq_periods">POQ Periods</label>
-            <input type="number" id="poq_periods" min="1">
+            <input type="number" id="poq_periods" min="1" step="1">
         </div>
 
         <div class="form-group">
             <label for="lead_time_days">Lead Time (Days)</label>
-            <input type="number" id="lead_time_days" min="0" max="365" required>
+            <input type="number" id="lead_time_days" min="0" max="365" step="1" required>
         </div>
 
         <div class="form-group">
@@ -134,50 +205,113 @@
             <input type="number" id="unit_cost" min="0" step="0.01">
         </div>
 
-        <button type="submit">Save Item</button>
+        <button type="submit" id="saveItemButton">
+            Save Item
+        </button>
 
     </form>
 
-    <p id="message"></p>
+    <!-- Accessible Status Message -->
+    <p id="message" class="item-message" role="status" aria-live="polite" aria-atomic="true">
+    </p>
 
-</div>
+</section>
 
 <script>
-    document.getElementById("itemForm").addEventListener("submit", async function (event) {
-        event.preventDefault();
+    // Handle Item Form Submission
+    document.getElementById("itemForm").addEventListener(
+        "submit",
+        async function (event) {
 
-        const itemId = document.getElementById("item_id").value.trim();
+            event.preventDefault();
 
-        const data = {
-            description: document.getElementById("description").value,
-            make_or_buy: document.getElementById("make_or_buy").value,
-            lot_size_rule: document.getElementById("lot_size_rule").value,
-            lead_time_days: Number(document.getElementById("lead_time_days").value),
-            foq_qty: document.getElementById("foq_qty").value ? Number(document.getElementById("foq_qty").value) : null,
-            poq_periods: document.getElementById("poq_periods").value ? Number(document.getElementById("poq_periods").value) : null,
-            safety_stock: Number(document.getElementById("safety_stock").value || 0),
-            moq: Number(document.getElementById("moq").value || 0),
-            unit_cost: Number(document.getElementById("unit_cost").value || 0)
-        };
+            const itemId = document.getElementById("item_id").value.trim();
 
-        try {
-            const response = await fetch(`/api/v1/items/${encodeURIComponent(itemId)}`, {
-                method: "PUT",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(data)
-            });
+            const message = document.getElementById("message");
 
-            const result = await response.json();
+            const saveButton = document.getElementById("saveItemButton");
 
-            document.getElementById("message").textContent =
-                response.ok ? "Item saved successfully!" :
-                    (result.error || "Failed to save item.");
+            // Prepare Item Data
+            const data = {
+                description: document.getElementById("description").value.trim(),
 
-        } catch (error) {
-            document.getElementById("message").textContent =
-                "Could not connect to the server.";
+                make_or_buy: document.getElementById("make_or_buy").value,
+
+                lot_size_rule: document.getElementById("lot_size_rule").value,
+
+                lead_time_days: Number(
+                    document.getElementById("lead_time_days").value
+                ),
+
+                foq_qty: document.getElementById("foq_qty").value
+                    ? Number(document.getElementById("foq_qty").value)
+                    : null,
+
+                poq_periods: document.getElementById("poq_periods").value
+                    ? Number(document.getElementById("poq_periods").value)
+                    : null,
+
+                safety_stock: Number(
+                    document.getElementById("safety_stock").value || 0
+                ),
+
+                moq: Number(
+                    document.getElementById("moq").value || 0
+                ),
+
+                unit_cost: Number(
+                    document.getElementById("unit_cost").value || 0
+                )
+            };
+
+            message.className = "item-message";
+            message.textContent = "Saving item...";
+
+            saveButton.disabled = true;
+
+            try {
+
+                const response = await fetch(
+                    `/api/v1/items/${encodeURIComponent(itemId)}`,
+                    {
+                        method: "PUT",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify(data)
+                    }
+                );
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(
+                        result.error || "Failed to save item."
+                    );
+                }
+
+                message.className = "item-message success";
+                message.textContent = "Item saved successfully!";
+
+            } catch (error) {
+
+                message.className = "item-message error";
+
+                message.textContent =
+                    error.message === "Failed to fetch"
+                        ? "Could not connect to the server."
+                        : error.message;
+
+            } finally {
+
+                saveButton.disabled = false;
+
+            }
+
         }
-    });
+    );
 </script>
 
 {% endblock %}

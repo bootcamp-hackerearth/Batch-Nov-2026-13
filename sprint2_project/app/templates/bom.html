@@ -1,139 +1,290 @@
 {% extends "base.html" %}
 
+{% block title %}BOM Management - MRP System{% endblock %}
+
 {% block content %}
 
 <style>
+    /* Main Container */
     .bom-container {
+        width: 100%;
         max-width: 1000px;
-        margin: 20px auto;
+        margin: 1.25rem auto;
     }
 
     .bom-container h2 {
         color: #214486;
+        font-size: 1.5rem;
+        margin-bottom: 0.625rem;
     }
 
+    .bom-container h3 {
+        color: #333333;
+        margin-bottom: 1rem;
+    }
+
+    /* Parent Item */
     .bom-parent {
-        margin-bottom: 25px;
+        margin: 1.5rem 0;
     }
 
+    /* Labels and Inputs */
     .bom-parent label,
     .bom-line label {
         display: block;
         font-weight: bold;
-        margin-bottom: 7px;
+        color: #333333;
+        margin-bottom: 0.5rem;
     }
 
     .bom-parent input,
     .bom-line input {
+        display: block;
         width: 100%;
-        box-sizing: border-box;
-        padding: 10px;
-        border: 1px solid #bbb;
-        border-radius: 6px;
+        min-width: 0;
+        margin-top: 0.4rem;
+        padding: 0.75rem;
+        border: 1px solid #777777;
+        border-radius: 0.375rem;
+        background-color: #ffffff;
+        color: #222222;
+        font-size: 1rem;
     }
 
+    .bom-parent input:focus-visible,
+    .bom-line input:focus-visible {
+        outline: 3px solid #214486;
+        outline-offset: 2px;
+    }
+
+    /* Component Card */
     .bom-line {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 15px;
-        padding: 18px;
-        margin-bottom: 15px;
-        border: 1px solid #ddd;
-        border-radius: 8px;
-        background: #f8f9fc;
+        gap: 1rem;
+        padding: 1.25rem;
+        margin-bottom: 1rem;
+        border: 1px solid #cccccc;
+        border-radius: 0.5rem;
+        background-color: #f8f9fc;
     }
 
+    .bom-line>div {
+        min-width: 0;
+    }
+
+    /* Buttons */
     .bom-container button {
-        padding: 11px 18px;
+        min-height: 44px;
+        padding: 0.75rem 1.125rem;
         border: none;
-        border-radius: 6px;
-        background: #214486;
-        color: white;
+        border-radius: 0.375rem;
+        background-color: #214486;
+        color: #ffffff;
+        font-size: 1rem;
+        font-weight: bold;
         cursor: pointer;
     }
 
-    .bom-container .remove-btn {
-        background: #b83232;
-        grid-column: 1 / -1;
+    .bom-container button:hover {
+        background-color: #142e60;
     }
 
-    #message {
-        margin-top: 20px;
+    .bom-container button:focus-visible {
+        outline: 3px solid #ffbf00;
+        outline-offset: 3px;
+    }
+
+    .bom-container .remove-btn {
+        grid-column: 1 / -1;
+        width: 100%;
+        background-color: #a52828;
+    }
+
+    .bom-container .remove-btn:hover {
+        background-color: #781b1b;
+    }
+
+    .bom-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-top: 1rem;
+    }
+
+    /* Status Messages */
+    .status-message {
+        margin-top: 1rem;
+        padding: 0.75rem;
+        border-radius: 0.375rem;
+        overflow-wrap: anywhere;
         font-weight: bold;
     }
 
-    @media (max-width: 650px) {
+    .status-message.success {
+        color: #155724;
+        background-color: #d4edda;
+        border: 1px solid #155724;
+    }
+
+    .status-message.error {
+        color: #721c24;
+        background-color: #f8d7da;
+        border: 1px solid #721c24;
+    }
+
+    /* Tablet */
+    @media (max-width: 900px) {
+        .bom-line {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    /* Mobile */
+    @media (max-width: 600px) {
+        .bom-container {
+            margin: 1rem auto;
+        }
+
+        .bom-container h2 {
+            font-size: 1.35rem;
+        }
+
         .bom-line {
             grid-template-columns: 1fr;
+            padding: 1rem;
+        }
+
+        .bom-container button {
+            width: 100%;
+        }
+
+        .bom-container .remove-btn {
+            grid-column: auto;
+        }
+
+        .bom-actions {
+            flex-direction: column;
         }
     }
 </style>
 
-<div class="bom-container">
+<section class="bom-container">
 
     <h2>Bill of Materials Management</h2>
-    <p>Define the components required to manufacture a parent item.</p>
 
+    <p>
+        Define the components required to manufacture a parent item.
+    </p>
+
+    <!-- Parent Item -->
     <div class="bom-parent">
-        <label for="parent_item">Parent Item ID</label>
+
+        <label for="parent_item">
+            Parent Item ID
+        </label>
+
         <input type="text" id="parent_item" placeholder="Example: ITEM101" required>
+
     </div>
 
     <h3>Component Details</h3>
 
+    <!-- Component Rows -->
     <div id="bomLines">
 
         <div class="bom-line">
+
             <div>
-                <label>Child Item ID</label>
-                <input type="text" class="child_item" required>
+                <label>
+                    Child Item ID
+                    <input type="text" class="child_item" required>
+                </label>
             </div>
 
             <div>
-                <label>Quantity Per</label>
-                <input type="number" class="qty_per" min="0.01" step="0.01" required>
+                <label>
+                    Quantity Per
+                    <input type="number" class="qty_per" min="0.01" step="0.01" required>
+                </label>
             </div>
 
             <div>
-                <label>Scrap Percentage</label>
-                <input type="number" class="scrap_pct" min="0" max="25" value="0">
+                <label>
+                    Scrap Percentage
+                    <input type="number" class="scrap_pct" min="0" max="25" step="0.01" value="0">
+                </label>
             </div>
 
             <div>
-                <label>Operation Sequence</label>
-                <input type="number" class="operation_seq" min="1">
+                <label>
+                    Operation Sequence
+                    <input type="number" class="operation_seq" min="1">
+                </label>
             </div>
 
             <div>
-                <label>Effective From</label>
-                <input type="date" class="effective_from" required>
+                <label>
+                    Effective From
+                    <input type="date" class="effective_from" required>
+                </label>
             </div>
 
             <div>
-                <label>Effective To</label>
-                <input type="date" class="effective_to">
+                <label>
+                    Effective To
+                    <input type="date" class="effective_to">
+                </label>
             </div>
 
             <button type="button" class="remove-btn" onclick="removeLine(this)">
                 Remove Component
             </button>
+
         </div>
 
     </div>
 
-    <button type="button" onclick="addLine()">+ Add Component</button>
+    <!-- BOM Actions -->
+    <div class="bom-actions">
 
-    <button type="button" onclick="saveBOM()">Save BOM</button>
+        <button type="button" onclick="addLine()">
+            + Add Component
+        </button>
 
-    <p id="message"></p>
+        <button type="button" onclick="saveBOM()">
+            Save BOM
+        </button>
 
-</div>
+    </div>
+
+    <!-- Status Message -->
+    <p id="message" class="status-message" role="status" aria-live="polite" aria-atomic="true">
+    </p>
+
+</section>
 
 <script>
+    // Display Status Message
+    function showMessage(text, success = false) {
+
+        const message = document.getElementById("message");
+
+        message.textContent = text;
+
+        message.className = success
+            ? "status-message success"
+            : "status-message error";
+    }
+
+    // Add a New Component Row
     function addLine() {
+
         const container = document.getElementById("bomLines");
 
-        const newLine = document.querySelector(".bom-line").cloneNode(true);
+        const firstLine = document.querySelector(".bom-line");
+
+        const newLine = firstLine.cloneNode(true);
 
         newLine.querySelectorAll("input").forEach(input => {
             input.value = "";
@@ -142,26 +293,56 @@
         newLine.querySelector(".scrap_pct").value = "0";
 
         container.appendChild(newLine);
+
+        showMessage("New component row added.", true);
     }
 
+    // Remove a Component Row
     function removeLine(button) {
+
         const lines = document.querySelectorAll(".bom-line");
 
         if (lines.length > 1) {
+
             button.closest(".bom-line").remove();
+
+            showMessage("Component removed successfully.", true);
+
         } else {
-            document.getElementById("message").textContent =
-                "At least one component is required.";
+
+            showMessage("At least one component is required.");
+
         }
     }
 
+    // Save BOM Data
     async function saveBOM() {
-        const parentItem = document.getElementById("parent_item").value.trim();
+
+        const parentInput = document.getElementById("parent_item");
+
+        const parentItem = parentInput.value.trim();
 
         if (!parentItem) {
-            document.getElementById("message").textContent =
-                "Please enter a Parent Item ID.";
+
+            showMessage("Please enter a Parent Item ID.");
+
+            parentInput.focus();
+
             return;
+        }
+
+        const inputs = document.querySelectorAll(
+            ".bom-line input"
+        );
+
+        for (const input of inputs) {
+
+            if (!input.checkValidity()) {
+
+                input.reportValidity();
+
+                return;
+            }
         }
 
         const lines = document.querySelectorAll(".bom-line");
@@ -169,49 +350,83 @@
         const data = [];
 
         for (const line of lines) {
+
             const childItem = line.querySelector(".child_item").value.trim();
+
             const qtyPer = line.querySelector(".qty_per").value;
+
             const scrapPct = line.querySelector(".scrap_pct").value;
+
             const operationSeq = line.querySelector(".operation_seq").value;
+
             const effectiveFrom = line.querySelector(".effective_from").value;
+
             const effectiveTo = line.querySelector(".effective_to").value;
 
             if (!childItem || !qtyPer || !effectiveFrom) {
-                document.getElementById("message").textContent =
-                    "Please complete all required component fields.";
+
+                showMessage(
+                    "Please complete all required component fields."
+                );
+
                 return;
             }
 
             data.push({
+
                 child_item: childItem,
+
                 qty_per: Number(qtyPer),
+
                 scrap_pct: Number(scrapPct || 0),
-                operation_seq: operationSeq ? Number(operationSeq) : null,
+
+                operation_seq: operationSeq
+                    ? Number(operationSeq)
+                    : null,
+
                 effective_from: effectiveFrom,
+
                 effective_to: effectiveTo || null
+
             });
         }
 
         try {
+
             const response = await fetch(
                 `/api/v1/bom/${encodeURIComponent(parentItem)}/lines`,
                 {
                     method: "PUT",
-                    headers: { "Content-Type": "application/json" },
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
                     body: JSON.stringify(data)
                 }
             );
 
             const result = await response.json();
 
-            document.getElementById("message").textContent =
-                response.ok
-                    ? `BOM saved successfully! Low-level codes recomputed: ${result.low_level_codes_recomputed}`
-                    : (result.error || "Failed to save BOM.");
+            if (!response.ok) {
+
+                throw new Error(
+                    result.error || "Failed to save BOM."
+                );
+            }
+
+            showMessage(
+                `BOM saved successfully! Low-level codes recomputed: ${result.low_level_codes_recomputed}`,
+                true
+            );
 
         } catch (error) {
-            document.getElementById("message").textContent =
-                "Could not connect to the server.";
+
+            showMessage(
+                error.message === "Failed to fetch"
+                    ? "Could not connect to the server."
+                    : error.message
+            );
         }
     }
 </script>
