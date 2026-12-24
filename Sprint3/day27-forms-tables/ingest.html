@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Machine Data Ingest Form</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f3f4f8;
+            margin: 0;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 780px;
+            margin: auto;
+            background: white;
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #222;
+            margin-top: 0;
+        }
+
+        p {
+            color: #555;
+            margin-bottom: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 9px;
+            color: #222;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 13px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #007bff;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        button {
+            padding: 13px 25px;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            cursor: pointer;
+            color: white;
+        }
+
+        .submit-btn {
+            background-color: #007bff;
+        }
+
+        .submit-btn:hover {
+            background-color: #0056b3;
+        }
+
+        .reset-btn {
+            background-color: #6c757d;
+        }
+
+        .reset-btn:hover {
+            background-color: #545b62;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        h2 {
+            margin-top: 30px;
+        }
+
+        #apiResponse {
+            background: #f1f1f1;
+            padding: 18px;
+            border-radius: 7px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            min-height: 55px;
+        }
+
+        .success {
+            color: #155724;
+            background: #d4edda !important;
+        }
+
+        .error {
+            color: #721c24;
+            background: #f8d7da !important;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Machine Data Ingest Form</h1>
+
+        <p>Enter machine production information below.</p>
+
+        <form id="ingestForm">
+
+            <div class="form-group">
+                <label for="machineId">Machine ID:</label>
+                <input type="text" id="machineId" name="machine_id" placeholder="Enter machine ID" required>
+            </div>
+
+            <div class="form-group">
+                <label for="machineState">Machine State:</label>
+
+                <select id="machineState" name="machine_state" required>
+                    <option value="">Select machine state</option>
+                    <option value="RUNNING">Running</option>
+                    <option value="IDLE">Idle</option>
+                    <option value="STOPPED">Stopped</option>
+                    <option value="MAINTENANCE">Maintenance</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="timestamp">Event Timestamp:</label>
+                <input type="datetime-local" id="timestamp" name="event_timestamp" required>
+            </div>
+
+            <div class="form-group">
+                <label for="production">Production Quantity:</label>
+                <input type="number" id="production" name="production_quantity" placeholder="Enter production quantity"
+                    min="0" step="1" required>
+            </div>
+
+            <div class="form-group">
+                <label for="rejection">Rejection Quantity:</label>
+                <input type="number" id="rejection" name="rejection_quantity" placeholder="Enter rejection quantity"
+                    min="0" step="1" required>
+            </div>
+
+            <div class="form-group">
+                <label for="operatorId">Operator ID:</label>
+                <input type="text" id="operatorId" name="operator_id" placeholder="Enter operator ID" required>
+            </div>
+
+            <div class="buttons">
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    Submit Data
+                </button>
+
+                <button type="reset" class="reset-btn">
+                    Reset
+                </button>
+            </div>
+
+        </form>
+
+        <h2>API Response</h2>
+
+        <pre id="apiResponse" aria-live="polite">Response will appear here.</pre>
+
+    </div>
+
+    <script>
+        const form = document.getElementById("ingestForm");
+        const responseBox = document.getElementById("apiResponse");
+        const submitBtn = document.getElementById("submitBtn");
+
+        // Flask API endpoint
+        const API_URL = "http://127.0.0.1:5000/api/v1/ingest/states";
+
+        form.addEventListener("submit", async function (event) {
+
+            event.preventDefault();
+
+            // Check HTML form validation
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+
+            const production = Number(
+                document.getElementById("production").value
+            );
+
+            const rejection = Number(
+                document.getElementById("rejection").value
+            );
+
+            // Custom validation
+            if (rejection > production) {
+                responseBox.className = "error";
+                responseBox.textContent =
+                    "Error: Rejection quantity cannot exceed production quantity.";
+                return;
+            }
+
+            // Prepare request data
+            const formData = {
+                machine_id: document.getElementById("machineId").value.trim(),
+                machine_state: document.getElementById("machineState").value,
+                event_timestamp: document.getElementById("timestamp").value,
+                production_quantity: production,
+                rejection_quantity: rejection,
+                operator_id: document.getElementById("operatorId").value.trim()
+            };
+
+            responseBox.className = "";
+            responseBox.textContent = "Submitting data...";
+            submitBtn.disabled = true;
+
+            try {
+
+                const response = await fetch(API_URL, {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify(formData)
+                });
+
+                // Read response safely, even if body is empty
+                const responseText = await response.text();
+
+                let result;
+
+                try {
+                    result = responseText
+                        ? JSON.parse(responseText)
+                        : { message: "Server returned an empty response." };
+                } catch {
+                    result = {
+                        message: responseText || "Invalid server response."
+                    };
+                }
+
+                if (!response.ok) {
+                    throw new Error(
+                        result.message ||
+                        result.error ||
+                        `HTTP Error: ${response.status}`
+                    );
+                }
+
+                responseBox.className = "success";
+
+                responseBox.textContent =
+                    "Data submitted successfully!\n\n" +
+                    JSON.stringify(result, null, 2);
+
+                form.reset();
+
+            } catch (error) {
+
+                responseBox.className = "error";
+
+                responseBox.textContent =
+                    "Error connecting to the API:\n" +
+                    error.message +
+                    "\n\nPlease check whether the Flask backend is running " +
+                    "and the API endpoint is available.";
+
+            } finally {
+
+                submitBtn.disabled = false;
+
+            }
+        });
+
+        // Reset API response when form is reset
+        form.addEventListener("reset", function () {
+            responseBox.className = "";
+            responseBox.textContent = "Response will appear here.";
+        });
+
+    </script>
+
+</body>
+
+</html>
