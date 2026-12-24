@@ -49,3 +49,57 @@ footer {
     color: white;
     padding: 15px;
 }
+
+
+/* Responsive improvements */
+
+/* Tablet and smaller screens */
+@media (max-width: 991px) {
+    .navbar-nav {
+        padding-top: 10px;
+    }
+
+    .navbar .nav-link {
+        padding: 10px;
+    }
+
+    main {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+}
+
+/* Mobile screens */
+@media (max-width: 576px) {
+    header h1 {
+        font-size: 20px;
+    }
+
+    .navbar-brand {
+        font-size: 17px;
+    }
+
+    main h2 {
+        font-size: 21px;
+    }
+
+    main p {
+        font-size: 14px;
+    }
+
+    footer {
+        font-size: 13px;
+    }
+}
+
+/* Better keyboard visibility */
+.nav-link:focus-visible,
+.navbar-toggler:focus-visible {
+    outline: 3px solid #ffc107;
+    outline-offset: 3px;
+}
+
+/* Improve primary background contrast */
+.bg-primary {
+    background-color: #0a58ca !important;
+}
