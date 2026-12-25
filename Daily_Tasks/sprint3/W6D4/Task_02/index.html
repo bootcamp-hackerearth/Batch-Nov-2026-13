@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration and Results</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Student Registration Form</h1>
+
+        <form>
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name"
+                    placeholder="Enter your name"
+                    required minlength="3"
+                    pattern="[A-Za-z ]+">
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email"
+                    placeholder="Enter your email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="age">Age</label>
+                <input type="number" id="age" name="age"
+                    min="16" max="30" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone"
+                    pattern="[0-9]{10}"
+                    placeholder="10 digit phone number" required>
+            </div>
+
+            <div class="form-group">
+                <label for="department">Department</label>
+                <select id="department" name="department" required>
+                    <option value="">Select Department</option>
+                    <option value="CSE">Computer Science</option>
+                    <option value="ECE">Electronics</option>
+                    <option value="IT">Information Technology</option>
+                    <option value="MECH">Mechanical</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password"
+                    name="password" minlength="8" required>
+            </div>
+
+            <div class="form-group full-width">
+                <button type="submit">Register Student</button>
+            </div>
+        </form>
+
+       <!-- Success Message -->
+       <div class="success-message" id="successMessage">
+        Student registered successfully!
+        </div>
+
+        <h2>Student Results Table</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th rowspan="2">Student Name</th>
+                    <th colspan="3">Subject Marks</th>
+                    <th rowspan="2">Total</th>
+                </tr>
+                <tr>
+                    <th>HTML</th>
+                    <th>CSS</th>
+                    <th>JavaScript</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>Arun</td>
+                    <td>85</td>
+                    <td>90</td>
+                    <td>88</td>
+                    <td>263</td>
+                </tr>
+
+                <tr>
+                    <td>Priya</td>
+                    <td>92</td>
+                    <td>87</td>
+                    <td>95</td>
+                    <td>274</td>
+                </tr>
+
+                <tr>
+                    <td>Kumar</td>
+                    <td>78</td>
+                    <td>82</td>
+                    <td>80</td>
+                    <td>240</td>
+                </tr>
+            </tbody>
+
+            <tfoot>
+                <tr>
+                    <td>Class Total</td>
+                    <td>255</td>
+                    <td>259</td>
+                    <td>263</td>
+                    <td>777</td>
+                </tr>
+            </tfoot>
+        </table>
+
+    </div>
+
+</body>
+</html>
