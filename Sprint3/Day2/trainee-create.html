@@ -5,6 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Create Trainee</title>
 </head>
+<!-- Accessibility Audit Reflection:
+
+1. Skip link is provided as the first focusable element.
+2. Keyboard navigation was tested using Tab and Enter.
+3. All form fields have properly associated labels.
+4. Fieldset and legend are used to group related controls.
+5. Visible focus indicators are provided.
+6. Text and link colours satisfy WCAG AA contrast requirements.
+
+-->
 <body>
     <a href="#main-content">Skip to main content</a>
 
@@ -54,6 +64,45 @@
                         <option value="batch-2">Batch 2</option>
                     </select>
                 </p>
+                <!-- Optional Trainee Preferences -->
+<p>
+    <label>
+        <input type="checkbox" name="tags" value="remote">
+        Remote
+    </label>
+</p>
+
+<p>
+    <label>
+        <input type="checkbox" name="tags" value="mentor-assigned">
+        Mentor Assigned
+    </label>
+</p>
+
+<fieldset>
+    <legend>Trainee Status</legend>
+
+    <p>
+        <label>
+            <input type="radio" name="status" value="active" checked>
+            Active
+        </label>
+    </p>
+
+    <p>
+        <label>
+            <input type="radio" name="status" value="paused">
+            Paused
+        </label>
+    </p>
+
+    <p>
+        <label>
+            <input type="radio" name="status" value="completed">
+            Completed
+        </label>
+    </p>
+</fieldset>
 
                 <button type="submit">Create Trainee</button>
 
@@ -63,11 +112,23 @@
             </fieldset>
         </form>
 
-        <!-- Validation reflection:
-             Empty score:
-             Score 200:
-             Browser validation behavior:
-        -->
+        <!-- Validation Reflection:
+
+1. Empty score:
+   Since the score field is required, the browser prevents
+   form submission and displays a validation message.
+
+2. Score 200:
+   Since the maximum allowed score is 100, the browser
+   prevents form submission and displays a range error.
+
+3. Browser validation behavior:
+   HTML5 built-in validation checks required fields and
+   input constraints before submitting the form.
+   JavaScript or server-side validation is also needed
+   for reliable data validation.
+
+-->
     </main>
 
     <footer>

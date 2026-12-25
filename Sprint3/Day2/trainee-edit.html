@@ -27,7 +27,17 @@
         }
     </style>
 </head>
+<!-- Accessibility Audit Reflection:
 
+1. Skip link is provided as the first focusable element.
+2. Keyboard navigation was tested using Tab and Enter.
+3. All form fields have properly associated labels.
+4. Fieldset and legend are used to group related controls.
+5. Existing trainee values are prefilled for editing.
+6. Visible focus indicators are provided.
+7. Text and link colours satisfy WCAG AA contrast requirements.
+
+-->
 <body>
 
     <a href="#main-content" class="skip-link">
@@ -129,6 +139,19 @@
 
              Existing batch can be selected dynamically
              using Jinja2 conditional statements.
+             Edit Form Reflection:
+
+                    1. Create Form:
+                    Used to enter and register a new trainee's details.
+                    Input fields are initially empty.
+
+                    2. Edit Form:
+                    Used to update an existing trainee's details.
+                    Previously saved values are displayed in the input fields.
+
+                    3. The edit form uses prefilled values so users can
+                    view and modify existing trainee information.
+
 
              Accessibility Testing Reflection:
 

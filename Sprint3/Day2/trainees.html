@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -52,7 +53,16 @@
         }
     </style>
 </head>
+<!-- Accessibility Audit Reflection:
 
+1. Skip link is provided as the first focusable element.
+2. Keyboard navigation was tested using Tab and Enter.
+3. Table contains caption, thead, tbody and scope attributes.
+4. Action links have descriptive aria-label attributes.
+5. Visible focus indicators are provided for keyboard users.
+6. Text and link colours satisfy WCAG AA contrast requirements.
+
+-->
 <body>
 
     <a href="#main-content" class="skip-link">
@@ -97,11 +107,13 @@
                     <td>arun@example.com</td>
                     <td>85</td>
                     <td>
-                        <a href="trainee-detail.html?id=1">
+                        <a href="trainee-detail.html?id=1"
+                           aria-label="View details of Arun Kumar">
                             View Details
                         </a>
                         |
-                        <a href="trainee-edit.html?id=1">
+                        <a href="trainee-edit.html?id=1"
+                           aria-label="Edit Arun Kumar">
                             Edit
                         </a>
                     </td>
@@ -113,16 +125,17 @@
                     <td>priya@example.com</td>
                     <td>90</td>
                     <td>
-                        <a href="trainee-detail.html?id=2">
+                        <a href="trainee-detail.html?id=2"
+                           aria-label="View details of Priya">
                             View Details
                         </a>
                         |
-                        <a href="trainee-edit.html?id=2">
+                        <a href="trainee-edit.html?id=2"
+                           aria-label="Edit Priya">
                             Edit
                         </a>
                     </td>
                 </tr>
-
             </tbody>
         </table>
 
@@ -134,3 +147,4 @@
 
 </body>
 </html>
+```
