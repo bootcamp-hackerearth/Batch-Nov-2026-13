@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Responsive Dashboard</title>
+
+    <link rel="stylesheet" href="responsive.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <h1>Responsive Dashboard</h1>
+        <p>Mobile-first layout demonstration</p>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="navbar" aria-label="Main navigation">
+        <a href="#dashboard">Dashboard</a>
+        <a href="#items">Items</a>
+        <a href="#orders">Orders</a>
+        <a href="#reports">Reports</a>
+    </nav>
+
+    <!-- Main Dashboard Layout -->
+    <div class="dashboard-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h2>Menu</h2>
+
+            <a href="#dashboard">Overview</a>
+            <a href="#items">Item Master</a>
+            <a href="#orders">Planned Orders</a>
+            <a href="#reports">Reports</a>
+        </aside>
+
+        <!-- Main Content -->
+        <main id="dashboard" class="main-content">
+
+            <h2>Dashboard Overview</h2>
+
+            <p>
+                Monitor production planning and material information.
+            </p>
+
+            <!-- Dashboard Cards -->
+            <section class="card-container">
+
+                <article class="dashboard-card">
+                    <h3>Total Items</h3>
+                    <p class="count">120</p>
+                    <p>Items available</p>
+                </article>
+
+                <article class="dashboard-card">
+                    <h3>BOM Components</h3>
+                    <p class="count">85</p>
+                    <p>Components registered</p>
+                </article>
+
+                <article class="dashboard-card">
+                    <h3>MPS Records</h3>
+                    <p class="count">60</p>
+                    <p>Production records</p>
+                </article>
+
+                <article class="dashboard-card">
+                    <h3>Inventory</h3>
+                    <p class="count">95</p>
+                    <p>Inventory records</p>
+                </article>
+
+            </section>
+
+            <!-- Information Section -->
+            <section class="info-section">
+
+                <h2>Production Summary</h2>
+
+                <p>
+                    This section displays production planning,
+                    material requirements and inventory information.
+                </p>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 Responsive Dashboard</p>
+    </footer>
+
+</body>
+
+</html>
