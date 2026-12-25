@@ -12,6 +12,7 @@
         Generate planned material requirements using your production schedule.
     </p>
 
+    <!-- MRP RUN FORM -->
     <form id="mrpForm" class="mrp-form">
 
         <div class="form-group">
@@ -33,9 +34,12 @@
 
     </form>
 
-    <div id="result" class="result-message" role="status" aria-live="polite" aria-atomic="true">
-    </div>
 
+    <!-- RESULT MESSAGE -->
+    <div id="result" class="result-message" role="status" aria-live="polite" aria-atomic="true"></div>
+
+
+    <!-- PLANNED ORDERS -->
     <section id="ordersSection" class="orders-section" aria-labelledby="ordersHeading" hidden>
 
         <h3 id="ordersHeading">Planned Orders</h3>
@@ -67,12 +71,15 @@
 
 </section>
 
+
 <style>
     * {
         box-sizing: border-box;
     }
 
-    /* Main Container */
+
+    /* MAIN CONTAINER */
+
     .mrp-container {
         width: 100%;
         max-width: 87.5rem;
@@ -91,7 +98,9 @@
         line-height: 1.6;
     }
 
-    /* Form */
+
+    /* FORM */
+
     .mrp-form {
         display: flex;
         align-items: end;
@@ -128,7 +137,9 @@
         font-size: 0.875rem;
     }
 
-    /* Run Button */
+
+    /* RUN BUTTON */
+
     .mrp-form button {
         min-height: 44px;
         padding: 0.75rem 1.5rem;
@@ -150,7 +161,9 @@
         cursor: not-allowed;
     }
 
-    /* Keyboard Focus */
+
+    /* KEYBOARD FOCUS */
+
     .mrp-container input:focus-visible,
     .mrp-container button:focus-visible,
     .table-wrapper:focus-visible {
@@ -158,7 +171,9 @@
         outline-offset: 3px;
     }
 
-    /* Status Messages */
+
+    /* STATUS MESSAGES */
+
     .result-message {
         margin: 1.125rem 0;
         padding: 0.75rem;
@@ -184,7 +199,9 @@
         border: 1px solid #1e40af;
     }
 
-    /* Planned Orders */
+
+    /* PLANNED ORDERS */
+
     .orders-section {
         margin-top: 1.5rem;
     }
@@ -198,7 +215,9 @@
         margin-bottom: 1rem;
     }
 
-    /* Responsive Table */
+
+    /* RESPONSIVE TABLE */
+
     .table-wrapper {
         width: 100%;
         max-width: 100%;
@@ -235,7 +254,9 @@
         background-color: #dbeafe;
     }
 
-    /* Tablet */
+
+    /* TABLET */
+
     @media (max-width: 768px) {
 
         .mrp-container {
@@ -256,7 +277,9 @@
 
     }
 
-    /* Mobile */
+
+    /* MOBILE */
+
     @media (max-width: 480px) {
 
         .mrp-container {
@@ -276,9 +299,96 @@
     }
 </style>
 
+
 <script>
 
-    // Handle MRP Form Submission
+    // ==========================================
+    // R-03: VALIDATE PLANNED ORDERS
+    // ==========================================
+
+    function validatePlannedOrders(orders) {
+
+        for (const order of orders) {
+
+            const receipt = order.planned_receipt;
+
+            const item = order.item_id || "Unknown item";
+
+            const week = order.week_start || "Unknown week";
+
+
+            // Check whether planned receipt is valid
+
+            if (
+                receipt === null ||
+                receipt === undefined ||
+                String(receipt).trim() === "" ||
+                !Number.isFinite(Number(receipt))
+            ) {
+
+                return (
+                    "R-03: Invalid planned receipt for item " +
+                    item + " in week " + week + "."
+                );
+
+            }
+
+
+            const quantity = Number(receipt);
+
+
+            // R-03: Planned receipts cannot be negative
+
+            if (quantity < 0) {
+
+                return (
+                    "R-03: Planned receipt cannot be negative. " +
+                    "Item: " + item +
+                    ", Week: " + week +
+                    ", Quantity: " + quantity
+                );
+
+            }
+
+
+            // R-03: Planned order quantity must be a whole number
+
+            if (!Number.isInteger(quantity)) {
+
+                return (
+                    "R-03: Planned order quantity must be a whole number. " +
+                    "Item: " + item +
+                    ", Week: " + week +
+                    ", Quantity: " + quantity
+                );
+
+            }
+
+        }
+
+        return null;
+    }
+
+
+    // ==========================================
+    // DISPLAY MESSAGE
+    // ==========================================
+
+    function showResult(message, type) {
+
+        const result = document.getElementById("result");
+
+        result.className = "result-message " + type;
+
+        result.textContent = message;
+
+    }
+
+
+    // ==========================================
+    // HANDLE MRP FORM SUBMISSION
+    // ==========================================
+
     document.getElementById("mrpForm").addEventListener(
         "submit",
         async function (event) {
@@ -286,117 +396,192 @@
             event.preventDefault();
 
             const form = document.getElementById("mrpForm");
+
             const horizonInput = document.getElementById("horizon");
+
             const horizon = Number(horizonInput.value);
 
-            const result = document.getElementById("result");
-            const ordersSection = document.getElementById("ordersSection");
-            const ordersBody = document.getElementById("ordersBody");
-            const runButton = document.getElementById("runButton");
+            const ordersSection =
+                document.getElementById("ordersSection");
 
-            // Validate Form
+            const ordersBody =
+                document.getElementById("ordersBody");
+
+            const runButton =
+                document.getElementById("runButton");
+
+
+            // VALIDATE FORM
+
             if (!form.checkValidity()) {
+
                 form.reportValidity();
+
                 return;
             }
 
-            // Validate Planning Horizon
+
+            // VALIDATE PLANNING HORIZON
+
             if (
                 !Number.isInteger(horizon) ||
                 horizon < 1 ||
                 horizon > 26
             ) {
-                result.className = "result-message error";
-                result.textContent =
-                    "Enter a planning horizon between 1 and 26.";
+
+                showResult(
+                    "Enter a planning horizon between 1 and 26.",
+                    "error"
+                );
 
                 horizonInput.focus();
+
                 return;
             }
 
-            result.className = "result-message loading";
-            result.textContent = "Running MRP...";
+
+            // PREPARE PAGE
+
+            showResult("Running MRP...", "loading");
 
             ordersSection.hidden = true;
+
             ordersBody.replaceChildren();
 
             runButton.disabled = true;
+
             runButton.textContent = "Running...";
+
 
             try {
 
-                // Create MRP Run
-                const runResponse = await fetch("/api/v1/mrp/runs", {
+                // ==================================
+                // CREATE MRP RUN
+                // ==================================
 
-                    method: "POST",
+                const runResponse = await fetch(
+                    "/api/v1/mrp/runs",
+                    {
+                        method: "POST",
 
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
 
-                    body: JSON.stringify({
-                        horizon_weeks: horizon,
-                        mode: "full"
-                    })
+                        body: JSON.stringify({
 
-                });
+                            horizon_weeks: horizon,
+
+                            mode: "full"
+
+                        })
+                    }
+                );
+
 
                 const runData = await runResponse.json();
 
+
                 if (!runResponse.ok) {
+
                     throw new Error(
                         runData.error || "MRP run failed."
                     );
+
                 }
 
+
                 if (!runData.run_id) {
+
                     throw new Error(
                         "The server did not return an MRP Run ID."
                     );
+
                 }
 
-                // Display MRP Run Status
-                result.className = "result-message success";
 
-                result.textContent =
+                // ==================================
+                // FETCH PLANNED ORDERS
+                // ==================================
+
+                showResult(
                     "MRP Status: " + runData.status +
-                    " | Run ID: " + runData.run_id;
+                    " | Run ID: " + runData.run_id +
+                    " | Loading planned orders...",
+                    "loading"
+                );
 
-                // Fetch Planned Orders
+
                 const ordersResponse = await fetch(
                     `/api/v1/mrp/runs/${encodeURIComponent(runData.run_id)}/planned-orders`
                 );
 
+
                 const ordersData = await ordersResponse.json();
 
+
                 if (!ordersResponse.ok) {
+
                     throw new Error(
                         ordersData.error ||
                         "Could not fetch planned orders."
                     );
+
                 }
 
+
                 if (!Array.isArray(ordersData.planned_orders)) {
+
                     throw new Error(
                         "Invalid planned orders response."
                     );
+
                 }
 
-                // Display Planned Orders
+
+                // ==================================
+                // R-03: VALIDATE PLANNED ORDERS
+                // ==================================
+
+                const validationError =
+                    validatePlannedOrders(ordersData.planned_orders);
+
+
+                if (validationError) {
+
+                    throw new Error(validationError);
+
+                }
+
+
+                // ==================================
+                // DISPLAY PLANNED ORDERS
+                // ==================================
+
                 ordersData.planned_orders.forEach(order => {
 
                     const row = document.createElement("tr");
 
                     const values = [
+
                         order.item_id,
+
                         order.week_start,
+
                         order.gross,
+
                         order.scheduled_receipts,
+
                         order.projected_on_hand,
+
                         order.net,
+
                         order.planned_receipt,
+
                         order.release_week || "-"
+
                     ];
+
 
                     values.forEach(value => {
 
@@ -411,33 +596,52 @@
 
                     });
 
+
                     ordersBody.appendChild(row);
 
                 });
 
+
+                // SHOW RESULTS
+
                 ordersSection.hidden = false;
+
 
                 if (ordersData.planned_orders.length === 0) {
 
-                    result.textContent +=
-                        " | No planned orders found.";
+                    showResult(
+                        "MRP Status: " + runData.status +
+                        " | No planned orders found.",
+                        "success"
+                    );
 
                 } else {
 
-                    result.textContent +=
+                    showResult(
+                        "MRP Status: " + runData.status +
                         " | Planned orders loaded: " +
-                        ordersData.planned_orders.length;
+                        ordersData.planned_orders.length,
+                        "success"
+                    );
 
                 }
 
+
             } catch (error) {
 
-                result.className = "result-message error";
-                result.textContent = "Error: " + error.message;
+                showResult(
+                    "Error: " + error.message,
+                    "error"
+                );
+
+                ordersSection.hidden = true;
+
+                ordersBody.replaceChildren();
 
             } finally {
 
                 runButton.disabled = false;
+
                 runButton.textContent = "Run MRP";
 
             }

@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bootstrap Components Demo</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-mortarboard-fill"></i>
+                Bootstrap Demo
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu"
+                aria-controls="navbarMenu" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarMenu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#students">Students</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </nav>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="container my-4">
+
+        <h2 class="mb-2">Student Dashboard</h2>
+
+        <p class="text-muted">
+            Bootstrap 5 Components and Icons Practice
+        </p>
+
+
+        <!-- SUCCESS ALERT -->
+        <div class="alert alert-success alert-dismissible fade show" role="alert" id="successAlert">
+            <i class="bi bi-check-circle-fill"></i>
+            <strong>Success!</strong>
+            Student dashboard loaded successfully.
+
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+
+
+        <!-- STATISTIC CARDS -->
+        <h4 class="mb-3">Dashboard Statistics</h4>
+
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
+
+            <div class="col">
+                <div class="card text-bg-primary h-100">
+                    <div class="card-body">
+                        <i class="bi bi-people-fill fs-2"></i>
+                        <h5 class="card-title mt-2">Total Students</h5>
+                        <h3 id="totalStudents">3</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="card text-bg-success h-100">
+                    <div class="card-body">
+                        <i class="bi bi-person-check-fill fs-2"></i>
+                        <h5 class="card-title mt-2">Present</h5>
+                        <h3>105</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="card text-bg-warning h-100">
+                    <div class="card-body">
+                        <i class="bi bi-person-dash-fill fs-2"></i>
+                        <h5 class="card-title mt-2">Absent</h5>
+                        <h3>15</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="card text-bg-info h-100">
+                    <div class="card-body">
+                        <i class="bi bi-book-fill fs-2"></i>
+                        <h5 class="card-title mt-2">Courses</h5>
+                        <h3>8</h3>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- STUDENT TABLE -->
+        <section id="students" class="mt-5">
+
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+
+                <h4 class="mb-0">Student Records</h4>
+
+                <!-- ADD STUDENT BUTTON -->
+                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addStudentModal">
+                    <i class="bi bi-plus-circle"></i>
+                    Add Student
+                </button>
+
+            </div>
+
+
+            <!-- TABLE -->
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-striped table-hover align-middle">
+
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Course</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="studentTableBody">
+
+                        <tr>
+                            <td>STU001</td>
+                            <td>Rahul Sharma</td>
+                            <td>rahul@example.com</td>
+                            <td>Python</td>
+                            <td>
+                                <button class="btn btn-sm btn-warning" type="button" disabled
+                                    aria-label="Edit Rahul Sharma">
+                                    <i class="bi bi-pencil-square"></i>
+                                </button>
+
+                                <button class="btn btn-sm btn-danger" type="button" onclick="deleteStudent(this)"
+                                    aria-label="Delete Rahul Sharma">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>STU002</td>
+                            <td>Priya Verma</td>
+                            <td>priya@example.com</td>
+                            <td>Java</td>
+                            <td>
+                                <button class="btn btn-sm btn-warning" type="button" disabled
+                                    aria-label="Edit Priya Verma">
+                                    <i class="bi bi-pencil-square"></i>
+                                </button>
+
+                                <button class="btn btn-sm btn-danger" type="button" onclick="deleteStudent(this)"
+                                    aria-label="Delete Priya Verma">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>STU003</td>
+                            <td>Amit Kumar</td>
+                            <td>amit@example.com</td>
+                            <td>HTML</td>
+                            <td>
+                                <button class="btn btn-sm btn-warning" type="button" disabled
+                                    aria-label="Edit Amit Kumar">
+                                    <i class="bi bi-pencil-square"></i>
+                                </button>
+
+                                <button class="btn btn-sm btn-danger" type="button" onclick="deleteStudent(this)"
+                                    aria-label="Delete Amit Kumar">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT SECTION -->
+        <section id="about" class="mt-5">
+            <h4>About This Dashboard</h4>
+
+            <p>
+                This page demonstrates Bootstrap 5 navbar,
+                cards, alerts, responsive tables, modals and icons.
+            </p>
+        </section>
+
+    </main>
+
+
+    <!-- ADD STUDENT MODAL -->
+    <div class="modal fade" id="addStudentModal" tabindex="-1" aria-labelledby="addStudentModalLabel"
+        aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <form id="studentForm">
+
+                    <div class="modal-header">
+
+                        <h5 class="modal-title" id="addStudentModalLabel">
+                            <i class="bi bi-person-plus-fill"></i>
+                            Add New Student
+                        </h5>
+
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+
+                    </div>
+
+
+                    <div class="modal-body">
+
+                        <div class="mb-3">
+                            <label for="studentId" class="form-label">
+                                Student ID
+                            </label>
+
+                            <input type="text" class="form-control" id="studentId" placeholder="Example: STU004"
+                                required>
+                        </div>
+
+
+                        <div class="mb-3">
+                            <label for="studentName" class="form-label">
+                                Student Name
+                            </label>
+
+                            <input type="text" class="form-control" id="studentName" placeholder="Enter student name"
+                                required>
+                        </div>
+
+
+                        <div class="mb-3">
+                            <label for="studentEmail" class="form-label">
+                                Email Address
+                            </label>
+
+                            <input type="email" class="form-control" id="studentEmail" placeholder="Enter email address"
+                                required>
+                        </div>
+
+
+                        <div class="mb-3">
+                            <label for="studentCourse" class="form-label">
+                                Course
+                            </label>
+
+                            <select class="form-select" id="studentCourse" required>
+                                <option value="">Select a course</option>
+                                <option value="Python">Python</option>
+                                <option value="Java">Java</option>
+                                <option value="HTML">HTML</option>
+                                <option value="CSS">CSS</option>
+                                <option value="JavaScript">JavaScript</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+
+                    <div class="modal-footer">
+
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                            <i class="bi bi-x-circle"></i>
+                            Cancel
+                        </button>
+
+                        <button type="submit" class="btn btn-success">
+                            <i class="bi bi-check-circle"></i>
+                            Save Student
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- BOOTSTRAP JAVASCRIPT -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+    <!-- CUSTOM JAVASCRIPT -->
+    <script>
+
+        const studentForm = document.getElementById("studentForm");
+        const studentTableBody = document.getElementById("studentTableBody");
+        const totalStudents = document.getElementById("totalStudents");
+
+        studentForm.addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+            const studentId = document.getElementById("studentId").value.trim();
+            const studentName = document.getElementById("studentName").value.trim();
+            const studentEmail = document.getElementById("studentEmail").value.trim();
+            const studentCourse = document.getElementById("studentCourse").value;
+
+            // Check for duplicate Student ID
+            const existingIds = Array.from(
+                studentTableBody.querySelectorAll("tr td:first-child")
+            ).map(cell => cell.textContent.trim().toLowerCase());
+
+            if (existingIds.includes(studentId.toLowerCase())) {
+                alert("Student ID already exists!");
+                return;
+            }
+
+            // Create a new table row safely
+            const newRow = document.createElement("tr");
+
+            const values = [
+                studentId,
+                studentName,
+                studentEmail,
+                studentCourse
+            ];
+
+            values.forEach(value => {
+                const cell = document.createElement("td");
+                cell.textContent = value;
+                newRow.appendChild(cell);
+            });
+
+            // Create action buttons
+            const actionCell = document.createElement("td");
+
+            const editButton = document.createElement("button");
+            editButton.type = "button";
+            editButton.className = "btn btn-sm btn-warning me-1";
+            editButton.setAttribute("aria-label", "Edit " + studentName);
+            editButton.disabled = true;
+
+            const editIcon = document.createElement("i");
+            editIcon.className = "bi bi-pencil-square";
+            editButton.appendChild(editIcon);
+
+            const deleteButton = document.createElement("button");
+            deleteButton.type = "button";
+            deleteButton.className = "btn btn-sm btn-danger";
+            deleteButton.setAttribute("aria-label", "Delete " + studentName);
+            deleteButton.innerHTML = '<i class="bi bi-trash"></i>';
+            deleteButton.addEventListener("click", function () {
+                deleteStudent(deleteButton);
+            });
+
+            actionCell.appendChild(editButton);
+            actionCell.appendChild(deleteButton);
+            newRow.appendChild(actionCell);
+
+            studentTableBody.appendChild(newRow);
+
+            // Update student count
+            totalStudents.textContent = studentTableBody.rows.length;
+
+            // Reset form and close modal
+            studentForm.reset();
+
+            const modalElement = document.getElementById("addStudentModal");
+            const modalInstance = bootstrap.Modal.getInstance(modalElement);
+
+            modalInstance.hide();
+
+            alert("Student added successfully!");
+
+        });
+
+
+        // Delete student from table
+        function deleteStudent(button) {
+
+            const row = button.closest("tr");
+
+            if (confirm("Are you sure you want to delete this student?")) {
+                row.remove();
+                totalStudents.textContent = studentTableBody.rows.length;
+                alert("Student deleted successfully!");
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>

@@ -1,4 +1,3 @@
-
 from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal, ROUND_CEILING
 import uuid
@@ -20,8 +19,47 @@ ONE = Decimal("1")
 HUNDRED = Decimal("100")
 
 
+# ==========================================================
+# R-03: ROUND PLANNED ORDER QUANTITY TO A WHOLE NUMBER
+# ==========================================================
+
+def round_up_order_quantity(quantity, item):
+    """
+    Round planned receipt up to a whole number.
+    Also respect the item's minimum order quantity (MOQ).
+    """
+
+    quantity = Decimal(str(quantity or ZERO))
+
+    if quantity < ZERO:
+        raise ValueError(
+            f"R-03: Planned receipt cannot be negative for {item.item_id}"
+        )
+
+    if quantity == ZERO:
+        return ZERO
+
+    moq = Decimal(str(getattr(item, "moq", ZERO) or ZERO))
+
+    if moq < ZERO:
+        raise ValueError(
+            f"MOQ cannot be negative for {item.item_id}"
+        )
+
+    quantity = max(quantity, moq)
+
+    return quantity.to_integral_value(rounding=ROUND_CEILING)
+
+
+# ==========================================================
+# CALCULATE LOT SIZE
+# ==========================================================
+
 def calculate_lot_size(net_requirement, item):
-    """Calculate planned receipt using the item's lot-size rule."""
+    """
+    Calculate planned receipt using the item's lot-size rule.
+    All planned order quantities must be whole numbers.
+    """
 
     net = Decimal(str(net_requirement or ZERO))
 
@@ -30,10 +68,13 @@ def calculate_lot_size(net_requirement, item):
 
     rule = item.lot_size_rule
 
+    # Lot-for-lot
     if rule == "L4L":
-        return net
+        return round_up_order_quantity(net, item)
 
+    # Fixed order quantity
     if rule == "FOQ":
+
         quantity = Decimal(str(item.foq_qty or ZERO))
 
         if quantity <= ZERO:
@@ -41,36 +82,81 @@ def calculate_lot_size(net_requirement, item):
                 f"FOQ quantity must be positive for {item.item_id}"
             )
 
-        multiples = (net / quantity).to_integral_value(
-            rounding=ROUND_CEILING
-        )
+        # FOQ multiples must produce whole-number quantities.
+        if quantity != quantity.to_integral_value():
+            raise ValueError(
+                f"FOQ quantity must be a whole number for {item.item_id}"
+            )
+
+        moq = Decimal(str(getattr(item, "moq", ZERO) or ZERO))
+
+        if moq < ZERO:
+            raise ValueError(
+                f"MOQ cannot be negative for {item.item_id}"
+            )
+
+        required_quantity = max(net, moq)
+
+        multiples = (
+            required_quantity / quantity
+        ).to_integral_value(rounding=ROUND_CEILING)
 
         return multiples * quantity
 
+    # Period order quantity
     if rule == "POQ":
-        return net
+        return round_up_order_quantity(net, item)
 
-    raise ValueError(f"Unsupported lot-size rule: {rule}")
+    raise ValueError(
+        f"Unsupported lot-size rule: {rule}"
+    )
 
+
+# ==========================================================
+# CALCULATE PLANNED ORDER RELEASE WEEK
+# ==========================================================
 
 def calculate_release_week(week_start, lead_time_days):
     """Calculate planned order release week."""
 
     lead_time = int(lead_time_days or 0)
+
     weeks = (lead_time + 6) // 7
 
     return week_start - timedelta(weeks=weeks)
 
 
+# ==========================================================
+# R-04: CALCULATE GROSS REQUIREMENT INCLUDING SCRAP
+# ==========================================================
+
 def calculate_gross_from_parent(parent_quantity, bom_line):
     """Calculate component demand including BOM scrap."""
 
     quantity = Decimal(str(parent_quantity or ZERO))
+
     qty_per = Decimal(str(bom_line.qty_per or ZERO))
+
     scrap = Decimal(str(bom_line.scrap_pct or ZERO))
+
+    if qty_per <= ZERO:
+        raise ValueError(
+            f"Quantity per must be positive for BOM line "
+            f"{bom_line.parent_item} -> {bom_line.child_item}"
+        )
+
+    if scrap < ZERO or scrap > Decimal("25"):
+        raise ValueError(
+            f"Scrap percentage must be between 0 and 25 for "
+            f"{bom_line.parent_item} -> {bom_line.child_item}"
+        )
 
     return quantity * qty_per * (ONE + scrap / HUNDRED)
 
+
+# ==========================================================
+# CALCULATE POQ RECEIPTS
+# ==========================================================
 
 def calculate_poq_receipts(net_requirements, poq_periods):
     """Group net requirements into POQ planned receipts."""
@@ -107,6 +193,11 @@ def calculate_poq_receipts(net_requirements, poq_periods):
     return receipts
 
 
+# ==========================================================
+# GET PARENT-FIRST TOPOLOGICAL ORDER
+# R-01: DETECT BOM CYCLES
+# ==========================================================
+
 def get_parent_first_order(items, bom_lines):
     """
     Return items in parent-first topological order.
@@ -133,6 +224,7 @@ def get_parent_first_order(items, bom_lines):
     for line in bom_lines:
 
         parent = line.parent_item
+
         child = line.child_item
 
         if parent not in item_map or child not in item_map:
@@ -141,6 +233,7 @@ def get_parent_first_order(items, bom_lines):
             )
 
         children_by_parent[parent].append(child)
+
         indegree[child] += 1
 
     ready = sorted(
@@ -154,6 +247,7 @@ def get_parent_first_order(items, bom_lines):
     while ready:
 
         parent_id = ready.pop(0)
+
         ordered_items.append(item_map[parent_id])
 
         for child_id in sorted(children_by_parent[parent_id]):
@@ -161,7 +255,9 @@ def get_parent_first_order(items, bom_lines):
             indegree[child_id] -= 1
 
             if indegree[child_id] == 0:
+
                 ready.append(child_id)
+
                 ready.sort()
 
     if len(ordered_items) != len(items):
@@ -169,6 +265,10 @@ def get_parent_first_order(items, bom_lines):
 
     return ordered_items
 
+
+# ==========================================================
+# MAIN MRP CALCULATION
+# ==========================================================
 
 def run_mrp_calculation(run_id, planning_start=None):
     """
@@ -181,7 +281,9 @@ def run_mrp_calculation(run_id, planning_start=None):
         raise ValueError("MRP run not found")
 
     if planning_start is None:
+
         today = date.today()
+
         planning_start = today - timedelta(days=today.weekday())
 
     horizon = run.horizon_weeks
@@ -193,12 +295,23 @@ def run_mrp_calculation(run_id, planning_start=None):
 
     try:
 
+        # --------------------------------------------------
+        # LOAD DATABASE RECORDS
+        # --------------------------------------------------
+
         items = Item.query.all()
+
         bom_lines = BOMLine.query.all()
+
         mps_lines = MPSLine.query.all()
+
         inventories = Inventory.query.all()
 
-        # Initialize weekly gross demand from MPS.
+
+        # --------------------------------------------------
+        # INITIALIZE WEEKLY GROSS DEMAND FROM MPS
+        # --------------------------------------------------
+
         gross_demand = {
             item.item_id: {
                 week: ZERO
@@ -210,27 +323,48 @@ def run_mrp_calculation(run_id, planning_start=None):
         for line in mps_lines:
 
             if line.item_id in gross_demand:
+
                 if line.week_start in weeks:
+
                     gross_demand[line.item_id][line.week_start] += (
                         Decimal(str(line.quantity or ZERO))
                     )
+
+
+        # --------------------------------------------------
+        # INVENTORY MAP
+        # --------------------------------------------------
 
         inventory_map = {
             inventory.item_id: inventory
             for inventory in inventories
         }
 
-        # Process every parent before its components.
+
+        # --------------------------------------------------
+        # PROCESS EVERY PARENT BEFORE ITS COMPONENTS
+        # --------------------------------------------------
+
         ordered_items = get_parent_first_order(
             items,
             bom_lines
         )
 
-        # Remove previous results for this run.
+
+        # --------------------------------------------------
+        # REMOVE PREVIOUS RESULTS FOR THIS RUN
+        # --------------------------------------------------
+
         Requirement.query.filter_by(run_id=run_id).delete()
+
         MRPException.query.filter_by(run_id=run_id).delete()
 
         planned_orders = {}
+
+
+        # ==================================================
+        # PROCESS EACH ITEM
+        # ==================================================
 
         for item in ordered_items:
 
@@ -259,14 +393,18 @@ def run_mrp_calculation(run_id, planning_start=None):
             ]
 
             planned_values = [ZERO] * horizon
+
             net_values = [ZERO] * horizon
+
             projected_values = [ZERO] * horizon
 
             safety = Decimal(str(item.safety_stock or ZERO))
 
-            # -----------------------------------------
-            # POQ calculation
-            # -----------------------------------------
+
+            # ==============================================
+            # POQ CALCULATION
+            # ==============================================
+
             if item.lot_size_rule == "POQ":
 
                 periods = int(item.poq_periods or 0)
@@ -283,11 +421,14 @@ def run_mrp_calculation(run_id, planning_start=None):
                     end = min(index + periods, horizon)
 
                     cumulative_gross = ZERO
+
                     cumulative_scheduled = ZERO
+
                     group_receipt = ZERO
 
-                    # Calculate the minimum receipt needed
-                    # to cover all weeks in this POQ period.
+                    # Calculate minimum receipt needed
+                    # to cover all weeks in the POQ period.
+
                     for current in range(index, end):
 
                         cumulative_gross += gross_values[current]
@@ -309,10 +450,16 @@ def run_mrp_calculation(run_id, planning_start=None):
                             required
                         )
 
-                    # Place the grouped receipt in the first week.
-                    planned_values[index] = group_receipt
+                    # R-03: Round up grouped receipt.
+                    # Respect MOQ and whole-number quantity.
+
+                    planned_values[index] = round_up_order_quantity(
+                        group_receipt,
+                        item
+                    )
 
                     # Calculate inventory for every week.
+
                     for current in range(index, end):
 
                         week = weeks[current]
@@ -335,13 +482,16 @@ def run_mrp_calculation(run_id, planning_start=None):
                         )
 
                         net_values[current] = net
+
                         projected_values[current] = balance
 
                     index = end
 
-            # -----------------------------------------
-            # L4L and FOQ calculation
-            # -----------------------------------------
+
+            # ==============================================
+            # L4L AND FOQ CALCULATION
+            # ==============================================
+
             else:
 
                 for index, week in enumerate(weeks):
@@ -364,15 +514,35 @@ def run_mrp_calculation(run_id, planning_start=None):
                     )
 
                     net_values[index] = net
+
                     planned_values[index] = planned
+
                     projected_values[index] = balance
 
-            # -----------------------------------------
-            # Save weekly requirement rows
-            # -----------------------------------------
+
+            # ==============================================
+            # SAVE WEEKLY REQUIREMENT ROWS
+            # ==============================================
+
             for index, week in enumerate(weeks):
 
                 planned = planned_values[index]
+
+
+                # R-03: FINAL BACKEND VALIDATION
+
+                if planned < ZERO:
+                    raise ValueError(
+                        f"R-03: Planned receipt cannot be negative "
+                        f"for {item.item_id}"
+                    )
+
+                if planned != planned.to_integral_value():
+                    raise ValueError(
+                        f"R-03: Planned receipt must be a whole "
+                        f"number for {item.item_id}"
+                    )
+
 
                 lead_days = item.lead_time_days or 0
 
@@ -402,9 +572,11 @@ def run_mrp_calculation(run_id, planning_start=None):
                         "release_week": release_week,
                     }
 
-            # -----------------------------------------
-            # BOM explosion
-            # -----------------------------------------
+
+            # ==============================================
+            # BOM EXPLOSION
+            # ==============================================
+
             child_lines = [
                 line
                 for line in bom_lines
@@ -419,6 +591,7 @@ def run_mrp_calculation(run_id, planning_start=None):
                     continue
 
                 release_week = order["release_week"]
+
                 parent_quantity = order["quantity"]
 
                 if release_week is None:
@@ -426,16 +599,23 @@ def run_mrp_calculation(run_id, planning_start=None):
 
                 for line in child_lines:
 
+                    # R-02:
+                    # Check BOM effectivity against the
+                    # parent's required/receipt week.
+
                     effective = (
-                        line.effective_from <= release_week
+                        line.effective_from <= receipt_week
                         and (
                             line.effective_to is None
-                            or release_week <= line.effective_to
+                            or receipt_week <= line.effective_to
                         )
                     )
 
                     if not effective:
                         continue
+
+                    # R-04:
+                    # Include scrap in child quantity.
 
                     component_gross = calculate_gross_from_parent(
                         parent_quantity,
@@ -466,7 +646,13 @@ def run_mrp_calculation(run_id, planning_start=None):
                             )
                         )
 
+
+        # ==================================================
+        # COMPLETE MRP RUN
+        # ==================================================
+
         run.status = "complete"
+
         run.finished_at = datetime.now(timezone.utc)
 
         db.session.commit()
@@ -479,6 +665,7 @@ def run_mrp_calculation(run_id, planning_start=None):
             ).count(),
         }
 
+
     except Exception:
 
         db.session.rollback()
@@ -486,8 +673,11 @@ def run_mrp_calculation(run_id, planning_start=None):
         failed_run = db.session.get(MRPRun, run_id)
 
         if failed_run:
+
             failed_run.status = "failed"
+
             failed_run.finished_at = datetime.now(timezone.utc)
+
             db.session.commit()
 
         raise

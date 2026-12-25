@@ -5,7 +5,6 @@
 {% block content %}
 
 <style>
-    /* Main Container */
     .bom-container {
         width: 100%;
         max-width: 1000px;
@@ -23,12 +22,10 @@
         margin-bottom: 1rem;
     }
 
-    /* Parent Item */
     .bom-parent {
         margin: 1.5rem 0;
     }
 
-    /* Labels and Inputs */
     .bom-parent label,
     .bom-line label {
         display: block;
@@ -57,7 +54,6 @@
         outline-offset: 2px;
     }
 
-    /* Component Card */
     .bom-line {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -73,7 +69,15 @@
         min-width: 0;
     }
 
-    /* Buttons */
+    .bom-preview {
+        display: block;
+        margin-top: 0.5rem;
+        color: #214486;
+        font-size: 0.875rem;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+    }
+
     .bom-container button {
         min-height: 44px;
         padding: 0.75rem 1.125rem;
@@ -112,7 +116,6 @@
         margin-top: 1rem;
     }
 
-    /* Status Messages */
     .status-message {
         margin-top: 1rem;
         padding: 0.75rem;
@@ -133,14 +136,12 @@
         border: 1px solid #721c24;
     }
 
-    /* Tablet */
     @media (max-width: 900px) {
         .bom-line {
             grid-template-columns: repeat(2, minmax(0, 1fr));
         }
     }
 
-    /* Mobile */
     @media (max-width: 600px) {
         .bom-container {
             margin: 1rem auto;
@@ -159,15 +160,12 @@
             width: 100%;
         }
 
-        .bom-container .remove-btn {
-            grid-column: auto;
-        }
-
         .bom-actions {
             flex-direction: column;
         }
     }
 </style>
+
 
 <section class="bom-container">
 
@@ -176,6 +174,7 @@
     <p>
         Define the components required to manufacture a parent item.
     </p>
+
 
     <!-- Parent Item -->
     <div class="bom-parent">
@@ -188,7 +187,9 @@
 
     </div>
 
+
     <h3>Component Details</h3>
+
 
     <!-- Component Rows -->
     <div id="bomLines">
@@ -198,6 +199,7 @@
             <div>
                 <label>
                     Child Item ID
+
                     <input type="text" class="child_item" required>
                 </label>
             </div>
@@ -205,27 +207,35 @@
             <div>
                 <label>
                     Quantity Per
-                    <input type="number" class="qty_per" min="0.01" step="0.01" required>
+
+                    <input type="number" class="qty_per" min="0.0001" step="0.0001" required>
                 </label>
             </div>
 
             <div>
                 <label>
                     Scrap Percentage
-                    <input type="number" class="scrap_pct" min="0" max="25" step="0.01" value="0">
+
+                    <input type="number" class="scrap_pct" min="0" max="25" step="0.01" value="0" required>
                 </label>
+
+                <small class="bom-preview">
+                    Child quantity including scrap: 0
+                </small>
             </div>
 
             <div>
                 <label>
                     Operation Sequence
-                    <input type="number" class="operation_seq" min="1">
+
+                    <input type="number" class="operation_seq" min="1" step="1">
                 </label>
             </div>
 
             <div>
                 <label>
                     Effective From
+
                     <input type="date" class="effective_from" required>
                 </label>
             </div>
@@ -233,11 +243,13 @@
             <div>
                 <label>
                     Effective To
+
                     <input type="date" class="effective_to">
                 </label>
             </div>
 
             <button type="button" class="remove-btn" onclick="removeLine(this)">
+                <i class="bi bi-trash"></i>
                 Remove Component
             </button>
 
@@ -245,27 +257,35 @@
 
     </div>
 
+
     <!-- BOM Actions -->
     <div class="bom-actions">
 
         <button type="button" onclick="addLine()">
-            + Add Component
+            <i class="bi bi-plus-circle"></i>
+            Add Component
         </button>
 
         <button type="button" onclick="saveBOM()">
+            <i class="bi bi-save"></i>
             Save BOM
         </button>
 
     </div>
 
+
     <!-- Status Message -->
-    <p id="message" class="status-message" role="status" aria-live="polite" aria-atomic="true">
-    </p>
+    <p id="message" class="status-message" role="status" aria-live="polite" aria-atomic="true"></p>
 
 </section>
 
+
 <script>
-    // Display Status Message
+
+    // ==========================================
+    // DISPLAY STATUS MESSAGE
+    // ==========================================
+
     function showMessage(text, success = false) {
 
         const message = document.getElementById("message");
@@ -277,12 +297,70 @@
             : "status-message error";
     }
 
-    // Add a New Component Row
+
+    // ==========================================
+    // R-04: CALCULATE CHILD QUANTITY INCLUDING SCRAP
+    // ==========================================
+
+    function updateScrapPreview(line) {
+
+        const qtyPer = Number(
+            line.querySelector(".qty_per").value
+        );
+
+        const scrapPct = Number(
+            line.querySelector(".scrap_pct").value
+        );
+
+        const preview = line.querySelector(".bom-preview");
+
+        if (
+            !Number.isFinite(qtyPer) ||
+            !Number.isFinite(scrapPct) ||
+            qtyPer <= 0 ||
+            scrapPct < 0 ||
+            scrapPct > 25
+        ) {
+            preview.textContent =
+                "Enter valid quantity and scrap percentage.";
+
+            return;
+        }
+
+        const childQuantity =
+            qtyPer * (1 + scrapPct / 100);
+
+        preview.textContent =
+            "Child quantity including scrap per 1 parent unit: " +
+            childQuantity.toFixed(4);
+    }
+
+
+    // Update scrap calculation whenever inputs change
+
+    document.getElementById("bomLines").addEventListener(
+        "input",
+        function (event) {
+
+            const line = event.target.closest(".bom-line");
+
+            if (line) {
+                updateScrapPreview(line);
+            }
+
+        }
+    );
+
+
+    // ==========================================
+    // ADD A NEW COMPONENT ROW
+    // ==========================================
+
     function addLine() {
 
         const container = document.getElementById("bomLines");
 
-        const firstLine = document.querySelector(".bom-line");
+        const firstLine = container.querySelector(".bom-line");
 
         const newLine = firstLine.cloneNode(true);
 
@@ -292,12 +370,19 @@
 
         newLine.querySelector(".scrap_pct").value = "0";
 
+        newLine.querySelector(".bom-preview").textContent =
+            "Child quantity including scrap: 0";
+
         container.appendChild(newLine);
 
         showMessage("New component row added.", true);
     }
 
-    // Remove a Component Row
+
+    // ==========================================
+    // REMOVE A COMPONENT ROW
+    // ==========================================
+
     function removeLine(button) {
 
         const lines = document.querySelectorAll(".bom-line");
@@ -315,12 +400,159 @@
         }
     }
 
-    // Save BOM Data
+
+    // ==========================================
+    // VALIDATE BOM DATA
+    // ==========================================
+
+    function validateBOM(parentItem, lines) {
+
+        for (const line of lines) {
+
+            const childItem =
+                line.querySelector(".child_item").value.trim();
+
+            const qtyPer =
+                Number(line.querySelector(".qty_per").value);
+
+            const scrapPct =
+                Number(line.querySelector(".scrap_pct").value);
+
+            const operationSeq =
+                line.querySelector(".operation_seq").value;
+
+            const effectiveFrom =
+                line.querySelector(".effective_from").value;
+
+            const effectiveTo =
+                line.querySelector(".effective_to").value;
+
+
+            // R-01: Reject direct self-reference
+
+            if (
+                childItem.toLowerCase() === parentItem.toLowerCase()
+            ) {
+
+                showMessage(
+                    "R-01: A parent item cannot be its own child. " +
+                    "This would create a BOM cycle."
+                );
+
+                line.querySelector(".child_item").focus();
+
+                return false;
+            }
+
+
+            // Validate child item
+
+            if (!childItem) {
+
+                showMessage("Please enter the Child Item ID.");
+
+                line.querySelector(".child_item").focus();
+
+                return false;
+            }
+
+
+            // Validate quantity per
+
+            if (!Number.isFinite(qtyPer) || qtyPer <= 0) {
+
+                showMessage(
+                    "Quantity Per must be a number greater than zero."
+                );
+
+                line.querySelector(".qty_per").focus();
+
+                return false;
+            }
+
+
+            // R-04: Validate scrap percentage
+
+            if (
+                !Number.isFinite(scrapPct) ||
+                scrapPct < 0 ||
+                scrapPct > 25
+            ) {
+
+                showMessage(
+                    "R-04: Scrap percentage must be between 0 and 25."
+                );
+
+                line.querySelector(".scrap_pct").focus();
+
+                return false;
+            }
+
+
+            // Validate operation sequence when supplied
+
+            if (
+                operationSeq &&
+                (
+                    !Number.isInteger(Number(operationSeq)) ||
+                    Number(operationSeq) < 1
+                )
+            ) {
+
+                showMessage(
+                    "Operation Sequence must be a positive whole number."
+                );
+
+                line.querySelector(".operation_seq").focus();
+
+                return false;
+            }
+
+
+            // R-02: Validate effectivity start date
+
+            if (!effectiveFrom) {
+
+                showMessage(
+                    "R-02: Effective From date is required."
+                );
+
+                line.querySelector(".effective_from").focus();
+
+                return false;
+            }
+
+
+            // R-02: End date cannot be before start date
+
+            if (effectiveTo && effectiveTo < effectiveFrom) {
+
+                showMessage(
+                    "R-02: Effective To date cannot be before Effective From."
+                );
+
+                line.querySelector(".effective_to").focus();
+
+                return false;
+            }
+
+        }
+
+        return true;
+    }
+
+
+    // ==========================================
+    // SAVE BOM DATA
+    // ==========================================
+
     async function saveBOM() {
 
-        const parentInput = document.getElementById("parent_item");
+        const parentInput =
+            document.getElementById("parent_item");
 
-        const parentItem = parentInput.value.trim();
+        const parentItem =
+            parentInput.value.trim();
 
         if (!parentItem) {
 
@@ -331,54 +563,51 @@
             return;
         }
 
-        const inputs = document.querySelectorAll(
-            ".bom-line input"
+
+        const lines = Array.from(
+            document.querySelectorAll(".bom-line")
         );
 
-        for (const input of inputs) {
 
-            if (!input.checkValidity()) {
+        // Apply JavaScript business rule validation
 
-                input.reportValidity();
-
-                return;
-            }
+        if (!validateBOM(parentItem, lines)) {
+            return;
         }
 
-        const lines = document.querySelectorAll(".bom-line");
+
+        // Prepare BOM data for Flask API
 
         const data = [];
 
         for (const line of lines) {
 
-            const childItem = line.querySelector(".child_item").value.trim();
+            const childItem =
+                line.querySelector(".child_item").value.trim();
 
-            const qtyPer = line.querySelector(".qty_per").value;
+            const qtyPer =
+                Number(line.querySelector(".qty_per").value);
 
-            const scrapPct = line.querySelector(".scrap_pct").value;
+            const scrapPct =
+                Number(line.querySelector(".scrap_pct").value);
 
-            const operationSeq = line.querySelector(".operation_seq").value;
+            const operationSeq =
+                line.querySelector(".operation_seq").value;
 
-            const effectiveFrom = line.querySelector(".effective_from").value;
+            const effectiveFrom =
+                line.querySelector(".effective_from").value;
 
-            const effectiveTo = line.querySelector(".effective_to").value;
+            const effectiveTo =
+                line.querySelector(".effective_to").value;
 
-            if (!childItem || !qtyPer || !effectiveFrom) {
-
-                showMessage(
-                    "Please complete all required component fields."
-                );
-
-                return;
-            }
 
             data.push({
 
                 child_item: childItem,
 
-                qty_per: Number(qtyPer),
+                qty_per: qtyPer,
 
-                scrap_pct: Number(scrapPct || 0),
+                scrap_pct: scrapPct,
 
                 operation_seq: operationSeq
                     ? Number(operationSeq)
@@ -389,7 +618,11 @@
                 effective_to: effectiveTo || null
 
             });
+
         }
+
+
+        // Send data to Flask backend
 
         try {
 
@@ -406,19 +639,39 @@
                 }
             );
 
+
             const result = await response.json();
+
 
             if (!response.ok) {
 
-                throw new Error(
-                    result.error || "Failed to save BOM."
-                );
+                const errorMessage =
+                    result.error || result.message || "Failed to save BOM.";
+
+
+                // R-01: Backend checks complete BOM cycle
+
+                if (
+                    errorMessage.toLowerCase().includes("cycle") ||
+                    errorMessage.toLowerCase().includes("cyclic")
+                ) {
+
+                    throw new Error(
+                        "R-01: BOM cycle detected. " +
+                        "The parent cannot be its own ancestor."
+                    );
+                }
+
+                throw new Error(errorMessage);
             }
 
+
             showMessage(
-                `BOM saved successfully! Low-level codes recomputed: ${result.low_level_codes_recomputed}`,
+                "BOM saved successfully! Low-level codes recomputed: " +
+                result.low_level_codes_recomputed,
                 true
             );
+
 
         } catch (error) {
 
@@ -427,8 +680,22 @@
                     ? "Could not connect to the server."
                     : error.message
             );
+
         }
+
     }
+
+
+    // ==========================================
+    // INITIALIZE SCRAP PREVIEW
+    // ==========================================
+
+    document.querySelectorAll(".bom-line").forEach(line => {
+
+        updateScrapPreview(line);
+
+    });
+
 </script>
 
 {% endblock %}
