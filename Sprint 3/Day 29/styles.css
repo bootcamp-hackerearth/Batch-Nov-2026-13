@@ -1,0 +1,176 @@
+/* Day 29 – Shared Flexbox starter stylesheet
+   The token names below follow the Day 28 design-token approach.
+   If your Day 28 project already has tokens, use your existing values instead.
+*/
+
+:root {
+    --color-navy: #172554;
+    --color-teal: #0f766e;
+    --color-white: #ffffff;
+    --color-page: #f1f5f9;
+    --color-text: #1e293b;
+    --color-muted: #64748b;
+    --color-border: #cbd5e1;
+
+    --space-xs: 0.5rem;
+    --space-sm: 0.75rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2rem;
+
+    --radius: 0.75rem;
+    --shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+    color: var(--color-text);
+    background: var(--color-page);
+}
+
+a {
+    color: inherit;
+}
+
+.site-header {
+    background: var(--color-navy);
+    color: var(--color-white);
+    padding: var(--space-md) var(--space-lg);
+}
+
+.site-nav {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-md);
+}
+
+.brand {
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links a {
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.page-container {
+    width: min(1100px, calc(100% - 2rem));
+    margin-inline: auto;
+    padding-block: var(--space-xl);
+}
+
+.panel,
+.card {
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: var(--space-lg);
+    box-shadow: var(--shadow);
+}
+
+.muted {
+    color: var(--color-muted);
+}
+
+.button {
+    display: inline-block;
+    padding: var(--space-sm) var(--space-lg);
+    border-radius: var(--radius);
+    background: var(--color-teal);
+    color: var(--color-white);
+    text-decoration: none;
+    border: 0;
+    font-weight: bold;
+}
+
+/* Assignment 1 – TODO: experiment with flex-direction and axis alignment. */
+.assignment-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-md);
+}
+
+/* Assignment 2 – wrapping cards with gap; no margin spacing hacks. */
+.card-row {
+    display: flex;
+    flex-flow: row wrap;
+    gap: var(--space-md);
+}
+
+.card {
+    flex: 1 1 250px;
+}
+
+/* Assignment 3 – fixed sidebar + flexible main area. */
+.content-layout {
+    display: flex;
+    gap: var(--space-lg);
+    align-items: flex-start;
+}
+
+.sidebar {
+    flex: 0 0 250px;
+}
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Assignment 4 – centred hero. */
+.hero {
+    min-height: 60vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-md);
+    padding: var(--space-xl);
+    text-align: center;
+    color: var(--color-white);
+    background: linear-gradient(135deg, var(--color-navy), var(--color-teal));
+    border-radius: var(--radius);
+}
+
+/* Stretch idea: change the layout to a column below a chosen breakpoint.
+   Full responsive polish is covered in Day 30. */
+@media (max-width: 600px) {
+    .site-nav {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .content-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        flex-basis: auto;
+        width: 100%;
+    }
+}
+
+.site-footer {
+    padding: var(--space-lg);
+    text-align: center;
+    color: var(--color-muted);
+}

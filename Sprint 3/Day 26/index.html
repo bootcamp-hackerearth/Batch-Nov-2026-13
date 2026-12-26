@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trainee Portal - Home</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ffffff;
+            color: #000000;
+            line-height: 1.6;
+            margin: 20px;
+        }
+
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            top: 10px;
+            background-color: #000000;
+            color: #ffffff;
+            padding: 10px;
+            z-index: 1000;
+        }
+
+        .skip-link:focus {
+            left: 10px;
+        }
+
+        a:focus-visible {
+            outline: 3px solid #005fcc;
+            outline-offset: 3px;
+        }
+
+        nav a {
+            margin-right: 15px;
+        }
+
+        nav a[aria-current="page"] {
+            font-weight: bold;
+            text-decoration: underline;
+        }
+
+        main {
+            margin-top: 25px;
+        }
+
+        .welcome-section {
+            background-color: #eeeeee;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .feature-list li {
+            margin-bottom: 10px;
+        }
+
+        footer {
+            margin-top: 40px;
+            border-top: 1px solid #777777;
+            padding-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Skip link: first focusable element -->
+    <a href="#main-content" class="skip-link">
+        Skip to main content
+    </a>
+
+    <header>
+        <h1>Trainee Portal</h1>
+
+        <nav aria-label="Main navigation">
+            <a href="index.html" aria-current="page">Home</a>
+            <a href="trainees.html">Trainees</a>
+            <a href="trainee-create.html">Create Trainee</a>
+        </nav>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+
+        <section class="welcome-section">
+            <h2>Welcome to the Trainee Portal!</h2>
+
+            <p>
+                This portal helps us manage trainee information
+                in one place.
+            </p>
+
+            <p>
+                We can view trainee records, check scores,
+                create new trainees and update existing details.
+            </p>
+        </section>
+
+        <section>
+            <h2>Available Features</h2>
+
+            <ul class="feature-list">
+                <li>
+                    <a href="trainees.html">
+                        View All Trainees
+                    </a>
+                </li>
+
+                <li>
+                    <a href="trainee-create.html">
+                        Create a New Trainee
+                    </a>
+                </li>
+
+                <li>
+                    <a href="trainee-detail.html?id=1">
+                        View Sample Trainee Details
+                    </a>
+                </li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Portal Information</h2>
+
+            <p><strong>Program:</strong> UST ELEVATE</p>
+            <p><strong>Project:</strong> Trainee Management</p>
+            <p><strong>Technology:</strong> HTML5</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 UST ELEVATE - Trainee Portal</p>
+    </footer>
+
+</body>
+</html>

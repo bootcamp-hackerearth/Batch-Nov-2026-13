@@ -1,0 +1,216 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Trainee | Trainee Portal</title>
+    <link rel="stylesheet" href="../Day27/styles.css">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            color: #000;
+            background: #fff;
+            margin: 20px;
+            line-height: 1.6;
+        }
+
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            top: 10px;
+            background: #000;
+            color: #fff;
+            padding: 10px;
+        }
+
+        .skip-link:focus {
+            left: 10px;
+            z-index: 100;
+        }
+
+        a:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        button:focus-visible {
+            outline: 3px solid #005fcc;
+            outline-offset: 3px;
+        }
+
+        nav a {
+            margin-right: 15px;
+        }
+
+        nav a[aria-current="page"] {
+            font-weight: bold;
+            text-decoration: underline;
+        }
+
+        form {
+            max-width: 600px;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+        }
+
+        input,
+        select {
+            padding: 8px;
+            margin-top: 5px;
+            max-width: 100%;
+        }
+
+        fieldset {
+            margin-top: 20px;
+            padding: 15px;
+        }
+
+        fieldset label {
+            display: block;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin: 15px 8px 0 0;
+            cursor: pointer;
+        }
+
+        footer {
+            margin-top: 40px;
+            border-top: 1px solid #777;
+            padding-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header>
+        <h1>Trainee Portal</h1>
+
+        <nav aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="trainees.html">Trainees</a>
+            <a href="trainee-create.html">Create Trainee</a>
+        </nav>
+        <link rel="stylesheet" href="../Day27/styles.css">
+    </header>
+
+    <main id="main-content" tabindex="-1">
+
+        <h2>Edit Trainee Details</h2>
+        <p>Update the trainee information below.</p>
+
+        <form action="#" method="get">
+
+            <input type="hidden" name="trainee_id" value="101">
+
+            <fieldset>
+                <legend>Personal Information</legend>
+
+                <label for="full-name">Full Name:</label>
+                <input
+                    type="text"
+                    id="full-name"
+                    name="full_name"
+                    value="Alice Johnson"
+                    required
+                    minlength="2">
+
+                <label for="email">Email Address:</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    value="alice@example.com"
+                    required>
+
+                <label for="score">Score:</label>
+                <input
+                    type="number"
+                    id="score"
+                    name="score"
+                    value="92"
+                    min="0"
+                    max="100"
+                    required>
+
+                <label for="joined-date">Joined Date:</label>
+                <input
+                    type="date"
+                    id="joined-date"
+                    name="joined_date"
+                    value="2026-11-16"
+                    required>
+
+                <label for="batch">Batch:</label>
+                <select id="batch" name="batch" required>
+                    <option value="">Select a batch</option>
+                    <option value="13" selected>Batch 13</option>
+                    <option value="14">Batch 14</option>
+                    <option value="15">Batch 15</option>
+                </select>
+            </fieldset>
+
+            <fieldset>
+                <legend>Trainee Tags</legend>
+
+                <label>
+                    <input type="checkbox" name="tags" value="Remote" checked>
+                    Remote
+                </label>
+
+                <label>
+                    <input type="checkbox" name="tags" value="Mentor Assigned">
+                    Mentor Assigned
+                </label>
+            </fieldset>
+
+            <fieldset>
+                <legend>Trainee Status</legend>
+
+                <label>
+                    <input type="radio" name="status" value="Active" checked>
+                    Active
+                </label>
+
+                <label>
+                    <input type="radio" name="status" value="Paused">
+                    Paused
+                </label>
+
+                <label>
+                    <input type="radio" name="status" value="Completed">
+                    Completed
+                </label>
+            </fieldset>
+
+            <button type="submit">Save Changes</button>
+
+            <button
+                type="button"
+                onclick="window.location.href='trainees.html'">
+                Cancel
+            </button>
+
+            <button
+                type="reset"
+                aria-label="Reset trainee form to original values">
+                Reset Form
+            </button>
+
+        </form>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 UST ELEVATE Trainee Portal</p>
+    </footer>
+
+</body>
+</html>

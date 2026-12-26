@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment 3 – Sidebar and Main</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <header class="site-header"><nav class="site-nav"><h1 class="brand">Trainee Portal</h1><a href="../index.html">Home</a></nav></header>
+    <main class="page-container">
+        <h2>Assignment 3 – Sidebar + Main Content Layout</h2>
+        <div class="content-layout">
+            <aside class="sidebar panel">
+                <h3>Sidebar</h3>
+                <p>Fixed-width navigation area.</p>
+                <ul><li>Dashboard</li><li>Profile</li><li>Reports</li></ul>
+            </aside>
+            <section class="main-content panel">
+                <h3>Main content</h3>
+                <p>This area expands to use the remaining available width.</p>
+                <p>Resize the browser and observe the sidebar and main content.</p>
+            </section>
+        </div>
+        <section class="panel" style="margin-top:1.5rem;">
+            <h3>Your tasks</h3>
+            <ol>
+                <li>Confirm the sidebar uses <code>flex: 0 0 250px</code> and main content uses <code>flex: 1</code>.</li>
+                <li>Resize the browser and describe what stays fixed and what adapts in a CSS comment.</li>
+                <li>Experiment with <code>order</code>. Restore the logical HTML order afterwards and explain the accessibility concern.</li>
+                <li>Try a column layout at a narrow width. Day 30 will cover responsive breakpoints in more detail.</li>
+                <li>Write your keyboard-only user reflection in a CSS comment.</li>
+            </ol>
+        </section>
+    </main>
+</body>
+</html>

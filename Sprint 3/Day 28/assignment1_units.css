@@ -1,0 +1,115 @@
+
+html {
+    font-size: 16px;
+}
+
+/* Basic page styling */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 1rem;
+    background-color: #f4f4f4;
+    color: #374151;
+    line-height: 1.5;
+}
+
+header,
+main,
+footer {
+    background-color: white;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    border-radius: 0.5rem;
+}
+
+section {
+    margin-bottom: 2rem;
+}
+
+h2 {
+    color: #1B3A6B;
+    margin-bottom: 1rem;
+}
+
+
+.em-level-one {
+    font-size: 1.5em;
+    background-color: lightblue;
+    padding: 0.5rem;
+}
+
+.em-level-two {
+    font-size: 1.5em;
+    background-color: lightgreen;
+    padding: 0.5rem;
+}
+
+.em-level-three {
+    font-size: 1.5em;
+    background-color: lightyellow;
+    padding: 0.5rem;
+}
+
+.rem-level-one {
+    font-size: 1.5rem;
+    background-color: lightblue;
+    padding: 0.5rem;
+}
+
+.rem-level-two {
+    font-size: 1.5rem;
+    background-color: lightgreen;
+    padding: 0.5rem;
+}
+
+.rem-level-three {
+    font-size: 1.5rem;
+    background-color: lightyellow;
+    padding: 0.5rem;
+}
+
+
+
+.container {
+    width: min(90%, 1200px);
+    margin: 0 auto;
+    padding: 1rem;
+    background-color: #e0f2fe;
+    border: 1px solid #2563eb;
+}
+
+
+.fluid-heading {
+    font-size: clamp(1.5rem, 4vw, 3rem);
+    color: #0F6E56;
+}
+
+
+.two-column-layout {
+    display: grid;
+
+
+    grid-template-columns: 250px calc(100% - 250px - 2rem);
+
+    gap: 2rem;
+}
+
+.fixed-column {
+    background-color: #dbeafe;
+    padding: 1rem;
+}
+
+.remaining-column {
+    background-color: #dcfce7;
+    padding: 1rem;
+}
+
+footer {
+    text-align: center;
+}

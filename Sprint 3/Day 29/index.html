@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 29 – Flexbox Assignments</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="site-nav" aria-label="Main navigation">
+            <h1 class="brand">Trainee Portal</h1>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#trainees">Trainees</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="page-container" id="home">
+        <section class="hero">
+            <h2>Welcome to the Trainee Portal</h2>
+            <p>Day 29 practice: CSS Flexbox layouts.</p>
+            <a class="button" href="#trainees">Explore trainees</a>
+        </section>
+
+        <section class="content-layout" id="about" aria-label="Page content">
+            <aside class="sidebar panel">
+                <h2>Quick links</h2>
+                <ul>
+                    <li><a href="#trainees">Trainee cards</a></li>
+                    <li><a href="Assignment1/index.html">Assignment 1</a></li>
+                    <li><a href="Assignment2/index.html">Assignment 2</a></li>
+                    <li><a href="Assignment3/index.html">Assignment 3</a></li>
+                </ul>
+            </aside>
+
+            <div class="main-content">
+                <section id="trainees">
+                    <h2>Trainee overview</h2>
+                    <p class="muted">A responsive card row using Flexbox wrapping and gap.</p>
+                    <div class="card-row">
+                        <article class="card">
+                            <h3>Arun</h3>
+                            <p>Python trainee</p>
+                        </article>
+                        <article class="card">
+                            <h3>Meera</h3>
+                            <p>Frontend trainee</p>
+                        </article>
+                        <article class="card">
+                            <h3>Rahul</h3>
+                            <p>Full-stack trainee</p>
+                        </article>
+                    </div>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>Day 29 – CSS3 Layouts: Flexbox</p>
+    </footer>
+</body>
+</html>

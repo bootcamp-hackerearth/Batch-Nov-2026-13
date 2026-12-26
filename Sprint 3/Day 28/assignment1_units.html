@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 28 - Assignment 1: CSS Units</title>
+    <link rel="stylesheet" href="assignment1_units.css">
+</head>
+<body>
+
+    <header>
+        <h1>CSS Units Demonstration</h1>
+        <p>Day 28 - Assignment 1</p>
+    </header>
+
+    <main>
+        <section>
+            <h2>1. Nested EM Demonstration</h2>
+
+            <div class="em-level-one">
+                Level 1 - 1.5em
+
+                <div class="em-level-two">
+                    Level 2 - 1.5em
+
+                    <div class="em-level-three">
+                        Level 3 - 1.5em
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <section>
+            <h2>2. REM Demonstration</h2>
+
+            <div class="rem-level-one">
+                Level 1 - 1.5rem
+
+                <div class="rem-level-two">
+                    Level 2 - 1.5rem
+
+                    <div class="rem-level-three">
+                        Level 3 - 1.5rem
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <section>
+            <h2>3. Responsive Container Using min()</h2>
+
+            <div class="container">
+                <p>
+                    This container uses min(90%, 1200px).
+                    It adjusts to the available screen width
+                    but does not grow beyond its maximum width.
+                </p>
+            </div>
+        </section>
+
+        
+        <section>
+            <h2>4. Fluid Heading Using clamp()</h2>
+
+            <h3 class="fluid-heading">
+                Resize Your Browser Window!
+            </h3>
+
+            <p>
+                The heading changes size according to the
+                browser width, within its minimum and maximum.
+            </p>
+        </section>
+
+        
+        <section>
+            <h2>5. Stretch - calc() Two-Column Layout</h2>
+
+            <div class="two-column-layout">
+                <div class="fixed-column">
+                    Fixed Column (250px)
+                </div>
+
+                <div class="remaining-column">
+                    Remaining Column
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Day 28 CSS Assignment 1 Completed</p>
+    </footer>
+
+</body>
+</html>

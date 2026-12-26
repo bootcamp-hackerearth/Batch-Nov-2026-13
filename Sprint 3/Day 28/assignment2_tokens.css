@@ -1,0 +1,142 @@
+
+:root {
+    /* Colour tokens */
+    --color-navy: #1B3A6B;
+    --color-teal: #0F6E56;
+    --color-text: #374151;
+    --color-muted: #6B7280;
+    --color-border: #D1D5DB;
+    --color-background: #FFFFFF;
+    --color-background-alt: #F3F4F6;
+
+    /* Spacing tokens */
+    --space-xs: 0.25rem;
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+    --space-lg: 2rem;
+    --space-xl: 4rem;
+
+    /* Font token */
+    --font-body: "Segoe UI", Arial, sans-serif;
+}
+
+
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--color-text);
+    background-color: var(--color-background-alt);
+    margin: 0;
+    padding: var(--space-md);
+    line-height: 1.5;
+}
+
+
+.header {
+    background-color: var(--color-navy);
+    color: var(--color-background);
+    padding: var(--space-lg);
+    margin-bottom: var(--space-lg);
+    border-radius: var(--space-sm);
+}
+
+.header h1 {
+    margin-bottom: var(--space-sm);
+}
+
+/* 4. MAIN CONTAINER */
+
+.container {
+    width: min(90%, 1200px);
+    margin: 0 auto;
+}
+
+/* 5. CARDS */
+
+.card {
+    background-color: var(--color-background);
+    padding: var(--space-lg);
+    margin-bottom: var(--space-lg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--space-sm);
+}
+
+.card h2 {
+    color: var(--color-navy);
+    margin-bottom: var(--space-md);
+}
+
+/* 6. COLOUR PALETTE */
+
+.color-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+}
+
+.color-box {
+    padding: var(--space-lg);
+    border-radius: var(--space-sm);
+    min-width: 100px;
+    text-align: center;
+}
+
+.navy {
+    background-color: var(--color-navy);
+    color: var(--color-background);
+}
+
+.teal {
+    background-color: var(--color-teal);
+    color: var(--color-background);
+}
+
+.text-color {
+    background-color: var(--color-text);
+    color: var(--color-background);
+}
+
+.muted {
+    background-color: var(--color-muted);
+    color: var(--color-background);
+}
+
+.border-color {
+    background-color: var(--color-border);
+    color: var(--color-text);
+}
+
+.spacing-small {
+    padding: var(--space-xs);
+    margin-bottom: var(--space-sm);
+    background-color: var(--color-background-alt);
+}
+
+.spacing-medium {
+    padding: var(--space-md);
+    margin-bottom: var(--space-md);
+    background-color: var(--color-background-alt);
+}
+
+.spacing-large {
+    padding: var(--space-lg);
+    margin-bottom: var(--space-lg);
+    background-color: var(--color-background-alt);
+}
+.fallback-example {
+    color: var(--color-accent, #6B7280);
+}
+
+.footer {
+    background-color: var(--color-teal);
+    color: var(--color-background);
+    padding: var(--space-lg);
+    text-align: center;
+    border-radius: var(--space-sm);
+}

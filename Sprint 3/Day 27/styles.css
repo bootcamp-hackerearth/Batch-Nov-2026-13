@@ -1,0 +1,228 @@
+/* Universal reset - must be the first CSS rule */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+p {
+    color: blue;
+}
+
+/* Class selector */
+.example {
+    color: green;
+}
+
+/* ID selector */
+#special-example {
+    color: red;
+}
+
+/* Same specificity: first rule */
+.order-example {
+    color: orange;
+}
+
+/* Same specificity: later rule wins */
+.order-example {
+    color: purple;
+}
+
+/* Reverse order demonstration */
+.reverse-example {
+    color: brown;
+}
+
+.reverse-example {
+    color: darkgreen;
+}
+
+/* Basic page styling */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    padding: 20px;
+}
+
+header,
+main,
+footer {
+    background-color: white;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+}
+
+h1,
+h2 {
+    color: #222;
+}
+
+section {
+    margin-bottom: 25px;
+}
+
+/* Assignment 2: CSS Selectors */
+
+/* Type selector */
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+/* Attribute selector */
+input[type="text"],
+input[type="email"],
+input[type="number"] {
+    padding: 8px;
+    border: 1px solid #999;
+    border-radius: 4px;
+    margin-bottom: 12px;
+}
+
+/* Attribute selector for buttons */
+button[type="submit"] {
+    background-color: #2563eb;
+    color: white;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Pseudo-class */
+button:hover {
+    background-color: #1e40af;
+}
+
+/* Keyboard accessibility */
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid orange;
+    outline-offset: 3px;
+}
+
+/* Descendant combinator */
+form label {
+    color: #333;
+}
+
+/* Child combinator */
+form > button {
+    margin-top: 10px;
+}
+
+/* Pseudo-element */
+h2::after {
+    content: " ★";
+    color: orange;
+}
+
+/* Assignment 3: CSS Box Model */
+
+/* Demonstration 1: content-box */
+.content-box {
+    box-sizing: content-box;
+    width: 200px;
+    padding: 20px;
+    border: 5px solid blue;
+    margin: 20px;
+    background-color: lightblue;
+}
+
+/*
+Total width:
+200px content
++ 40px padding
++ 10px border
+= 250px
+
+Margin is outside the element, so it is not included.
+*/
+
+/* Demonstration 2: border-box */
+.border-box {
+    box-sizing: border-box;
+    width: 200px;
+    padding: 20px;
+    border: 5px solid green;
+    margin: 20px;
+    background-color: lightgreen;
+}
+
+/* Demonstration 3: universal box sizing */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+.universal-box {
+    width: 200px;
+    padding: 20px;
+    border: 5px solid purple;
+    margin: 20px;
+    background-color: lavender;
+}
+
+/* Assignment 4: Complete Starter Stylesheet */
+
+/* Body typography */
+body {
+    font-family: Arial, sans-serif;
+    color: #374151;
+    line-height: 1.5;
+}
+
+/* Links */
+a {
+    color: #0F6E56;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Table basics */
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+th,
+td {
+    padding: 8px 12px;
+    border: 1px solid #D1D5DB;
+    text-align: left;
+}
+
+/* Horizontal scrolling wrapper */
+.gradebook-wrapper {
+    overflow-x: auto;
+}
+/* Margin collapsing demonstration */
+.first-margin {
+    margin-bottom: 20px;
+    background-color: lightblue;
+}
+
+.second-margin {
+    margin-top: 30px;
+    background-color: lightgreen;
+}
+
+/* Keep the table wrapper scrollable when needed */
+.gradebook-wrapper {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.gradebook-wrapper table {
+    min-width: 650px;
+}

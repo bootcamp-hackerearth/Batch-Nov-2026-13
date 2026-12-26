@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment 1 – Navbar Flexbox</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="assignment-nav" aria-label="Main navigation">
+            <h1 class="brand">Trainee Portal</h1>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="#trainees">Trainees</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main class="page-container">
+        <section class="panel">
+            <h2>Assignment 1 – The Navbar, Properly Aligned</h2>
+            <p>The navbar uses <code>display: flex</code>, <code>justify-content: space-between</code>,
+            and <code>align-items: center</code>.</p>
+            <h3>Your tasks</h3>
+            <ol>
+                <li>Inspect the navbar and confirm the brand and links sit at opposite ends.</li>
+                <li>Temporarily set <code>flex-direction: column</code> on <code>.assignment-nav</code>.
+                    Add a CSS comment explaining how the main and cross axes change.</li>
+                <li>Restore <code>row</code> and create a square element that centres its content using
+                    <code>justify-content: center</code> and <code>align-items: center</code>.</li>
+                <li>Write your reflection as a CSS comment in <code>styles.css</code>.</li>
+            </ol>
+            <div class="panel" style="display:flex; justify-content:center; align-items:center; width:120px; height:120px;">
+                Centred
+            </div>
+            <!-- TODO: Move the inline demo styles into a named CSS class in styles.css. -->
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,142 @@
+
+/* Colour and spacing tokens */
+:root {
+    --color-primary: #1B3A6B;
+    --color-secondary: #0F6E56;
+    --color-accent: #F59E0B;
+    --color-text: #374151;
+    --color-background: #F3F4F6;
+    --color-white: #FFFFFF;
+    --color-border: #D1D5DB;
+
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+    --space-lg: 2rem;
+}
+
+/* Universal box sizing */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* Page styling */
+body {
+    margin: 0;
+    padding: var(--space-lg);
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--color-text);
+    background-color: var(--color-background);
+    line-height: 1.6;
+}
+
+/* Header and footer */
+header,
+footer {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    padding: var(--space-lg);
+    margin-bottom: var(--space-lg);
+    border-radius: 0.5rem;
+}
+
+main {
+    width: min(100%, 75rem);
+    margin-inline: auto;
+}
+
+.card {
+    background-color: var(--color-white);
+    padding: var(--space-lg);
+    margin-bottom: var(--space-lg);
+    border: 1px solid var(--color-border);
+    border-radius: 0.5rem;
+}
+
+h2 {
+    color: var(--color-primary);
+}
+
+/* 1. HEX, RGB and HSL colours */
+.color-box {
+    padding: var(--space-md);
+    margin-bottom: var(--space-sm);
+    color: var(--color-white);
+    border-radius: 0.5rem;
+}
+
+.hex-color {
+    background-color: #1B3A6B;
+}
+
+.rgb-color {
+    background-color: rgb(15, 110, 86);
+}
+
+.hsl-color {
+    background-color: hsl(38, 92%, 50%);
+}
+
+/* 2. RGBA transparency */
+.rgba-box {
+    padding: var(--space-lg);
+    border-radius: 0.5rem;
+    background-color: rgba(27, 58, 107, 0.5);
+    color: var(--color-white);
+}
+
+/* 3. Linear gradient */
+.linear-gradient {
+    padding: var(--space-lg);
+    border-radius: 0.5rem;
+    color: var(--color-white);
+    background: linear-gradient(
+        90deg,
+        var(--color-primary),
+        var(--color-secondary)
+    );
+}
+
+/* 4. Radial gradient */
+.radial-gradient {
+    padding: var(--space-lg);
+    border-radius: 0.5rem;
+    color: var(--color-white);
+    background: radial-gradient(
+        circle,
+        var(--color-accent),
+        var(--color-primary)
+    );
+}
+
+/* 5. currentColor */
+.current-color-button {
+    color: var(--color-secondary);
+    border: 2px solid currentColor;
+    padding: var(--space-md);
+    background-color: transparent;
+    border-radius: 0.5rem;
+}
+
+.current-color-text {
+    color: var(--color-primary);
+    border-left: 3px solid currentColor;
+    padding-left: var(--space-md);
+}
+
+/* 6. Light and dark theme examples */
+.theme-light {
+    background-color: #FFFFFF;
+    color: #374151;
+    padding: var(--space-lg);
+    margin-bottom: var(--space-md);
+    border: 1px solid var(--color-border);
+}
+
+.theme-dark {
+    background-color: #1F2937;
+    color: #FFFFFF;
+    padding: var(--space-lg);
+    border-radius: 0.5rem;
+}

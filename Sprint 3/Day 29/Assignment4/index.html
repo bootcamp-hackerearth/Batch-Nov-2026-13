@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment 4 – Full Flexbox Page</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="site-nav" aria-label="Main navigation">
+            <h1 class="brand">Trainee Portal</h1>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="#content">Learning</a></li>
+                <li><a href="#footer">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main class="page-container">
+        <section class="hero">
+            <h2>Build Your Skills</h2>
+            <p>Learn, practise and grow with the trainee community.</p>
+            <a class="button" href="#content">Start learning</a>
+        </section>
+
+        <section class="content-layout" id="content" style="margin-top:1.5rem;">
+            <aside class="sidebar panel">
+                <h2>Learning paths</h2>
+                <ul><li>HTML</li><li>CSS</li><li>Python</li><li>Flask</li></ul>
+            </aside>
+            <div class="main-content">
+                <h2>Featured topics</h2>
+                <div class="card-row">
+                    <article class="card"><h3>Flexbox</h3><p>One-dimensional layouts.</p></article>
+                    <article class="card"><h3>Responsive UI</h3><p>Layouts for different screens.</p></article>
+                    <article class="card"><h3>Accessibility</h3><p>Inclusive experiences.</p></article>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="site-footer" id="footer">
+        <p>Day 29 – Full Flexbox-powered page</p>
+    </footer>
+    <!-- TODO: Test at 375px and 1024px, record one issue, fix it, and document the fix in styles.css. -->
+</body>
+</html>

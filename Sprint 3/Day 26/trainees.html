@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trainee Portal - All Trainees</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ffffff;
+            color: #000000;
+            line-height: 1.6;
+            margin: 20px;
+        }
+
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            top: 10px;
+            background: #000000;
+            color: #ffffff;
+            padding: 10px;
+            z-index: 1000;
+        }
+
+        .skip-link:focus {
+            left: 10px;
+        }
+
+        a:focus-visible {
+            outline: 3px solid #005fcc;
+            outline-offset: 3px;
+        }
+
+        nav a {
+            margin-right: 15px;
+        }
+
+        nav a[aria-current="page"] {
+            font-weight: bold;
+            text-decoration: underline;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        caption {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        th, td {
+            border: 1px solid #777777;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #eeeeee;
+        }
+
+        td a {
+            margin-right: 10px;
+        }
+
+        footer {
+            margin-top: 40px;
+            border-top: 1px solid #777777;
+            padding-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Skip link: first focusable element -->
+    <a href="#main-content" class="skip-link">
+        Skip to main content
+    </a>
+
+    <header>
+        <h1>Trainee Portal</h1>
+
+        <nav aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="trainees.html" aria-current="page">Trainees</a>
+            <a href="trainee-create.html">Create Trainee</a>
+        </nav>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+
+        <h2>All Trainees</h2>
+
+        <p>
+            Below is the list of registered trainees.
+            Select View to see complete details or Edit to
+            update a trainee's information.
+        </p>
+
+        <p>
+            <a href="trainee-create.html">+ Add New Trainee</a>
+        </p>
+
+        <table>
+            <caption>UST ELEVATE Trainee Gradebook</caption>
+
+            <thead>
+                <tr>
+                    <th scope="col">ID</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Batch</th>
+                    <th scope="col">Score</th>
+                    <th scope="col">Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>Alice Johnson</td>
+                    <td>Batch 13</td>
+                    <td>92</td>
+                    <td>
+                        <a href="trainee-detail.html?id=1">View</a>
+                        <a href="trainee-edit.html?id=1">Edit</a>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>2</td>
+                    <td>Bob Smith</td>
+                    <td>Batch 14</td>
+                    <td>85</td>
+                    <td>
+                        <a href="trainee-detail.html?id=2">View</a>
+                        <a href="trainee-edit.html?id=2">Edit</a>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>3</td>
+                    <td>Charlie Brown</td>
+                    <td>Batch 13</td>
+                    <td>78</td>
+                    <td>
+                        <a href="trainee-detail.html?id=3">View</a>
+                        <a href="trainee-edit.html?id=3">Edit</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 UST ELEVATE - Trainee Portal</p>
+    </footer>
+
+</body>
+</html>

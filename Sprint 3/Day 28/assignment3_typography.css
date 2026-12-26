@@ -1,0 +1,124 @@
+
+/* Root settings and design tokens */
+:root {
+    font-size: 16px;
+
+    --font-body: "Segoe UI", Arial, sans-serif;
+    --font-serif: Georgia, "Times New Roman", serif;
+    --font-mono: "Courier New", monospace;
+
+    --color-text: #374151;
+    --color-heading: #1B3A6B;
+    --color-background: #F3F4F6;
+    --color-card: #FFFFFF;
+    --color-border: #D1D5DB;
+
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+    --space-lg: 2rem;
+}
+
+/* Universal box sizing */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* Body typography */
+body {
+    margin: 0;
+    padding: var(--space-lg);
+    font-family: var(--font-body);
+    color: var(--color-text);
+    background-color: var(--color-background);
+    line-height: 1.6;
+}
+
+/* Header and footer */
+header,
+footer {
+    background-color: var(--color-heading);
+    color: var(--color-card);
+    padding: var(--space-lg);
+    border-radius: 0.5rem;
+    margin-bottom: var(--space-lg);
+}
+
+/* Main container */
+main {
+    width: min(100%, 75rem);
+    margin-inline: auto;
+}
+
+/* Sections */
+.card {
+    background-color: var(--color-card);
+    padding: var(--space-lg);
+    margin-bottom: var(--space-lg);
+    border: 1px solid var(--color-border);
+    border-radius: 0.5rem;
+}
+
+h1,
+h2 {
+    color: var(--color-heading);
+}
+
+header h1 {
+    color: var(--color-card);
+}
+
+/* 1. Font families */
+.serif-text {
+    font-family: var(--font-serif);
+}
+
+.sans-text {
+    font-family: var(--font-body);
+}
+
+.mono-text {
+    font-family: var(--font-mono);
+}
+
+/* 2. REM font scale */
+.text-small {
+    font-size: 0.875rem;
+}
+
+.text-normal {
+    font-size: 1rem;
+}
+
+.text-large {
+    font-size: 1.5rem;
+}
+
+.text-heading {
+    font-size: 2rem;
+}
+
+/* 3. Unitless line height */
+.line-height-example {
+    line-height: 1.8;
+    max-width: 40rem;
+}
+
+/* 4. Text overflow with ellipsis */
+.ellipsis-example {
+    width: 20rem;
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* 5. Font weight and alignment */
+.bold-text {
+    font-weight: 700;
+}
+
+.center-text {
+    text-align: center;
+}

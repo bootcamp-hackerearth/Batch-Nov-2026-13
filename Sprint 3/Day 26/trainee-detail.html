@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trainee Portal - Trainee Details</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ffffff;
+            color: #000000;
+            line-height: 1.6;
+            margin: 20px;
+        }
+
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            top: 10px;
+            background: #000000;
+            color: #ffffff;
+            padding: 10px;
+            z-index: 1000;
+        }
+
+        .skip-link:focus {
+            left: 10px;
+        }
+
+        a:focus-visible {
+            outline: 3px solid #005fcc;
+            outline-offset: 3px;
+        }
+
+        nav a {
+            margin-right: 15px;
+        }
+
+        nav a[aria-current="page"] {
+            font-weight: bold;
+            text-decoration: underline;
+        }
+
+        article {
+            border: 1px solid #777777;
+            padding: 20px;
+            margin-top: 20px;
+            max-width: 600px;
+        }
+
+        dt {
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        dd {
+            margin-left: 0;
+        }
+
+        footer {
+            margin-top: 40px;
+            border-top: 1px solid #777777;
+            padding-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Skip link: first focusable element -->
+    <a href="#main-content" class="skip-link">
+        Skip to main content
+    </a>
+
+    <header>
+        <h1>Trainee Portal</h1>
+
+        <nav aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="trainees.html">Trainees</a>
+            <a href="trainee-create.html">Create Trainee</a>
+        </nav>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+
+        <article>
+
+            <h2>Alice Johnson</h2>
+
+            <p>Trainee ID: 1</p>
+
+            <h3>Trainee Information</h3>
+
+            <dl>
+                <dt>Full Name</dt>
+                <dd>Alice Johnson</dd>
+
+                <dt>Email</dt>
+                <dd>alice@example.com</dd>
+
+                <dt>Batch</dt>
+                <dd>Batch 13</dd>
+
+                <dt>Score</dt>
+                <dd>92</dd>
+
+                <dt>Joined Date</dt>
+                <dd>2026-11-16</dd>
+
+                <dt>Status</dt>
+                <dd>Active</dd>
+
+                <dt>Tags</dt>
+                <dd>Remote</dd>
+            </dl>
+
+            <p>
+                <a href="trainee-edit.html?id=1">
+                    Edit This Trainee
+                </a>
+            </p>
+
+            <p>
+                <a href="trainees.html">
+                    Back to Trainee List
+                </a>
+            </p>
+
+        </article>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 UST ELEVATE - Trainee Portal</p>
+    </footer>
+
+</body>
+</html>
