@@ -1,11 +1,10 @@
 
-/* =========================================
-   DAY 27 - CSS3 COMPLETE STYLESHEET
-   Assignment 1, 2, 3 and 4
-   ========================================= */
+/* =====================================================
+   SPRINT 3 - DAY 27 + DAY 28 FINAL STYLESHEET
+   ===================================================== */
 
-/* ASSIGNMENT 3 & 4: UNIVERSAL BOX-SIZING RESET
-   This must always be the first CSS rule. */
+/* 1. UNIVERSAL RESET */
+
 *,
 *::before,
 *::after {
@@ -14,36 +13,190 @@
     padding: 0;
 }
 
-/* Basic page styles */
-body {
-    font-family: Arial, sans-serif;
-    color: #374151;
-    line-height: 1.5;
-    padding: 20px;
+/* 2. DAY 28 - DESIGN TOKENS */
+
+:root {
+    font-size: 16px;
+
+    /* Colour tokens */
+    --color-navy: #1B3A6B;
+    --color-teal: #0F6E56;
+    --color-text: #374151;
+    --color-muted: #6B7280;
+    --color-border: #D1D5DB;
+    --color-bg: #FFFFFF;
+    --color-bg-alt: #F3F4F6;
+    --color-danger: #DC2626;
+    --color-warning: #F59E0B;
+
+    /* RGBA transparency */
+    --color-overlay: rgba(27, 58, 107, 0.7);
+
+    /* HSL variations */
+    --color-teal-light: hsl(165, 80%, 85%);
+    --color-teal-dark: hsl(165, 80%, 25%);
+
+    /* Spacing tokens */
+    --space-xs: 0.25rem;
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+    --space-lg: 2rem;
+    --space-xl: 4rem;
+
+    /* Typography tokens */
+    --font-body: 'Segoe UI', Arial, Helvetica, sans-serif;
+    --font-code: 'Courier New', Consolas, monospace;
+    --font-size-base: 1rem;
 }
 
-h1, h2, h3 {
-    margin-bottom: 15px;
+/* 3. GLOBAL STYLES */
+
+body {
+    font-family: var(--font-body);
+    font-size: var(--font-size-base);
+    color: var(--color-text);
+    background: var(--color-bg);
+    line-height: 1.5;
+    padding: var(--space-md);
+}
+
+code,
+pre {
+    font-family: var(--font-code);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
 }
 
 p {
-    margin-bottom: 15px;
+    margin-bottom: var(--space-md);
+    line-height: 1.5;
 }
 
-/* =========================================
-   ASSIGNMENT 1: CASCADE AND SPECIFICITY
-   ========================================= */
+/* 4. DAY 28 ASSIGNMENT 1 - CSS UNITS */
 
-/* Prediction:
-   ID selector has higher specificity than class and element.
-   Expected winner: #cascade-demo (red).
-   Specificity: ID > Class > Element.
+/* Nested EM demonstration */
+
+.outer {
+    font-size: 20px;
+}
+
+.inner {
+    font-size: 1.5em;
+    /* 20px x 1.5 = 30px */
+}
+
+.innermost {
+    font-size: 1.5em;
+    /* Actual DevTools measurement: 45px */
+}
+
+/* REM demonstration */
+
+.outer-rem {
+    font-size: 20px;
+}
+
+.inner-rem {
+    font-size: 1.5em;
+}
+
+.innermost-rem {
+    font-size: 1.5rem;
+    /* Expected: 24px with 16px root size */
+}
+
+/* Percentage units */
+
+.percentage-sidebar {
+    width: 30%;
+}
+
+/* Viewport units */
+
+.viewport-hero {
+    min-height: 60vh;
+}
+
+.viewport-heading {
+    font-size: 5vw;
+}
+
+/* MIN responsive container */
+
+.container,
+.page-container {
+    width: min(90%, 1200px);
+    margin-inline: auto;
+}
+
+/* MAX demonstration */
+
+.max-sidebar {
+    width: max(200px, 20%);
+}
+
+/* CLAMP responsive heading */
+
+.responsive-heading {
+    font-size: clamp(1.5rem, 4vw, 3rem);
+}
+
+/* CALC two-column layout */
+
+.two-column {
+    display: grid;
+    grid-template-columns: 250px minmax(0, calc(100% - 250px - 2rem));
+    gap: 2rem;
+    width: 100%;
+}
+
+.two-column aside {
+    background: var(--color-bg-alt);
+    padding: var(--space-md);
+}
+
+.two-column main {
+    min-width: 0;
+    background: var(--color-teal-light);
+    padding: var(--space-md);
+}
+
+/* DAY 28 ASSIGNMENT 1 REFLECTION
+
+   Nested EM:
+   Outer = 20px
+   Inner = 30px
+   Innermost = 45px (verified in DevTools)
+
+   REM:
+   1.5rem x 16px = 24px (expected value)
+
+   EM depends on the parent font size and compounds
+   when nested. REM depends on the root font size.
+
+   MIN limits the container to 1200px or 90% width,
+   whichever is smaller.
+
+   MAX provides a minimum width of 200px or 20%,
+   whichever is larger.
+
+   CLAMP keeps heading size between 1.5rem and 3rem.
+
+   CALC calculates the remaining width after subtracting
+   the fixed 250px sidebar and 2rem gap.
+
+   Responsive observation:
+   Small screens use the minimum clamp value when needed.
+   Medium screens use the preferred fluid value.
+   Large screens stop at the maximum clamp value.
 */
 
-/* Reversed order: ID, class, element.
-   ID still wins because specificity is higher. */
+/* 5. DAY 27 ASSIGNMENT 1 - CASCADE */
 
-p {
+.cascade-demo {
     color: green;
 }
 
@@ -52,174 +205,315 @@ p {
 }
 
 #cascade-demo {
-    color: red;
+    color: var(--color-danger);
     font-weight: bold;
 }
 
-/* Same-specificity demonstration.
-   Both selectors have equal specificity.
-   The later rule wins: purple. */
+/* Same specificity: later rule wins */
 
 .order-first {
-    color: blue;
+    color: var(--color-navy);
 }
 
 .order-second {
     color: purple;
 }
 
-/* =========================================
-   ASSIGNMENT 2: SELECTORS
-   ========================================= */
+/* 6. DAY 27 ASSIGNMENT 2 - SELECTORS */
 
-/* Type selector: navigation */
 nav {
-    background-color: #1f2937;
-    padding: 15px;
-    margin-bottom: 20px;
+    background: var(--color-navy);
+    padding: var(--space-md);
+    margin-bottom: var(--space-lg);
 }
 
 nav a {
     color: white;
     text-decoration: none;
-    margin-right: 15px;
+    margin-right: var(--space-md);
 }
 
-/* Hover pseudo-class for all links */
 a:hover {
+    color: var(--color-teal);
     text-decoration: underline;
-    color: #0f766e;
 }
 
-/* Focus-visible for keyboard accessibility */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-    outline: 3px solid #f59e0b;
+    outline: 3px solid var(--color-warning);
     outline-offset: 3px;
 }
 
-/* Reusable card classes */
 .card,
 .trainee-card,
 .form-card {
-    background-color: #f9fafb;
-    border: 1px solid #d1d5db;
+    background: var(--color-bg-alt);
+    border: 1px solid var(--color-border);
     border-radius: 8px;
-    padding: 20px;
-    margin-bottom: 20px;
+    padding: var(--space-lg);
+    margin-bottom: var(--space-lg);
 }
 
-/* Genuine unique landmark ID */
 #main-content {
     max-width: 1100px;
-    margin: 20px auto;
+    margin: var(--space-lg) auto;
 }
 
-/* Attribute selector */
 input[required] {
-    border-left: 3px solid #dc2626;
+    border-left: 3px solid var(--color-danger);
 }
 
-/* Stretch: required field asterisk */
 label:has(+ input[required])::after {
     content: " *";
-    color: red;
+    color: var(--color-danger);
     font-weight: bold;
 }
 
-/* Descendant selector:
-   Matches all links at any nesting level inside nav. */
+/* Descendant selector */
+
 nav a {
     text-decoration: none;
 }
 
-/* Child selector:
-   Matches only ul elements directly inside nav. */
+/* Child selector */
+
 nav > ul {
     list-style: none;
     display: flex;
-    gap: 15px;
+    gap: var(--space-md);
 }
 
-/* Difference:
-   Descendant selector matches nested elements at any depth.
-   Child selector matches direct children only. */
-
-/* Adjacent sibling selector */
 label + input {
-    margin-top: 5px;
+    margin-top: var(--space-xs);
 }
 
-/* =========================================
-   ASSIGNMENT 3: BOX MODEL
-   ========================================= */
+/* 7. DAY 27 ASSIGNMENT 3 - BOX MODEL */
 
 .box-model-demo {
     width: 300px;
     padding: 20px;
-    border: 2px solid #2563eb;
-    margin-bottom: 20px;
+    border: 2px solid var(--color-navy);
+    margin-bottom: var(--space-lg);
 }
 
-/* Content-box demonstration:
-   300px + 40px padding + 4px border = 344px */
+/* 300px content + 40px padding + 4px border = 344px */
+
 .content-box-demo {
     box-sizing: content-box;
 }
 
-/* Border-box demonstration:
-   Total rendered width remains 300px. */
+/* Total rendered width remains 300px */
+
 .border-box-demo {
     box-sizing: border-box;
 }
 
-/* =========================================
-   ASSIGNMENT 4: RESET AND MARGIN COLLAPSING
-   ========================================= */
+/* 8. DAY 27 ASSIGNMENT 4 - MARGIN COLLAPSING */
 
 .margin-one {
     margin-bottom: 20px;
-    background-color: #dbeafe;
+    background: #DBEAFE;
     padding: 10px;
 }
 
 .margin-two {
     margin-top: 30px;
-    background-color: #dcfce7;
+    background: #DCFCE7;
     padding: 10px;
 }
 
-/* Vertical gap is 30px, not 50px:
-   adjacent vertical margins collapse to the larger value. */
+/* Adjacent vertical margins collapse to 30px,
+   not 50px. */
 
-/* Table basics */
+/* 9. DAY 28 ASSIGNMENT 2 - CUSTOM PROPERTIES */
+
+.token-card {
+    background: var(--color-bg-alt);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    padding: var(--space-md);
+    margin-bottom: var(--space-lg);
+}
+
+/* Fallback stretch:
+   --color-accent is intentionally not defined.
+   The browser uses --color-muted as fallback. */
+
+.widget {
+    color: var(--color-accent, var(--color-muted));
+}
+
+/* Reflection:
+   CSS variables store reusable design values.
+   Changing --color-navy updates elements using that token.
+   Fallback is used when --color-accent is undefined.
+*/
+
+/* 10. DAY 28 ASSIGNMENT 3 - TYPOGRAPHY */
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-body);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: var(--space-md);
+}
+
+h1 {
+    font-size: clamp(1.5rem, 4vw, 3rem);
+}
+
+h2 {
+    font-size: 1.75rem;
+}
+
+h3 {
+    font-size: 1.25rem;
+}
+
+small,
+.caption {
+    font-size: 0.875rem;
+    color: var(--color-muted);
+}
+
+.status-label {
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: bold;
+}
+
+/* Three-property ellipsis */
+
+.trainee-name-cell,
+.trainee-name {
+    display: block;
+    max-width: 200px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Fluid typography stretch */
+
+.fluid-heading {
+    font-size: clamp(1.5rem, 4vw, 3rem);
+}
+
+.fluid-text {
+    font-size: clamp(0.875rem, 2vw, 1.25rem);
+    line-height: 1.5;
+}
+
+/* Reflection:
+   Font stacks provide fallback fonts.
+   REM provides predictable font sizing.
+   Unitless line-height scales with font size.
+   Text-transform changes visual presentation only.
+   Ellipsis requires nowrap, hidden overflow and
+   text-overflow together.
+   Without overflow:hidden, overflowing text remains visible.
+*/
+
+/* 11. DAY 28 ASSIGNMENT 4 - COLOURS */
+
+/* Linear gradient */
+
+.gradient-hero,
+.hero {
+    background: linear-gradient(
+        135deg,
+        var(--color-navy),
+        var(--color-teal)
+    );
+    color: white;
+    padding: var(--space-xl);
+}
+
+/* Radial gradient */
+
+.radial-background,
+.radial-badge {
+    background: radial-gradient(
+        circle,
+        var(--color-teal-light),
+        var(--color-teal-dark)
+    );
+    color: white;
+    padding: var(--space-lg);
+}
+
+/* RGBA overlay */
+
+.overlay {
+    background: var(--color-overlay);
+    color: white;
+    padding: var(--space-lg);
+}
+
+/* currentColor demonstration */
+
+.current-color-demo,
+.icon-button {
+    color: var(--color-teal);
+    border: 2px solid currentColor;
+    padding: var(--space-md);
+}
+
+/* HSL light and dark variations */
+
+.teal-light-demo {
+    background: var(--color-teal-light);
+    color: var(--color-text);
+    padding: var(--space-md);
+}
+
+.teal-dark-demo {
+    background: var(--color-teal-dark);
+    color: white;
+    padding: var(--space-md);
+}
+
+/* Reflection:
+   HEX represents standard brand colours.
+   RGBA supports transparency.
+   HSL makes lightness variations easier.
+   Linear gradients transition along a direction.
+   Radial gradients transition outward from a centre.
+   currentColor reuses the text colour for the border.
+   Design tokens make brand reskinning easier.
+*/
+
+/* 12. TABLE STYLES */
+
 table {
     border-collapse: collapse;
     width: 100%;
-    margin-bottom: 20px;
+    margin-bottom: var(--space-lg);
 }
 
 th,
 td {
-    padding: 8px 12px;
-    border: 1px solid #d1d5db;
+    padding: var(--space-sm) var(--space-md);
+    border: 1px solid var(--color-border);
     text-align: left;
 }
 
-/* Responsive table wrapper */
 .gradebook-wrapper {
     width: 100%;
     overflow-x: auto;
 }
 
-/* Overflow demonstrations */
+/* 13. OVERFLOW DEMONSTRATIONS */
+
 .overflow-container {
     width: 180px;
     height: 100px;
-    border: 2px solid #374151;
+    border: 2px solid var(--color-text);
     margin: 10px;
     padding: 5px;
 }
@@ -240,7 +534,8 @@ td {
     overflow: auto;
 }
 
-/* Basic form styles */
+/* 14. FORM STYLES */
+
 input,
 select,
 textarea,
@@ -251,4 +546,22 @@ button {
 
 button {
     cursor: pointer;
+}
+
+/* 15. RESPONSIVE STYLES */
+
+@media (max-width: 768px) {
+    .two-column {
+        grid-template-columns: 1fr;
+    }
+
+    nav > ul {
+        flex-wrap: wrap;
+    }
+
+    .card,
+    .form-card,
+    .trainee-card {
+        padding: var(--space-md);
+    }
 }

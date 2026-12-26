@@ -4,204 +4,402 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Day 27 - CSS Assignments</title>
-    <link rel="stylesheet" href="styles.css">
+
+    <title>Day 27 and Day 28 CSS Demonstrations</title>
+
+    <!-- Connect external stylesheet -->
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
+    <!-- NAVIGATION -->
     <nav>
         <ul>
-            <li><a href="#cascade">Cascade</a></li>
-            <li><a href="#selectors">Selectors</a></li>
-            <li><a href="#box-model">Box Model</a></li>
-            <li><a href="#reset">Reset</a></li>
+            <li><a href="#day27">Day 27</a></li>
+            <li><a href="#day28">Day 28</a></li>
+            <li><a href="#typography">Typography</a></li>
+            <li><a href="#colours">Colours</a></li>
         </ul>
     </nav>
 
     <main id="main-content">
 
-        <h1>Day 27 - CSS3 Assignments</h1>
+        <header class="card">
+            <h1>CSS3 Learning Demonstrations</h1>
+            <p>Day 27 and Day 28 assignments</p>
+        </header>
 
-        <!-- ASSIGNMENT 1: CASCADE -->
-        <section id="cascade">
-            <h2>Assignment 1 - Cascade and Specificity</h2>
+        <!-- =====================================
+             DAY 27 - ASSIGNMENT 1: CASCADE
+             ===================================== -->
 
-            <!-- Prediction before testing:
-                 ID selector wins because ID specificity
-                 is higher than class and element selectors. -->
+        <section id="day27" class="card">
+            <h2>Day 27 - Cascade and Specificity</h2>
 
             <p id="cascade-demo" class="highlight">
-                This paragraph demonstrates CSS specificity.
-                Expected color: RED.
+                ID selector wins over class and element selectors.
             </p>
-
-            <h3>Same Specificity - Source Order</h3>
 
             <p class="order-first order-second">
-                Both classes have equal specificity.
-                The later CSS rule wins: PURPLE.
+                Same specificity demonstration: later rule wins.
             </p>
-
-            <!-- Reflection:
-                 Earlier I would randomly change CSS rules.
-                 Now I check origin, specificity and source order
-                 to identify which rule wins.
-            -->
         </section>
 
-        <hr>
+        <!-- =====================================
+             DAY 27 - ASSIGNMENT 2: SELECTORS
+             ===================================== -->
 
-        <!-- ASSIGNMENT 2: SELECTORS -->
-        <section id="selectors">
-            <h2>Assignment 2 - CSS Selectors</h2>
+        <section class="card">
+            <h2>Day 27 - CSS Selectors</h2>
 
-            <div class="card">
-                <h3>Reusable Card One</h3>
-                <p>This card uses a reusable class selector.</p>
-            </div>
+            <nav>
+                <ul>
+                    <li><a href="#day27">Home</a></li>
+                    <li><a href="#day28">Assignments</a></li>
+                    <li><a href="#colours">Colours</a></li>
+                </ul>
+            </nav>
 
-            <div class="trainee-card">
-                <h3>Reusable Card Two</h3>
-                <p>This card uses another reusable class.</p>
-            </div>
+            <form>
+                <label for="trainee-name">Trainee Name</label>
+                <input
+                    type="text"
+                    id="trainee-name"
+                    name="trainee-name"
+                    placeholder="Enter trainee name"
+                    required
+                >
 
-            <div class="form-card">
-                <h3>Required Form</h3>
+                <button type="button">Submit</button>
+            </form>
 
-                <form>
-                    <label for="username">Username</label>
-                    <input id="username" type="text" required>
-
-                    <br>
-
-                    <label for="email">Email</label>
-                    <input id="email" type="email" required>
-
-                    <br>
-
-                    <button type="submit">Submit</button>
-                </form>
-            </div>
-
-            <!-- Descendant selector nav a matches links
-                 at any nesting level inside nav.
-                 Child selector nav > ul matches only
-                 the direct ul child of nav. -->
-
-            <!-- Reflection:
-                 Classes are reusable and maintainable.
-                 IDs are reserved for unique page landmarks.
-                 #main-content is the genuine landmark ID.
-            -->
+            <p>Required input uses an attribute selector.</p>
         </section>
 
-        <hr>
+        <!-- =====================================
+             DAY 27 - ASSIGNMENT 3: BOX MODEL
+             ===================================== -->
 
-        <!-- ASSIGNMENT 3: BOX MODEL -->
-        <section id="box-model">
-            <h2>Assignment 3 - Box Model</h2>
-
-            <h3>Content-box demonstration</h3>
+        <section class="card">
+            <h2>Day 27 - Box Model</h2>
 
             <div class="box-model-demo content-box-demo">
-                Width: 300px + Padding: 40px + Border: 4px.
-                Total rendered width: 344px.
+                Content-box: total rendered width is 344px.
             </div>
-
-            <h3>Border-box demonstration</h3>
 
             <div class="box-model-demo border-box-demo">
-                Total rendered width: 300px.
-                Padding and border are included.
+                Border-box: total rendered width is 300px.
             </div>
-
-            <!-- Reflection:
-                 Universal border-box makes sizing predictable.
-                 It avoids calculating padding and border separately.
-            -->
         </section>
 
-        <hr>
+        <!-- =====================================
+             DAY 27 - ASSIGNMENT 4: MARGIN COLLAPSING
+             ===================================== -->
 
-        <!-- ASSIGNMENT 4: RESET -->
-        <section id="reset">
-            <h2>Assignment 4 - Reset, Margin and Overflow</h2>
-
-            <h3>Margin collapsing</h3>
+        <section class="card">
+            <h2>Day 27 - Margin Collapsing</h2>
 
             <div class="margin-one">
-                First block - margin bottom 20px.
+                First element - margin bottom 20px
             </div>
 
             <div class="margin-two">
-                Second block - margin top 30px.
+                Second element - margin top 30px
             </div>
 
-            <!-- Expected vertical gap: 30px, not 50px.
-                 The larger adjacent vertical margin wins.
-            -->
+            <p>Expected vertical gap: 30px, not 50px.</p>
+        </section>
 
-            <h3>Responsive table overflow</h3>
+        <!-- =====================================
+             DAY 28 - ASSIGNMENT 1: EM UNITS
+             ===================================== -->
+
+        <section class="card">
+            <h2>Day 28 - Nested EM Demonstration</h2>
+
+            <div class="outer">
+                Outer Text - 20px
+
+                <div class="inner">
+                    Inner Text - 30px
+
+                    <div class="innermost">
+                        Innermost Text - Expected 45px
+                    </div>
+                </div>
+            </div>
+
+            <p>
+                Actual innermost font size measured in DevTools: 45px.
+            </p>
+        </section>
+
+        <!-- REM DEMONSTRATION -->
+
+        <section class="card">
+            <h2>REM Unit Demonstration</h2>
+
+            <div class="outer-rem">
+                Outer REM Text
+
+                <div class="inner-rem">
+                    Inner REM Text
+
+                    <div class="innermost-rem">
+                        Innermost REM Text - Expected 24px
+                    </div>
+                </div>
+            </div>
+
+            <p>
+                REM is calculated using the root font size of 16px.
+            </p>
+        </section>
+
+        <!-- MIN MAX CLAMP AND VIEWPORT UNITS -->
+
+        <section class="page-container card viewport-hero">
+            <h2 class="responsive-heading">
+                Responsive Heading Using CLAMP
+            </h2>
+
+            <p>
+                Resize the browser to observe responsive typography.
+            </p>
+
+            <p class="viewport-heading">
+                Viewport Width Demonstration
+            </p>
+
+            <p>
+                Container uses min(90%, 1200px).
+            </p>
+        </section>
+
+        <!-- CALC TWO COLUMN LAYOUT -->
+
+        <section class="card">
+            <h2>CALC Two-Column Layout</h2>
+
+            <div class="two-column">
+                <aside>
+                    Sidebar
+                    <br>
+                    Fixed width: 250px
+                </aside>
+
+                <main>
+                    Main Content
+                    <br>
+                    Remaining width calculated using calc().
+                </main>
+            </div>
+        </section>
+
+        <!-- =====================================
+             DAY 28 - ASSIGNMENT 2: DESIGN TOKENS
+             ===================================== -->
+
+        <section class="token-card">
+            <h2>CSS Custom Properties</h2>
+
+            <p>
+                This card uses reusable colour and spacing tokens.
+            </p>
+
+            <p class="widget">
+                Fallback colour demonstration.
+            </p>
+
+            <p>
+                The accent variable is undefined, so its fallback
+                colour is displayed.
+            </p>
+        </section>
+
+        <section class="card">
+            <h2>MAX and Percentage Units</h2>
+
+            <div class="max-sidebar">
+                MAX width demonstration
+            </div>
+
+            <div class="percentage-sidebar">
+                Percentage width demonstration
+            </div>
+        </section>
+
+        <!-- =====================================
+             DAY 28 - ASSIGNMENT 3: TYPOGRAPHY
+             ===================================== -->
+
+        <section id="typography" class="card">
+            <h2>Typography Demonstration</h2>
+
+            <h1>Heading One</h1>
+            <h2>Heading Two</h2>
+            <h3>Heading Three</h3>
+
+            <p class="fluid-text">
+                This paragraph demonstrates responsive typography
+                and unitless line-height.
+            </p>
+
+            <p class="status-label">Active Trainee</p>
+
+            <p class="trainee-name-cell">
+                This is a very long trainee name used to demonstrate
+                CSS text truncation with an ellipsis.
+            </p>
+
+            <small>Small caption text demonstration.</small>
+        </section>
+
+        <!-- =====================================
+             DAY 28 - ASSIGNMENT 4: COLOURS
+             ===================================== -->
+
+        <section id="colours" class="card">
+            <h2>Colour and Background Demonstrations</h2>
+
+            <h3>Linear Gradient</h3>
+
+            <div class="gradient-hero">
+                <h2>Linear Gradient Hero</h2>
+                <p>Gradient using navy and teal design tokens.</p>
+            </div>
+
+            <h3>Radial Gradient</h3>
+
+            <div class="radial-background">
+                Radial Gradient Demonstration
+            </div>
+
+            <h3>RGBA Overlay</h3>
+
+            <div class="overlay">
+                RGBA transparency demonstration.
+            </div>
+
+            <h3>HSL Colour Variations</h3>
+
+            <div class="teal-light-demo">
+                Light Teal HSL
+            </div>
+
+            <div class="teal-dark-demo">
+                Dark Teal HSL
+            </div>
+
+            <h3>currentColor Demonstration</h3>
+
+            <p class="current-color-demo">
+                This border uses the same colour as the text.
+            </p>
+
+            <button class="icon-button" type="button">
+                currentColor Button
+            </button>
+        </section>
+
+        <!-- =====================================
+             DAY 27 - TABLE AND OVERFLOW
+             ===================================== -->
+
+        <section class="card">
+            <h2>Table and Overflow Demonstration</h2>
 
             <div class="gradebook-wrapper">
                 <table>
                     <thead>
                         <tr>
-                            <th>Student</th>
-                            <th>Subject</th>
-                            <th>Marks</th>
-                            <th>Grade</th>
-                            <th>Result</th>
+                            <th>Trainee ID</th>
+                            <th>Name</th>
+                            <th>Department</th>
                         </tr>
                     </thead>
 
                     <tbody>
                         <tr>
-                            <td>Student One</td>
-                            <td>Python</td>
-                            <td>90</td>
-                            <td>A</td>
-                            <td>Pass</td>
+                            <td>101</td>
+                            <td>Arun Kumar</td>
+                            <td>Development</td>
                         </tr>
 
                         <tr>
-                            <td>Student Two</td>
-                            <td>Java</td>
-                            <td>85</td>
-                            <td>A</td>
-                            <td>Pass</td>
+                            <td>102</td>
+                            <td>Priya Sharma</td>
+                            <td>Testing</td>
                         </tr>
                     </tbody>
                 </table>
             </div>
 
-            <h3>Overflow values demonstration</h3>
-
+            <h3>Overflow Visible</h3>
             <div class="overflow-container overflow-visible">
-                Visible: This content can overflow outside the box.
+                This is a long text used to demonstrate visible overflow.
             </div>
 
+            <h3>Overflow Hidden</h3>
             <div class="overflow-container overflow-hidden">
-                Hidden: This content is clipped inside the box.
+                This is a long text used to demonstrate hidden overflow.
             </div>
 
+            <h3>Overflow Scroll</h3>
             <div class="overflow-container overflow-scroll">
-                Scroll: This box always has scrollbars.
+                This is a long text used to demonstrate scroll overflow.
             </div>
 
+            <h3>Overflow Auto</h3>
             <div class="overflow-container overflow-auto">
-                Auto: Scrollbars appear when needed.
+                This is a long text used to demonstrate automatic overflow.
             </div>
+        </section>
 
-            <!-- Reflection:
-                 One shared stylesheet applies the same reset,
-                 typography, table and accessibility styles
-                 across all linked pages.
-            -->
+        <!-- =====================================
+             DAY 28 REFLECTION
+             ===================================== -->
 
+        <section class="card">
+            <h2>Day 28 - Learning Reflection</h2>
+
+            <h3>Assignment 1: Units</h3>
+            <p>
+                EM depends on the parent font size and compounds
+                when nested. REM depends on the root font size.
+                MIN, MAX, CLAMP and CALC help create responsive layouts.
+            </p>
+
+            <h3>Assignment 2: Design Tokens</h3>
+            <p>
+                CSS custom properties allow colours, spacing and
+                typography values to be reused consistently.
+                Updating a token can change multiple components.
+            </p>
+
+            <h3>Assignment 3: Typography</h3>
+            <p>
+                Font stacks provide fallbacks. REM provides
+                predictable font sizing. Unitless line-height
+                scales with text size. Ellipsis requires three
+                properties to work together.
+            </p>
+
+            <h3>Assignment 4: Colours</h3>
+            <p>
+                HEX represents standard colours, RGBA provides
+                transparency, and HSL helps create colour variations.
+                Gradients create background transitions.
+                currentColor reuses the text colour for borders.
+            </p>
         </section>
 
     </main>
+
+    <footer class="card">
+        <p>CSS3 Day 27 and Day 28 - Completed Implementation</p>
+    </footer>
 
 </body>
 </html>
