@@ -1,0 +1,254 @@
+
+/* =========================================
+   DAY 27 - CSS3 COMPLETE STYLESHEET
+   Assignment 1, 2, 3 and 4
+   ========================================= */
+
+/* ASSIGNMENT 3 & 4: UNIVERSAL BOX-SIZING RESET
+   This must always be the first CSS rule. */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Basic page styles */
+body {
+    font-family: Arial, sans-serif;
+    color: #374151;
+    line-height: 1.5;
+    padding: 20px;
+}
+
+h1, h2, h3 {
+    margin-bottom: 15px;
+}
+
+p {
+    margin-bottom: 15px;
+}
+
+/* =========================================
+   ASSIGNMENT 1: CASCADE AND SPECIFICITY
+   ========================================= */
+
+/* Prediction:
+   ID selector has higher specificity than class and element.
+   Expected winner: #cascade-demo (red).
+   Specificity: ID > Class > Element.
+*/
+
+/* Reversed order: ID, class, element.
+   ID still wins because specificity is higher. */
+
+p {
+    color: green;
+}
+
+.highlight {
+    color: blue;
+}
+
+#cascade-demo {
+    color: red;
+    font-weight: bold;
+}
+
+/* Same-specificity demonstration.
+   Both selectors have equal specificity.
+   The later rule wins: purple. */
+
+.order-first {
+    color: blue;
+}
+
+.order-second {
+    color: purple;
+}
+
+/* =========================================
+   ASSIGNMENT 2: SELECTORS
+   ========================================= */
+
+/* Type selector: navigation */
+nav {
+    background-color: #1f2937;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-right: 15px;
+}
+
+/* Hover pseudo-class for all links */
+a:hover {
+    text-decoration: underline;
+    color: #0f766e;
+}
+
+/* Focus-visible for keyboard accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 3px;
+}
+
+/* Reusable card classes */
+.card,
+.trainee-card,
+.form-card {
+    background-color: #f9fafb;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+/* Genuine unique landmark ID */
+#main-content {
+    max-width: 1100px;
+    margin: 20px auto;
+}
+
+/* Attribute selector */
+input[required] {
+    border-left: 3px solid #dc2626;
+}
+
+/* Stretch: required field asterisk */
+label:has(+ input[required])::after {
+    content: " *";
+    color: red;
+    font-weight: bold;
+}
+
+/* Descendant selector:
+   Matches all links at any nesting level inside nav. */
+nav a {
+    text-decoration: none;
+}
+
+/* Child selector:
+   Matches only ul elements directly inside nav. */
+nav > ul {
+    list-style: none;
+    display: flex;
+    gap: 15px;
+}
+
+/* Difference:
+   Descendant selector matches nested elements at any depth.
+   Child selector matches direct children only. */
+
+/* Adjacent sibling selector */
+label + input {
+    margin-top: 5px;
+}
+
+/* =========================================
+   ASSIGNMENT 3: BOX MODEL
+   ========================================= */
+
+.box-model-demo {
+    width: 300px;
+    padding: 20px;
+    border: 2px solid #2563eb;
+    margin-bottom: 20px;
+}
+
+/* Content-box demonstration:
+   300px + 40px padding + 4px border = 344px */
+.content-box-demo {
+    box-sizing: content-box;
+}
+
+/* Border-box demonstration:
+   Total rendered width remains 300px. */
+.border-box-demo {
+    box-sizing: border-box;
+}
+
+/* =========================================
+   ASSIGNMENT 4: RESET AND MARGIN COLLAPSING
+   ========================================= */
+
+.margin-one {
+    margin-bottom: 20px;
+    background-color: #dbeafe;
+    padding: 10px;
+}
+
+.margin-two {
+    margin-top: 30px;
+    background-color: #dcfce7;
+    padding: 10px;
+}
+
+/* Vertical gap is 30px, not 50px:
+   adjacent vertical margins collapse to the larger value. */
+
+/* Table basics */
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+th,
+td {
+    padding: 8px 12px;
+    border: 1px solid #d1d5db;
+    text-align: left;
+}
+
+/* Responsive table wrapper */
+.gradebook-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* Overflow demonstrations */
+.overflow-container {
+    width: 180px;
+    height: 100px;
+    border: 2px solid #374151;
+    margin: 10px;
+    padding: 5px;
+}
+
+.overflow-visible {
+    overflow: visible;
+}
+
+.overflow-hidden {
+    overflow: hidden;
+}
+
+.overflow-scroll {
+    overflow: scroll;
+}
+
+.overflow-auto {
+    overflow: auto;
+}
+
+/* Basic form styles */
+input,
+select,
+textarea,
+button {
+    padding: 8px;
+    margin-bottom: 12px;
+}
+
+button {
+    cursor: pointer;
+}

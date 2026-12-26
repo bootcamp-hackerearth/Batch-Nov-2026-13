@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 27 - CSS Assignments</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="#cascade">Cascade</a></li>
+            <li><a href="#selectors">Selectors</a></li>
+            <li><a href="#box-model">Box Model</a></li>
+            <li><a href="#reset">Reset</a></li>
+        </ul>
+    </nav>
+
+    <main id="main-content">
+
+        <h1>Day 27 - CSS3 Assignments</h1>
+
+        <!-- ASSIGNMENT 1: CASCADE -->
+        <section id="cascade">
+            <h2>Assignment 1 - Cascade and Specificity</h2>
+
+            <!-- Prediction before testing:
+                 ID selector wins because ID specificity
+                 is higher than class and element selectors. -->
+
+            <p id="cascade-demo" class="highlight">
+                This paragraph demonstrates CSS specificity.
+                Expected color: RED.
+            </p>
+
+            <h3>Same Specificity - Source Order</h3>
+
+            <p class="order-first order-second">
+                Both classes have equal specificity.
+                The later CSS rule wins: PURPLE.
+            </p>
+
+            <!-- Reflection:
+                 Earlier I would randomly change CSS rules.
+                 Now I check origin, specificity and source order
+                 to identify which rule wins.
+            -->
+        </section>
+
+        <hr>
+
+        <!-- ASSIGNMENT 2: SELECTORS -->
+        <section id="selectors">
+            <h2>Assignment 2 - CSS Selectors</h2>
+
+            <div class="card">
+                <h3>Reusable Card One</h3>
+                <p>This card uses a reusable class selector.</p>
+            </div>
+
+            <div class="trainee-card">
+                <h3>Reusable Card Two</h3>
+                <p>This card uses another reusable class.</p>
+            </div>
+
+            <div class="form-card">
+                <h3>Required Form</h3>
+
+                <form>
+                    <label for="username">Username</label>
+                    <input id="username" type="text" required>
+
+                    <br>
+
+                    <label for="email">Email</label>
+                    <input id="email" type="email" required>
+
+                    <br>
+
+                    <button type="submit">Submit</button>
+                </form>
+            </div>
+
+            <!-- Descendant selector nav a matches links
+                 at any nesting level inside nav.
+                 Child selector nav > ul matches only
+                 the direct ul child of nav. -->
+
+            <!-- Reflection:
+                 Classes are reusable and maintainable.
+                 IDs are reserved for unique page landmarks.
+                 #main-content is the genuine landmark ID.
+            -->
+        </section>
+
+        <hr>
+
+        <!-- ASSIGNMENT 3: BOX MODEL -->
+        <section id="box-model">
+            <h2>Assignment 3 - Box Model</h2>
+
+            <h3>Content-box demonstration</h3>
+
+            <div class="box-model-demo content-box-demo">
+                Width: 300px + Padding: 40px + Border: 4px.
+                Total rendered width: 344px.
+            </div>
+
+            <h3>Border-box demonstration</h3>
+
+            <div class="box-model-demo border-box-demo">
+                Total rendered width: 300px.
+                Padding and border are included.
+            </div>
+
+            <!-- Reflection:
+                 Universal border-box makes sizing predictable.
+                 It avoids calculating padding and border separately.
+            -->
+        </section>
+
+        <hr>
+
+        <!-- ASSIGNMENT 4: RESET -->
+        <section id="reset">
+            <h2>Assignment 4 - Reset, Margin and Overflow</h2>
+
+            <h3>Margin collapsing</h3>
+
+            <div class="margin-one">
+                First block - margin bottom 20px.
+            </div>
+
+            <div class="margin-two">
+                Second block - margin top 30px.
+            </div>
+
+            <!-- Expected vertical gap: 30px, not 50px.
+                 The larger adjacent vertical margin wins.
+            -->
+
+            <h3>Responsive table overflow</h3>
+
+            <div class="gradebook-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Subject</th>
+                            <th>Marks</th>
+                            <th>Grade</th>
+                            <th>Result</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Student One</td>
+                            <td>Python</td>
+                            <td>90</td>
+                            <td>A</td>
+                            <td>Pass</td>
+                        </tr>
+
+                        <tr>
+                            <td>Student Two</td>
+                            <td>Java</td>
+                            <td>85</td>
+                            <td>A</td>
+                            <td>Pass</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Overflow values demonstration</h3>
+
+            <div class="overflow-container overflow-visible">
+                Visible: This content can overflow outside the box.
+            </div>
+
+            <div class="overflow-container overflow-hidden">
+                Hidden: This content is clipped inside the box.
+            </div>
+
+            <div class="overflow-container overflow-scroll">
+                Scroll: This box always has scrollbars.
+            </div>
+
+            <div class="overflow-container overflow-auto">
+                Auto: Scrollbars appear when needed.
+            </div>
+
+            <!-- Reflection:
+                 One shared stylesheet applies the same reset,
+                 typography, table and accessibility styles
+                 across all linked pages.
+            -->
+
+        </section>
+
+    </main>
+
+</body>
+</html>

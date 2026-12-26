@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trainee Gradebook - Home</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ffffff;
+            color: #000000;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        header, footer {
+            background-color: #eeeeee;
+            padding: 15px;
+        }
+
+        nav a {
+            margin-right: 15px;
+            color: #0000cc;
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 3px solid #ff6600;
+            outline-offset: 3px;
+        }
+
+        main {
+            padding: 20px;
+        }
+
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+        }
+
+        .skip-link:focus {
+            position: static;
+        }
+    </style>
+</head>
+<!-- Accessibility Audit Reflection:
+
+1. Skip link is provided as the first focusable element.
+2. Keyboard navigation was tested manually using Tab and Enter.
+3. Visible focus indicators are provided for interactive elements.
+4. Black text on white background has a contrast ratio of 21:1.
+5. Blue links on white background meet WCAG AA contrast requirements.
+
+-->
+<body>
+
+    <a href="#main-content" class="skip-link">
+        Skip to main content
+    </a>
+
+    <header>
+        <h1>Trainee Gradebook</h1>
+
+        <nav aria-label="Main navigation">
+            <a href="index.html" aria-current="page">Home</a>
+            <a href="trainees.html">Trainees</a>
+            <a href="trainee-create.html">Add Trainee</a>
+        </nav>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+        <h2>Welcome</h2>
+
+        <p>
+            Welcome to the Trainee Gradebook application.
+            This application helps manage trainee details,
+            batches, and scores.
+        </p>
+
+        <p>
+            <a href="trainees.html">View Trainees</a>
+        </p>
+
+        <p>
+            <a href="trainee-create.html">Register a New Trainee</a>
+        </p>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Trainee Gradebook</p>
+    </footer>
+
+</body>
+</html>
