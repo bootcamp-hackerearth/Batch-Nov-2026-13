@@ -1,370 +1,80 @@
 
-/* =====================================================
-   SPRINT 3 - DAY 27 + DAY 28 FINAL STYLESHEET
-   ===================================================== */
+/* =========================================================
+   UST ELEVATE - SPRINT 3
+   DAY 28: CSS UNITS, VARIABLES, TYPOGRAPHY AND COLORS
+   DAY 29: CSS FLEXBOX LAYOUTS
+   ========================================================= */
 
-/* 1. UNIVERSAL RESET */
 
-*,
-*::before,
-*::after {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-/* 2. DAY 28 - DESIGN TOKENS */
+/* =========================================================
+   DAY 28 - DESIGN TOKENS
+   ========================================================= */
 
 :root {
+    /* Root font size */
     font-size: 16px;
 
-    /* Colour tokens */
-    --color-navy: #1B3A6B;
-    --color-teal: #0F6E56;
-    --color-text: #374151;
-    --color-muted: #6B7280;
-    --color-border: #D1D5DB;
-    --color-bg: #FFFFFF;
-    --color-bg-alt: #F3F4F6;
-    --color-danger: #DC2626;
-    --color-warning: #F59E0B;
+    /* Brand colors */
+    --color-navy: #142d4e;
+    --color-teal: #159895;
 
-    /* RGBA transparency */
-    --color-overlay: rgba(27, 58, 107, 0.7);
+    /* Text colors */
+    --color-text: #263238;
+    --color-muted: #64748b;
 
-    /* HSL variations */
-    --color-teal-light: hsl(165, 80%, 85%);
-    --color-teal-dark: hsl(165, 80%, 25%);
+    /* Background colors */
+    --color-bg: #ffffff;
+    --color-bg-alt: #f1f5f9;
+
+    /* Borders and status colors */
+    --color-border: #dbe3ec;
+    --color-danger: #dc2626;
+    --color-warning: #f59e0b;
 
     /* Spacing tokens */
     --space-xs: 0.25rem;
     --space-sm: 0.5rem;
     --space-md: 1rem;
-    --space-lg: 2rem;
-    --space-xl: 4rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2rem;
 
-    /* Typography tokens */
-    --font-body: 'Segoe UI', Arial, Helvetica, sans-serif;
-    --font-code: 'Courier New', Consolas, monospace;
-    --font-size-base: 1rem;
+    /* Typography */
+    --font-family: Arial, Helvetica, sans-serif;
 }
 
-/* 3. GLOBAL STYLES */
 
-body {
-    font-family: var(--font-body);
-    font-size: var(--font-size-base);
-    color: var(--color-text);
-    background: var(--color-bg);
-    line-height: 1.5;
-    padding: var(--space-md);
-}
+/* =========================================================
+   DAY 28 - BASE STYLES
+   ========================================================= */
 
-code,
-pre {
-    font-family: var(--font-code);
-}
-
-img {
-    max-width: 100%;
-    height: auto;
-}
-
-p {
-    margin-bottom: var(--space-md);
-    line-height: 1.5;
-}
-
-/* 4. DAY 28 ASSIGNMENT 1 - CSS UNITS */
-
-/* Nested EM demonstration */
-
-.outer {
-    font-size: 20px;
-}
-
-.inner {
-    font-size: 1.5em;
-    /* 20px x 1.5 = 30px */
-}
-
-.innermost {
-    font-size: 1.5em;
-    /* Actual DevTools measurement: 45px */
-}
-
-/* REM demonstration */
-
-.outer-rem {
-    font-size: 20px;
-}
-
-.inner-rem {
-    font-size: 1.5em;
-}
-
-.innermost-rem {
-    font-size: 1.5rem;
-    /* Expected: 24px with 16px root size */
-}
-
-/* Percentage units */
-
-.percentage-sidebar {
-    width: 30%;
-}
-
-/* Viewport units */
-
-.viewport-hero {
-    min-height: 60vh;
-}
-
-.viewport-heading {
-    font-size: 5vw;
-}
-
-/* MIN responsive container */
-
-.container,
-.page-container {
-    width: min(90%, 1200px);
-    margin-inline: auto;
-}
-
-/* MAX demonstration */
-
-.max-sidebar {
-    width: max(200px, 20%);
-}
-
-/* CLAMP responsive heading */
-
-.responsive-heading {
-    font-size: clamp(1.5rem, 4vw, 3rem);
-}
-
-/* CALC two-column layout */
-
-.two-column {
-    display: grid;
-    grid-template-columns: 250px minmax(0, calc(100% - 250px - 2rem));
-    gap: 2rem;
-    width: 100%;
-}
-
-.two-column aside {
-    background: var(--color-bg-alt);
-    padding: var(--space-md);
-}
-
-.two-column main {
-    min-width: 0;
-    background: var(--color-teal-light);
-    padding: var(--space-md);
-}
-
-/* DAY 28 ASSIGNMENT 1 REFLECTION
-
-   Nested EM:
-   Outer = 20px
-   Inner = 30px
-   Innermost = 45px (verified in DevTools)
-
-   REM:
-   1.5rem x 16px = 24px (expected value)
-
-   EM depends on the parent font size and compounds
-   when nested. REM depends on the root font size.
-
-   MIN limits the container to 1200px or 90% width,
-   whichever is smaller.
-
-   MAX provides a minimum width of 200px or 20%,
-   whichever is larger.
-
-   CLAMP keeps heading size between 1.5rem and 3rem.
-
-   CALC calculates the remaining width after subtracting
-   the fixed 250px sidebar and 2rem gap.
-
-   Responsive observation:
-   Small screens use the minimum clamp value when needed.
-   Medium screens use the preferred fluid value.
-   Large screens stop at the maximum clamp value.
-*/
-
-/* 5. DAY 27 ASSIGNMENT 1 - CASCADE */
-
-.cascade-demo {
-    color: green;
-}
-
-.highlight {
-    color: blue;
-}
-
-#cascade-demo {
-    color: var(--color-danger);
-    font-weight: bold;
-}
-
-/* Same specificity: later rule wins */
-
-.order-first {
-    color: var(--color-navy);
-}
-
-.order-second {
-    color: purple;
-}
-
-/* 6. DAY 27 ASSIGNMENT 2 - SELECTORS */
-
-nav {
-    background: var(--color-navy);
-    padding: var(--space-md);
-    margin-bottom: var(--space-lg);
-}
-
-nav a {
-    color: white;
-    text-decoration: none;
-    margin-right: var(--space-md);
-}
-
-a:hover {
-    color: var(--color-teal);
-    text-decoration: underline;
-}
-
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible {
-    outline: 3px solid var(--color-warning);
-    outline-offset: 3px;
-}
-
-.card,
-.trainee-card,
-.form-card {
-    background: var(--color-bg-alt);
-    border: 1px solid var(--color-border);
-    border-radius: 8px;
-    padding: var(--space-lg);
-    margin-bottom: var(--space-lg);
-}
-
-#main-content {
-    max-width: 1100px;
-    margin: var(--space-lg) auto;
-}
-
-input[required] {
-    border-left: 3px solid var(--color-danger);
-}
-
-label:has(+ input[required])::after {
-    content: " *";
-    color: var(--color-danger);
-    font-weight: bold;
-}
-
-/* Descendant selector */
-
-nav a {
-    text-decoration: none;
-}
-
-/* Child selector */
-
-nav > ul {
-    list-style: none;
-    display: flex;
-    gap: var(--space-md);
-}
-
-label + input {
-    margin-top: var(--space-xs);
-}
-
-/* 7. DAY 27 ASSIGNMENT 3 - BOX MODEL */
-
-.box-model-demo {
-    width: 300px;
-    padding: 20px;
-    border: 2px solid var(--color-navy);
-    margin-bottom: var(--space-lg);
-}
-
-/* 300px content + 40px padding + 4px border = 344px */
-
-.content-box-demo {
-    box-sizing: content-box;
-}
-
-/* Total rendered width remains 300px */
-
-.border-box-demo {
+* {
     box-sizing: border-box;
 }
 
-/* 8. DAY 27 ASSIGNMENT 4 - MARGIN COLLAPSING */
-
-.margin-one {
-    margin-bottom: 20px;
-    background: #DBEAFE;
-    padding: 10px;
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
 }
 
-.margin-two {
-    margin-top: 30px;
-    background: #DCFCE7;
-    padding: 10px;
-}
-
-/* Adjacent vertical margins collapse to 30px,
-   not 50px. */
-
-/* 9. DAY 28 ASSIGNMENT 2 - CUSTOM PROPERTIES */
-
-.token-card {
-    background: var(--color-bg-alt);
+body {
+    margin: 0;
+    font-family: var(--font-family);
+    font-size: 1rem;
+    line-height: 1.6;
     color: var(--color-text);
-    border: 1px solid var(--color-border);
-    padding: var(--space-md);
-    margin-bottom: var(--space-lg);
+    background-color: var(--color-bg);
 }
-
-/* Fallback stretch:
-   --color-accent is intentionally not defined.
-   The browser uses --color-muted as fallback. */
-
-.widget {
-    color: var(--color-accent, var(--color-muted));
-}
-
-/* Reflection:
-   CSS variables store reusable design values.
-   Changing --color-navy updates elements using that token.
-   Fallback is used when --color-accent is undefined.
-*/
-
-/* 10. DAY 28 ASSIGNMENT 3 - TYPOGRAPHY */
 
 h1,
 h2,
-h3 {
-    font-family: var(--font-body);
-    font-weight: 700;
-    line-height: 1.2;
-    margin-bottom: var(--space-md);
+h3,
+h4 {
+    color: var(--color-navy);
+    line-height: 1.3;
 }
 
 h1 {
-    font-size: clamp(1.5rem, 4vw, 3rem);
+    font-size: 2rem;
 }
 
 h2 {
@@ -375,193 +85,544 @@ h3 {
     font-size: 1.25rem;
 }
 
-small,
-.caption {
-    font-size: 0.875rem;
-    color: var(--color-muted);
+p {
+    color: var(--color-text);
 }
 
-.status-label {
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    font-weight: bold;
+a {
+    color: var(--color-teal);
 }
 
-/* Three-property ellipsis */
-
-.trainee-name-cell,
-.trainee-name {
-    display: block;
-    max-width: 200px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+button {
+    font: inherit;
+    cursor: pointer;
 }
 
-/* Fluid typography stretch */
-
-.fluid-heading {
-    font-size: clamp(1.5rem, 4vw, 3rem);
+img {
+    max-width: 100%;
 }
 
-.fluid-text {
-    font-size: clamp(0.875rem, 2vw, 1.25rem);
-    line-height: 1.5;
+
+/* =========================================================
+   DAY 29 - ASSIGNMENT REFLECTIONS
+
+   ASSIGNMENT 1:
+   Flexbox makes centering direct because justify-content
+   aligns along the main axis and align-items aligns along
+   the cross axis.
+
+   ASSIGNMENT 2:
+   Card rows wrap when available width is insufficient.
+   flex-basis provides starting card size. gap provides
+   consistent spacing without margin exceptions.
+
+   ASSIGNMENT 3:
+   Sidebar maintains fixed 250px basis while main content
+   takes the remaining available width.
+
+   ASSIGNMENT 4:
+   Navbar distributes logo and links.
+   Hero centers content along both axes.
+   Sidebar separates fixed and flexible content.
+   Card row wraps cards with consistent gaps.
+
+   STRETCH:
+   Footer uses space-evenly to distribute its columns.
+   ========================================================= */
+
+
+/* =========================================================
+   ASSIGNMENT 1 - NAVBAR AND FLEX DIRECTION
+   ========================================================= */
+
+nav {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    padding: var(--space-md) var(--space-lg);
+    background: var(--color-navy);
 }
 
-/* Reflection:
-   Font stacks provide fallback fonts.
-   REM provides predictable font sizing.
-   Unitless line-height scales with font size.
-   Text-transform changes visual presentation only.
-   Ellipsis requires nowrap, hidden overflow and
-   text-overflow together.
-   Without overflow:hidden, overflowing text remains visible.
+nav .nav-links,
+nav ul {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar-axis-demo {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar-axis-demo.column-demo {
+    flex-direction: column;
+}
+
+/* Centered badge */
+
+.flex-center-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 5rem;
+    aspect-ratio: 1;
+    border: 1px solid var(--color-border);
+    border-radius: 0.75rem;
+    color: var(--color-teal);
+    background: var(--color-bg-alt);
+    font-weight: 700;
+}
+
+/* Full-height empty state */
+
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    gap: var(--space-md);
+    text-align: center;
+}
+
+
+/* =========================================================
+   ASSIGNMENT 2 - CARD ROW, WRAP AND GAP
+   ========================================================= */
+
+.card-row {
+    display: flex;
+    flex-flow: row wrap;
+    gap: var(--space-md);
+    align-content: flex-start;
+    width: 100%;
+}
+
+.card-row > .card,
+.card-row > article {
+    flex: 1 1 250px;
+    min-width: 0;
+}
+
+/*
+OLD METHOD - DO NOT USE:
+
+.card-row-OLD .card {
+    margin-right: 1rem;
+}
+
+.card-row-OLD .card:last-child {
+    margin-right: 0;
+}
+
+WHY GAP IS BETTER:
+gap provides consistent spacing without special
+last-child margin rules.
 */
 
-/* 11. DAY 28 ASSIGNMENT 4 - COLOURS */
+/*
+RESPONSIVE OBSERVATION:
+375px: cards should wrap into a narrow row.
+768px: available width may accommodate multiple cards.
+1024px: more cards can fit in each row.
 
-/* Linear gradient */
+Actual count depends on container width and card basis.
+*/
 
-.gradient-hero,
+.card-row-stretch {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: var(--space-md);
+    min-height: 30rem;
+}
+
+/*
+align-content controls wrapped lines.
+align-items aligns items within an individual line.
+*/
+
+
+/* =========================================================
+   ASSIGNMENT 3 - SIDEBAR AND MAIN CONTENT
+   ========================================================= */
+
+.layout {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: var(--space-lg);
+    width: 100%;
+}
+
+.layout .sidebar {
+    flex: 0 0 250px;
+    min-width: 0;
+}
+
+.layout .main-content {
+    flex: 1;
+    min-width: 0;
+}
+
+/*
+RESIZE OBSERVATION:
+Sidebar remains fixed at 250px.
+Main content takes remaining available width.
+
+ACCESSIBILITY:
+CSS order changes visual placement only.
+Keyboard and screen-reader reading order follows HTML.
+*/
+
+.layout.order-demo .sidebar {
+    order: 2;
+}
+
+.layout.order-demo .main-content {
+    order: 1;
+}
+
+/* Conditional column layout */
+
+.layout.layout-column {
+    flex-direction: column;
+}
+
+.layout.layout-column .sidebar,
+.layout.layout-column .main-content {
+    flex: 1 1 auto;
+    width: 100%;
+}
+
+
+/* =========================================================
+   ASSIGNMENT 4 - FULL PAGE FLEXBOX PATTERNS
+   ========================================================= */
+
+/* Pattern 1: Navbar */
+
+.page-navbar {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    padding: var(--space-md) var(--space-lg);
+    background: var(--color-navy);
+    color: var(--color-bg);
+}
+
+.page-navbar .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-md);
+}
+
+/* Pattern 2: Centered hero */
+
 .hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 60vh;
+    padding: var(--space-xl) var(--space-md);
+    gap: var(--space-md);
+    text-align: center;
+    color: var(--color-bg);
     background: linear-gradient(
         135deg,
         var(--color-navy),
         var(--color-teal)
     );
-    color: white;
-    padding: var(--space-xl);
 }
 
-/* Radial gradient */
+/* Pattern 3: Sidebar and main */
 
-.radial-background,
-.radial-badge {
-    background: radial-gradient(
-        circle,
-        var(--color-teal-light),
-        var(--color-teal-dark)
-    );
-    color: white;
+.page-layout {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: var(--space-lg);
+    padding-block: var(--space-lg);
+}
+
+.page-layout .sidebar {
+    flex: 0 0 250px;
+    min-width: 0;
+}
+
+.page-layout .main-content {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Pattern 4: Wrapping card row */
+
+.page-layout .card-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    align-content: flex-start;
+}
+
+.page-layout .card {
+    flex: 1 1 250px;
+    min-width: 0;
+}
+
+/* Stretch: Footer */
+
+.page-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    align-items: center;
+    gap: var(--space-md);
     padding: var(--space-lg);
+    background: var(--color-navy);
+    color: var(--color-bg);
 }
 
-/* RGBA overlay */
-
-.overlay {
-    background: var(--color-overlay);
-    color: white;
-    padding: var(--space-lg);
+.featured-card {
+    align-self: stretch;
 }
 
-/* currentColor demonstration */
 
-.current-color-demo,
-.icon-button {
+/* =========================================================
+   DAY 29 - INDEX PAGE
+   ========================================================= */
+
+/* Header */
+
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    padding: var(--space-md) var(--space-lg);
+    background: var(--color-navy);
+    color: var(--color-bg);
+}
+
+.site-header h1 {
+    margin: 0;
+    color: var(--color-bg);
+}
+
+.site-header nav {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 0;
+    background: transparent;
+}
+
+.site-header .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+}
+
+.site-header nav a {
+    color: var(--color-bg);
+    text-decoration: none;
+}
+
+/* Home badge */
+
+.home-badge {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 5rem;
+    aspect-ratio: 1;
+    border-radius: 0.75rem;
+    background: var(--color-bg-alt);
     color: var(--color-teal);
-    border: 2px solid currentColor;
-    padding: var(--space-md);
+    font-weight: bold;
 }
 
-/* HSL light and dark variations */
+/* Home hero */
 
-.teal-light-demo {
-    background: var(--color-teal-light);
-    color: var(--color-text);
-    padding: var(--space-md);
+.home-hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 60vh;
+    gap: var(--space-md);
+    padding: var(--space-xl) var(--space-md);
+    text-align: center;
+    color: var(--color-bg);
+    background: linear-gradient(
+        135deg,
+        var(--color-navy),
+        var(--color-teal)
+    );
 }
 
-.teal-dark-demo {
-    background: var(--color-teal-dark);
-    color: white;
-    padding: var(--space-md);
+.home-hero h2 {
+    color: var(--color-bg);
 }
 
-/* Reflection:
-   HEX represents standard brand colours.
-   RGBA supports transparency.
-   HSL makes lightness variations easier.
-   Linear gradients transition along a direction.
-   Radial gradients transition outward from a centre.
-   currentColor reuses the text colour for the border.
-   Design tokens make brand reskinning easier.
-*/
+/* Hero action buttons */
 
-/* 12. TABLE STYLES */
-
-table {
-    border-collapse: collapse;
-    width: 100%;
-    margin-bottom: var(--space-lg);
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--space-md);
 }
 
-th,
-td {
+.hero-actions a {
     padding: var(--space-sm) var(--space-md);
+    border: 1px solid var(--color-bg);
+    border-radius: 0.5rem;
+    color: var(--color-bg);
+    text-decoration: none;
+}
+
+.hero-actions a:hover {
+    background: var(--color-bg);
+    color: var(--color-navy);
+}
+
+/* Home layout */
+
+.home-layout {
+    display: flex;
+    gap: var(--space-lg);
+    padding: var(--space-lg);
+}
+
+.home-sidebar {
+    flex: 0 0 250px;
+    padding: var(--space-md);
     border: 1px solid var(--color-border);
-    text-align: left;
+    border-radius: 0.75rem;
+    background: var(--color-bg-alt);
 }
 
-.gradebook-wrapper {
-    width: 100%;
-    overflow-x: auto;
+.home-main {
+    flex: 1;
+    min-width: 0;
 }
 
-/* 13. OVERFLOW DEMONSTRATIONS */
+/* Home cards */
 
-.overflow-container {
-    width: 180px;
-    height: 100px;
-    border: 2px solid var(--color-text);
-    margin: 10px;
-    padding: 5px;
+.home-card-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
 }
 
-.overflow-visible {
-    overflow: visible;
+.home-card {
+    flex: 1 1 250px;
+    min-width: 0;
+    padding: var(--space-lg);
+    border: 1px solid var(--color-border);
+    border-radius: 0.75rem;
+    background: var(--color-bg-alt);
+    box-shadow: 0 2px 8px rgba(20, 45, 78, 0.08);
 }
 
-.overflow-hidden {
-    overflow: hidden;
+.home-card h3 {
+    margin-top: 0;
 }
 
-.overflow-scroll {
-    overflow: scroll;
+/* Footer */
+
+.site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    align-items: center;
+    gap: var(--space-md);
+    padding: var(--space-lg);
+    background: var(--color-navy);
+    color: var(--color-bg);
 }
 
-.overflow-auto {
-    overflow: auto;
+.site-footer p {
+    margin: 0;
+    color: var(--color-bg);
 }
 
-/* 14. FORM STYLES */
+/* Accessibility */
 
-input,
-select,
-textarea,
-button {
-    padding: 8px;
-    margin-bottom: 12px;
+.skip-link {
+    position: absolute;
+    left: -9999px;
 }
 
-button {
-    cursor: pointer;
+.skip-link:focus {
+    position: static;
 }
 
-/* 15. RESPONSIVE STYLES */
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--color-warning);
+    outline-offset: 3px;
+}
+
+
+/* =========================================================
+   RESPONSIVE SAFETY
+   Full responsive polish is covered in Day 30.
+   ========================================================= */
 
 @media (max-width: 768px) {
-    .two-column {
-        grid-template-columns: 1fr;
+
+    .layout,
+    .page-layout,
+    .home-layout {
+        flex-direction: column;
     }
 
-    nav > ul {
-        flex-wrap: wrap;
+    .layout .sidebar,
+    .layout .main-content,
+    .page-layout .sidebar,
+    .page-layout .main-content,
+    .home-sidebar,
+    .home-main {
+        flex: 1 1 auto;
+        width: 100%;
     }
 
-    .card,
-    .form-card,
-    .trainee-card {
-        padding: var(--space-md);
+    nav {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    nav .nav-links,
+    nav ul {
+        justify-content: flex-start;
+    }
+
+    .site-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .site-header nav {
+        width: 100%;
+        justify-content: flex-start;
     }
 }

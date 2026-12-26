@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,89 +6,123 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Trainee Gradebook - Home</title>
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #ffffff;
-            color: #000000;
-            margin: 0;
-            line-height: 1.6;
-        }
+    <link rel="stylesheet" href="style.css">
 
-        header, footer {
-            background-color: #eeeeee;
-            padding: 15px;
-        }
-
-        nav a {
-            margin-right: 15px;
-            color: #0000cc;
-        }
-
-        a:focus-visible,
-        button:focus-visible {
-            outline: 3px solid #ff6600;
-            outline-offset: 3px;
-        }
-
-        main {
-            padding: 20px;
-        }
-
-        .skip-link {
-            position: absolute;
-            left: -9999px;
-        }
-
-        .skip-link:focus {
-            position: static;
-        }
-    </style>
 </head>
-<!-- Accessibility Audit Reflection:
 
-1. Skip link is provided as the first focusable element.
-2. Keyboard navigation was tested manually using Tab and Enter.
-3. Visible focus indicators are provided for interactive elements.
-4. Black text on white background has a contrast ratio of 21:1.
-5. Blue links on white background meet WCAG AA contrast requirements.
-
--->
 <body>
 
+    <!-- Accessibility: First focusable element -->
     <a href="#main-content" class="skip-link">
         Skip to main content
     </a>
 
-    <header>
+    <!-- Assignment 1: Flexbox Navbar -->
+    <header class="site-header">
+
         <h1>Trainee Gradebook</h1>
 
         <nav aria-label="Main navigation">
-            <a href="index.html" aria-current="page">Home</a>
-            <a href="trainees.html">Trainees</a>
-            <a href="trainee-create.html">Add Trainee</a>
+            <div class="nav-links">
+                <a href="index.html" aria-current="page">Home</a>
+                <a href="trainees.html">Trainees</a>
+                <a href="trainee-create.html">Add Trainee</a>
+            </div>
         </nav>
+
     </header>
 
-    <main id="main-content" tabindex="-1">
-        <h2>Welcome</h2>
+    <!-- Assignment 4: Centred Hero -->
+    <section class="home-hero">
+
+        <div class="home-badge" aria-hidden="true">
+            TG
+        </div>
+
+        <h2>Welcome to Trainee Gradebook</h2>
 
         <p>
-            Welcome to the Trainee Gradebook application.
-            This application helps manage trainee details,
-            batches, and scores.
+            Manage trainee details, batches, and scores
+            efficiently in one place.
         </p>
 
-        <p>
+        <div class="hero-actions">
             <a href="trainees.html">View Trainees</a>
-        </p>
+            <a href="trainee-create.html">Register New Trainee</a>
+        </div>
 
-        <p>
-            <a href="trainee-create.html">Register a New Trainee</a>
-        </p>
-    </main>
+    </section>
 
-    <footer>
+    <!-- Assignment 3: Sidebar + Main Layout -->
+    <div class="home-layout">
+
+        <aside class="home-sidebar">
+            <h2>Quick Navigation</h2>
+
+            <p>
+                <a href="index.html">Home</a>
+            </p>
+
+            <p>
+                <a href="trainees.html">Trainees</a>
+            </p>
+
+            <p>
+                <a href="trainee-create.html">Add Trainee</a>
+            </p>
+        </aside>
+
+        <main id="main-content" class="home-main" tabindex="-1">
+
+            <h2>Dashboard</h2>
+
+            <p>
+                Welcome to the Trainee Gradebook application.
+                This application helps manage trainee details,
+                batches, and scores.
+            </p>
+
+            <!-- Assignment 2: Flexbox Card Row -->
+            <section class="home-card-row">
+
+                <article class="home-card">
+                    <h3>Trainee Management</h3>
+                    <p>
+                        View and manage trainee information.
+                    </p>
+                    <a href="trainees.html">View Trainees</a>
+                </article>
+
+                <article class="home-card">
+                    <h3>New Registration</h3>
+                    <p>
+                        Register a new trainee in the system.
+                    </p>
+                    <a href="trainee-create.html">
+                        Add Trainee
+                    </a>
+                </article>
+
+                <article class="home-card">
+                    <h3>Gradebook</h3>
+                    <p>
+                        Manage trainee batches and scores.
+                    </p>
+                    <a href="trainees.html">
+                        Explore Records
+                    </a>
+                </article>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- Assignment 4 Stretch: Flexbox Footer -->
+    <footer class="site-footer">
+        <p>About Trainee Gradebook</p>
+        <p>UST ELEVATE</p>
         <p>&copy; 2026 Trainee Gradebook</p>
     </footer>
 
