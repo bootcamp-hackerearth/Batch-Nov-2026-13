@@ -164,3 +164,72 @@ footer {
     color: #ffffff;
     padding: 16px;
 }
+
+
+/* W6D4 - CSS Selectors and Box Model */
+
+/* Include padding and border in element dimensions */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+
+/* MRP form styling */
+#mrpForm {
+    max-width: 600px;
+    margin: 1.5rem auto;
+    padding: 1.5rem;
+    background-color: #ffffff;
+    border: 1px solid #ced4da;
+    border-radius: 0.5rem;
+}
+
+/* Form labels */
+#mrpForm .form-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: #212529;
+}
+
+/* Form inputs and dropdown */
+#mrpForm .form-control,
+#mrpForm .form-select {
+    width: 100%;
+    padding: 0.75rem;
+    margin-bottom: 1rem;
+    border: 1px solid #6c757d;
+    border-radius: 0.375rem;
+}
+
+/* Form button */
+#mrpForm button {
+    margin-top: 0.5rem;
+    padding: 0.75rem 1.25rem;
+}
+
+/* MRP result message */
+#mrpResult {
+    margin-top: 1rem;
+    padding: 1rem;
+    overflow-wrap: anywhere;
+}
+
+
+/* W6D4 - Responsive MRP form */
+@media (max-width: 576px) {
+    #mrpForm {
+        margin: 1rem 0;
+        padding: 1rem;
+    }
+
+    #mrpForm button {
+        width: 100%;
+    }
+
+    #mrpResult {
+        font-size: 0.9rem;
+    }
+}

@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Box Model Exercise</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="container">
+        <h1>Student Registration</h1>
+
+        <section class="card">
+            <h2>Register Student</h2>
+
+            <form id="registrationForm">
+                <label for="studentName">Student Name</label>
+                <input type="text" id="studentName" required>
+
+                <label for="email">Email Address</label>
+                <input type="email" id="email" required>
+
+                <button type="submit">Register</button>
+            </form>
+
+            <p id="successMessage" class="success-message">
+                Student registered successfully!
+            </p>
+        </section>
+    </main>
+
+    <script>
+        const form = document.getElementById("registrationForm");
+        const message = document.getElementById("successMessage");
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+            message.classList.add("show");
+            form.reset();
+        });
+    </script>
+
+</body>
+</html>
