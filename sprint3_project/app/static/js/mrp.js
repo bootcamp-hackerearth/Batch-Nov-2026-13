@@ -45,7 +45,7 @@ mrpForm.addEventListener("submit", async function (event) {
         }
 
         mrpResult.textContent =
-            `MRP run created successfully. Run ID: ${result.run_id}. Status: ${result.status}.`;
+            `MRP run created successfully. Reference: ${result.run_number}. Status: ${result.status}.`;
 
     } catch (error) {
         mrpResult.textContent =

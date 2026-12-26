@@ -17,8 +17,36 @@ mrp_bp = Blueprint(
 )
 
 
+# Generate a user-friendly MRP Run Reference.
+def generate_run_number(run_date):
+    date_part = run_date.strftime("%Y%m%d")
+    prefix = f"MRP-{date_part}-"
+
+    existing_numbers = db.session.query(
+        MRPRun.run_number
+    ).filter(
+        MRPRun.run_number.like(f"{prefix}%")
+    ).all()
+
+    sequence_numbers = []
+
+    for (number,) in existing_numbers:
+        try:
+            sequence_numbers.append(
+                int(number.rsplit("-", 1)[1])
+            )
+        except (ValueError, IndexError):
+            continue
+
+    next_sequence = max(sequence_numbers, default=0) + 1
+
+    return f"{prefix}{next_sequence:03d}"
+
+
+# Create a new MRP run.
 @mrp_bp.route("/runs", methods=["POST"])
 def create_mrp_run():
+
     running_run = MRPRun.query.filter_by(
         status="running"
     ).first()
@@ -47,10 +75,13 @@ def create_mrp_run():
             "error": "horizon_weeks must be a positive integer"
         }), 422
 
+    started_at = datetime.now(timezone.utc)
+
     run = MRPRun(
         mode=mode,
         horizon_weeks=horizon_weeks,
-        started_at=datetime.now(timezone.utc),
+        started_at=started_at,
+        run_number=generate_run_number(started_at),
         status="running",
     )
 
@@ -77,22 +108,30 @@ def create_mrp_run():
         return jsonify({
             "error": "MRP calculation failed",
             "run_id": run.run_id,
+            "run_number": (
+                failed_run.run_number
+                if failed_run is not None
+                else run.run_number
+            ),
             "status": "failed",
         }), 500
 
     return jsonify({
         "run_id": run.run_id,
+        "run_number": run.run_number,
         "mode": run.mode,
         "horizon_weeks": run.horizon_weeks,
         "status": run.status,
     }), 201
 
 
+# Get planned orders for an MRP run.
 @mrp_bp.route(
     "/runs/<string:run_id>/planned-orders",
     methods=["GET"]
 )
 def get_planned_orders(run_id):
+
     run = db.session.get(MRPRun, run_id)
 
     if run is None:
@@ -116,6 +155,7 @@ def get_planned_orders(run_id):
 
     return jsonify({
         "run_id": run_id,
+        "run_number": run.run_number,
         "planned_orders": [
             {
                 "item_id": r.item_id,
@@ -135,11 +175,13 @@ def get_planned_orders(run_id):
     }), 200
 
 
+# Get exceptions for an MRP run.
 @mrp_bp.route(
     "/runs/<string:run_id>/exceptions",
     methods=["GET"]
 )
 def get_run_exceptions(run_id):
+
     run = db.session.get(MRPRun, run_id)
 
     if run is None:
@@ -155,6 +197,7 @@ def get_run_exceptions(run_id):
 
     return jsonify({
         "run_id": run_id,
+        "run_number": run.run_number,
         "exceptions": [
             {
                 "exception_id": str(e.exception_id),
@@ -173,12 +216,13 @@ def get_run_exceptions(run_id):
     }), 200
 
 
+# Compare two MRP runs.
 @mrp_bp.route(
     "/runs/<string:run_id>/diff",
     methods=["GET"]
 )
 def get_run_diff(run_id):
-    # Validate the current run.
+
     current_run = db.session.get(MRPRun, run_id)
 
     if current_run is None:
@@ -186,7 +230,6 @@ def get_run_diff(run_id):
             "error": "MRP run not found"
         }), 404
 
-    # Get the comparison run ID.
     against_run_id = request.args.get("against")
 
     if not against_run_id:
@@ -204,7 +247,6 @@ def get_run_diff(run_id):
             "error": "Comparison MRP run not found"
         }), 404
 
-    # Fetch requirements for both runs.
     current_requirements = Requirement.query.filter_by(
         run_id=run_id
     ).all()
@@ -227,8 +269,8 @@ def get_run_diff(run_id):
     removed = []
     changed = []
 
-    # Identify added and changed requirements.
     for key, current in current_data.items():
+
         previous = previous_data.get(key)
 
         current_values = {
@@ -267,8 +309,8 @@ def get_run_diff(run_id):
                 "current": current_values,
             })
 
-    # Identify removed requirements.
     for key, previous in previous_data.items():
+
         if key not in current_data:
             removed.append({
                 "item_id": previous.item_id,

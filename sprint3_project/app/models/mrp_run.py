@@ -28,6 +28,11 @@ class MRPRun(db.Model):
         primary_key=True,
         default=lambda: str(uuid.uuid4())
     )
+    run_number = db.Column(
+    db.String(20),
+    unique=True,
+    nullable=True
+)
 
     mode = db.Column(
         db.String(20),
