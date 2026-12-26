@@ -1,0 +1,146 @@
+:root {
+    --font-main: Arial, Helvetica, sans-serif;
+
+    --bg-color: #f4f6f9;
+    --card-color: #ffffff;
+    --text-color: #212529;
+    --primary-color: #0d6efd;
+    --border-color: #dee2e6;
+
+    --spacing: 16px;
+}
+
+/* 2. Dark theme variables */
+:root[data-theme="dark"] {
+    --bg-color: #181a1b;
+    --card-color: #25282a;
+    --text-color: #f1f1f1;
+    --primary-color: #75b6ff;
+    --border-color: #45494c;
+}
+
+/* 3. General styling and typography */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-main);
+    font-size: 16px;
+    line-height: 1.6;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* 4. Sticky header */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing);
+    background-color: var(--card-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+h1, h2 {
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: 1.5rem;
+}
+
+h2 {
+    font-size: 1.25rem;
+}
+
+/* 5. Main content and cards */
+.container {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 0 var(--spacing);
+}
+
+.card {
+    position: relative;
+    margin-bottom: 24px;
+    padding: 24px;
+    background-color: var(--card-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    transition: background-color 0.3s ease;
+}
+
+/* 6. Positioned badge */
+.badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 4px 10px;
+    background-color: var(--primary-color);
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: bold;
+    border-radius: 4px;
+}
+
+/* 7. Links and buttons */
+a {
+    display: inline-block;
+    margin-right: 12px;
+    color: var(--primary-color);
+    font-weight: bold;
+    transition: opacity 0.2s ease;
+}
+
+button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 5px;
+    font: inherit;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.primary-button,
+#themeToggle {
+    background-color: var(--primary-color);
+    color: #ffffff;
+}
+
+a:hover {
+    opacity: 0.75;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+/* 8. Keyboard focus styles */
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid #ff9800;
+    outline-offset: 3px;
+}
+
+/* 9. Mobile layout */
+@media (max-width: 576px) {
+    .site-header {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .container {
+        margin-top: 20px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+}

@@ -1,0 +1,53 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Theme Practice</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <h1>CSS Theme Practice</h1>
+        <button id="themeToggle" type="button">Switch Theme</button>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <span class="badge">NEW</span>
+            <h2>Welcome to CSS Practice</h2>
+            <p>
+                Practise typography, CSS variables, positioning,
+                hover effects and focus styles.
+            </p>
+            <a href="#details">Learn More</a>
+            <button type="button" class="primary-button">
+                Get Started
+            </button>
+        </section>
+
+        <section id="details" class="card">
+            <h2>What You Will Learn</h2>
+            <p>CSS typography and font stacks.</p>
+            <p>Light and dark themes using CSS variables.</p>
+            <p>Sticky headers and positioned badges.</p>
+            <p>Hover, focus and transition effects.</p>
+        </section>
+    </main>
+
+    <script>
+        const themeToggle = document.getElementById("themeToggle");
+
+        themeToggle.addEventListener("click", function () {
+            const currentTheme = document.documentElement.dataset.theme;
+
+            document.documentElement.dataset.theme =
+                currentTheme === "dark" ? "light" : "dark";
+        });
+    </script>
+
+</body>
+</html>
+```
