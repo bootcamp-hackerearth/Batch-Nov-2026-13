@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assignment 3 - Audio and Video</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 850px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #263238; }
+    header, footer { background: #eef4ff; padding: 18px; border-radius: 10px; }
+    video { display: block; width: 100%; max-width: 760px; margin: 20px 0; background: #111; border-radius: 10px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Audio and Video</h1>
+    <p>This page demonstrates accessible HTML video embedding.</p>
+  </header>
+
+ 
+<main>
+  <!-- Audio section -->
+  <h2>Sample audio</h2>
+  <p>Use the audio controls to play, pause, and adjust the volume.</p>
+
+  <audio controls preload="metadata">
+    <source src="https://github.com/mdn/learning-area/raw/refs/heads/main/html/multimedia-and-embedding/tasks/audio-video/audio.mp3?utm_source=chatgpt.com">
+    Your browser does not support the audio element.
+  </audio>
+
+  <!-- Video section -->
+  <h2>Sample video</h2>
+  <p>Use the video controls to play, pause, adjust the volume, or view captions when a caption file is provided.</p>
+
+  <video controls width="760" preload="metadata">
+    <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
+
+    <track kind="captions"
+           src="captions-en.vtt"
+           srclang="en"
+           label="English captions"
+           default>
+
+    Your browser does not support the video element.
+  </video>
+</main>
+
+
+  <footer><p>Assignment 3 — Audio and Video</p></footer>
+</body>
+</html>

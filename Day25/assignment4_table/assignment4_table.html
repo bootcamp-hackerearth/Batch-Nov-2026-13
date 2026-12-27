@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assignment 4 - Accessible Gradebook</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 950px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #263238; }
+    header, footer { background: #eef4ff; padding: 18px; border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; margin: 24px 0; }
+    caption { text-align: left; font-size: 1.2rem; font-weight: bold; padding: 12px 0; }
+    th, td { border: 1px solid #cbd5e1; padding: 12px; text-align: left; }
+    thead, tfoot { background: #eef4ff; }
+    tbody tr:nth-child(even) { background: #f8fafc; }
+    .average { font-weight: bold; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Trainee Gradebook</h1>
+    <p>Assessment results for trainees from two training batches.</p>
+  </header>
+
+  <main>
+    <h2>Assessment results</h2>
+    <table>
+      <caption>Trainee Gradebook — Batch 13 and Batch 14 Assessment Scores</caption>
+      <thead>
+        <tr>
+          <th scope="col">Trainee ID</th>
+          <th scope="col">Trainee Name</th>
+          <th scope="col">Batch</th>
+          <th scope="col">HTML Score</th>
+          <th scope="col">CSS Score</th>
+          <th scope="col">Average Score</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>T001</td>
+          <td>Arun</td>
+          <td>Batch 13</td>
+          <td>82</td>
+          <td>88</td>
+          <td>85</td>
+        </tr>
+        <tr>
+          <td>T002</td>
+          <td>Priya</td>
+          <td>Batch 13</td>
+          <td>90</td>
+          <td>92</td>
+          <td>91</td>
+        </tr>
+        <tr>
+          <td>T003</td>
+          <td>Kavin</td>
+          <td>Batch 14</td>
+          <td>76</td>
+          <td>84</td>
+          <td>80</td>
+        </tr>
+        <tr>
+          <td>T004</td>
+          <td>Meena</td>
+          <td>Batch 14</td>
+          <td>88</td>
+          <td>86</td>
+          <td>87</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr class="average">
+          <td colspan="5">Average score across all trainees</td>
+          <td>85.75</td>
+        </tr>
+      </tfoot>
+    </table>
+  </main>
+  <footer>
+    <p>Assignment 4 — A Real, Accessible Table</p>
+  </footer>
+</body>
+</html>

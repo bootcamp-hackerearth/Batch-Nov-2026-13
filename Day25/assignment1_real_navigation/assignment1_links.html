@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | Real Navigation</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 850px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #243044; }
+    header, footer { background: #eef4ff; padding: 18px; border-radius: 10px; }
+    nav a { margin-right: 18px; }
+    section { padding: 22px 0; border-bottom: 1px solid #d9e0ea; }
+    a { color: #1457a6; }
+  </style>
+</head>
+<body id="top">
+  <header>
+    <h1>Welcome to Our Training Website</h1>
+    <p>A simple example of working HTML navigation links.</p>
+    <nav aria-label="Main navigation">
+      <a href="assignment1_links.html">Home</a>
+      <a href="trainees.html">Trainees</a>
+      <a href="about.html">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Home</h2>
+      <p>This is the home page. Use the navigation menu to visit the other pages.</p>
+      <p><a href="#contact">Jump to the contact section</a></p>
+    </section>
+
+    <section>
+      <h2>Useful learning resource</h2>
+      <p>Learn more about HTML at
+        <a href="https://developer.mozilla.org/en-US/docs/Web/HTML"
+           target="_blank" rel="noopener noreferrer">MDN Web Docs</a>.
+      </p>
+    </section>
+
+    <section id="contact">
+      <h2>Contact section</h2>
+      <p>This is the section targeted by the in-page anchor link above.</p>
+      <p>Email us: <a href="mailto:training@example.com?subject=HTML%20Navigation">training@example.com</a></p>
+      <p><a href="#top">Back to top</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Assignment 1 — Real Navigation</p>
+  </footer>
+</body>
+</html>
