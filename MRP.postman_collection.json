@@ -1,0 +1,136 @@
+
+{
+  "info": {
+    "name": "MRP Project API Collection",
+    "description": "Postman collection for MFG-CP-01 Material Requirements Planning APIs",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:5000"
+    },
+    {
+      "key": "item_id",
+      "value": "RM001"
+    },
+    {
+      "key": "parent_item",
+      "value": "FG001"
+    },
+    {
+      "key": "run_id",
+      "value": ""
+    },
+    {
+      "key": "compare_run_id",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Update Item",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"description\": \"Raw Material 1\",\n  \"make_or_buy\": \"buy\",\n  \"lot_size_rule\": \"FOQ\",\n  \"foq_qty\": 50,\n  \"lead_time_days\": 7,\n  \"safety_stock\": 10,\n  \"moq\": 0,\n  \"unit_cost\": 20\n}"
+        },
+        "url": "{{base_url}}/api/v1/items/{{item_id}}"
+      }
+    },
+    {
+      "name": "2. Replace BOM Lines",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "[\n  {\n    \"child_item\": \"RM001\",\n    \"qty_per\": 2,\n    \"scrap_pct\": 5,\n    \"operation_seq\": 10,\n    \"effective_from\": \"2026-01-01\",\n    \"effective_to\": null\n  }\n]"
+        },
+        "url": "{{base_url}}/api/v1/bom/{{parent_item}}/lines"
+      }
+    },
+    {
+      "name": "3. Import MPS CSV",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": ""
+            }
+          ]
+        },
+        "url": "{{base_url}}/api/v1/mps/import"
+      }
+    },
+    {
+      "name": "4. Create MRP Run",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 201) {",
+              "    const data = pm.response.json();",
+              "    pm.collectionVariables.set('run_id', data.run_id);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"mode\": \"full\",\n  \"horizon_weeks\": 12\n}"
+        },
+        "url": "{{base_url}}/api/v1/mrp/runs"
+      }
+    },
+    {
+      "name": "5. Get Planned Orders",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/mrp/runs/{{run_id}}/planned-orders?item_id={{item_id}}"
+      }
+    },
+    {
+      "name": "6. Get MRP Exceptions",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/mrp/runs/{{run_id}}/exceptions"
+      }
+    },
+    {
+      "name": "7. Compare MRP Runs",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/mrp/runs/{{run_id}}/diff?against={{compare_run_id}}"
+      }
+    }
+  ]
+}
