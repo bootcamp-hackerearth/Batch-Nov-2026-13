@@ -1,5 +1,5 @@
 
-from flask import Flask
+from flask import Flask, render_template
 
 from config import Config
 from extensions import db, migrate
@@ -39,6 +39,11 @@ def create_app():
     app.register_blueprint(item_bp)
     app.register_blueprint(bom_bp)
     app.register_blueprint(mps_bp)
+
+    # Home page
+    @app.route("/")
+    def home():
+        return render_template("index.html")
 
     return app
 
