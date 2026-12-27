@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trainees | Trainee Gradebook</title>
+  <link rel="stylesheet" href="shared/styles.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header>
+  <h1>Trainee Gradebook</h1>
+  <nav aria-label="Main navigation">
+    <ul>
+      <li><a href="index.html" >Home</a></li>
+      <li><a href="trainees.html" aria-current="page">Trainees</a></li>
+      <li><a href="trainee-detail.html?id=1" >Trainee detail</a></li>
+      <li><a href="trainee-create.html" >Create trainee</a></li>
+      <li><a href="trainee-edit.html?id=1" >Edit trainee</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main-content" tabindex="-1">
+
+<h2>All trainees</h2>
+<p><a href="trainee-create.html">Create a new trainee</a></p>
+<table>
+  <caption>Trainee gradebook</caption>
+  <thead><tr><th scope="col">ID</th><th scope="col">Name</th><th scope="col">Batch</th><th scope="col">Score</th><th scope="col">Grade</th><th scope="col">Actions</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">1</th><td>Alice Morgan</td><td>Python 102</td><td>87</td><td>A</td><td class="actions"><a href="trainee-detail.html?id=1">View</a><a href="trainee-edit.html?id=1">Edit</a></td></tr>
+    <tr><th scope="row">2</th><td>Ben Carter</td><td>Python 101</td><td>74</td><td>B</td><td class="actions"><a href="trainee-detail.html?id=2">View</a><a href="trainee-edit.html?id=2">Edit</a></td></tr>
+    <tr><th scope="row">3</th><td>Chloe Singh</td><td>Python 103</td><td>92</td><td>A</td><td class="actions"><a href="trainee-detail.html?id=3">View</a><a href="trainee-edit.html?id=3">Edit</a></td></tr>
+  </tbody>
+</table>
+
+</main>
+<footer><p> T​​rainee Gradebook · Learning project</p></footer>
+</body>
+</html>

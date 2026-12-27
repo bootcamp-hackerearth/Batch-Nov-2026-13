@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edit trainee | Trainee Gradebook</title>
+  <link rel="stylesheet" href="shared/styles.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header>
+  <h1>Trainee Gradebook</h1>
+  <nav aria-label="Main navigation">
+    <ul>
+      <li><a href="index.html" >Home</a></li>
+      <li><a href="trainees.html" >Trainees</a></li>
+      <li><a href="trainee-detail.html?id=1" >Trainee detail</a></li>
+      <li><a href="trainee-create.html" >Create trainee</a></li>
+      <li><a href="trainee-edit.html?id=1" aria-current="page">Edit trainee</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main-content" tabindex="-1">
+<!-- Static example trainee: Alice Morgan. In a real Jinja2 template, the value attribute on each input would use its matching field:
+text: value="{{ trainee.name }}"
+email: value="{{ trainee.email }}"
+number: value="{{ trainee.score }}"
+date: value="{{ trainee.joined }}"
+For the select, the selected attribute would be conditionally set on the option matching {{ trainee.batch }}. -->
+
+<h2>Edit trainee: Alice Morgan</h2>
+<form action="trainees.html" method="get">
+  <fieldset>
+    <legend>Update trainee details</legend>
+    <label for="name">Name</label>
+    <input id="name" name="name" type="text" value="Alice Morgan" required minlength="2" maxlength="60" autocomplete="name">
+
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" value="alice.morgan@example.com" required autocomplete="email">
+
+    <label for="score">Score (0–100)</label>
+    <input id="score" name="score" type="number" value="87" required min="0" max="100" step="1">
+
+    <label for="joined">Joined date</label>
+    <input id="joined" name="joined" type="date" value="2026-09-14" required>
+
+    <label for="batch">Batch</label>
+    <select id="batch" name="batch" required>
+      <option value="Python-101">Python 101</option>
+      <option value="Python-102" selected>Python 102</option>
+      <option value="Python-103">Python 103</option>
+    </select>
+  </fieldset>
+  <button type="submit">Save changes</button>
+  <button type="button" onclick="window.location.href='trainees.html'">Cancel</button>
+</form>
+
+</main>
+<footer><p> T​​rainee Gradebook · Learning project</p></footer>
+</body>
+</html>

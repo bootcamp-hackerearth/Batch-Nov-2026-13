@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create trainee | Trainee Gradebook</title>
+  <link rel="stylesheet" href="shared/styles.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header>
+  <h1>Trainee Gradebook</h1>
+  <nav aria-label="Main navigation">
+    <ul>
+      <li><a href="index.html" >Home</a></li>
+      <li><a href="trainees.html" >Trainees</a></li>
+      <li><a href="trainee-detail.html?id=1" >Trainee detail</a></li>
+      <li><a href="trainee-create.html" aria-current="page">Create trainee</a></li>
+      <li><a href="trainee-edit.html?id=1" >Edit trainee</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main-content" tabindex="-1">
+
+<h2>Create trainee</h2>
+<form action="trainees.html" method="get">
+  <fieldset>
+    <legend>New trainee details</legend>
+    <label for="name">Name</label>
+    <input id="name" name="name" type="text" required minlength="2" maxlength="60" autocomplete="name">
+
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" required autocomplete="email">
+
+    <label for="score">Score (0–100)</label>
+    <input id="score" name="score" type="number" required min="0" max="100" step="1">
+
+    <label for="joined">Joined date</label>
+    <input id="joined" name="joined" type="date" required>
+
+    <label for="batch">Batch</label>
+    <select id="batch" name="batch" required>
+      <option value="">Choose a batch</option>
+      <option value="Python-101">Python 101</option>
+      <option value="Python-102">Python 102</option>
+      <option value="Python-103">Python 103</option>
+    </select>
+  </fieldset>
+  <button type="submit">Create trainee</button>
+  <!-- If type were omitted, a button inside a form defaults to type="submit" and could submit the form instead of cancelling. -->
+  <button type="button" onclick="window.location.href='trainees.html'">Cancel</button>
+</form>
+
+</main>
+<footer><p> T​​rainee Gradebook · Learning project</p></footer>
+</body>
+</html>
