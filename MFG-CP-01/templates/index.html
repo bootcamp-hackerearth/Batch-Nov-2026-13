@@ -55,7 +55,7 @@
                         <a class="nav-link" href="#">MPS</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#">MRP Runs</a>
+                        <a class="nav-link" href="/mrp">MRP Runs</a>
                     </li>
                 </ul>
             </div>
@@ -65,7 +65,9 @@
 
     <!-- Main -->
     <main class="container main-content">
-        <section class="welcome-section">
+
+        <!-- Welcome Section -->
+        <section class="welcome-section mb-4">
             <h2>Welcome to MRP Dashboard</h2>
 
             <p>
@@ -73,8 +75,79 @@
                 requirements using the Material Requirements Planning System.
             </p>
 
-            <a href="#" class="btn btn-primary">Get Started</a>
+            <a href="/mrp" class="btn btn-primary">Start MRP Run</a>
         </section>
+
+        <!-- Dashboard Cards -->
+        <section class="dashboard-section">
+
+            <h2 class="mb-4">Dashboard Overview</h2>
+
+            <div class="row g-4">
+
+                <!-- Items Card -->
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="card dashboard-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Items</h5>
+                            <p class="card-text">
+                                Manage and view material items.
+                            </p>
+                            <a href="#" class="btn btn-primary">
+                                View Items
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BOM Card -->
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="card dashboard-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">BOM</h5>
+                            <p class="card-text">
+                                Manage Bill of Materials details.
+                            </p>
+                            <a href="#" class="btn btn-primary">
+                                View BOM
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MPS Card -->
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="card dashboard-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">MPS</h5>
+                            <p class="card-text">
+                                View Master Production Schedule.
+                            </p>
+                            <a href="#" class="btn btn-primary">
+                                View MPS
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Inventory Card -->
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="card dashboard-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Inventory</h5>
+                            <p class="card-text">
+                                View and manage inventory details.
+                            </p>
+                            <a href="#" class="btn btn-primary">
+                                View Inventory
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
     </main>
 
     <!-- Footer -->
