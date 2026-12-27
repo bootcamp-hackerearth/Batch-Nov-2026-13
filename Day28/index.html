@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Day 28 — CSS3 Core Assignments</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <strong>Day 28 · CSS3 Core</strong>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container responsive-container">
+        <h1 class="fluid-heading">CSS3 Core — Units, Tokens &amp; Typography</h1>
+        <p>One small demonstration page for all four assignments.</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <section class="card">
+        <h2>Assignment 1 — Units, proven with a bug</h2>
+        <h3>Nested em experiment</h3>
+        <div class="em-demo">
+          <div class="em-level-1">Level 1 (1.5em)
+            <div class="em-level-2">Level 2 (1.5em)
+              <div class="em-level-3">Level 3 (1.5em) — expected computed size: 54px</div>
+            </div>
+          </div>
+        </div>
+
+        <h3>Corrected rem experiment</h3>
+        <div class="rem-demo">
+          <div class="rem-level-1">Level 1 (1.5rem)
+            <div class="rem-level-2">Level 2 (1.5rem)
+              <div class="rem-level-3">Level 3 (1.5rem) — expected computed size: 24px</div>
+            </div>
+          </div>
+        </div>
+        <p class="small">Open DevTools → Inspect the innermost element → Computed → font-size. The em values compound; rem values stay root-relative.</p>
+      </section>
+
+      <section class="card">
+        <h2>Responsive sizing</h2>
+        <h2 class="fluid-heading">This heading uses clamp()</h2>
+        <p>The content container uses width: min(90%, 1200px).</p>
+      </section>
+
+      <section class="card">
+        <h2>Assignment 2 — Design tokens</h2>
+        <p>Colours and spacing are defined once in :root and reused throughout this page.</p>
+        <a class="button" href="#typography">Token-styled button</a>
+        <div class="overlay-panel">Semi-transparent overlay example using the rgba colour token.</div>
+      </section>
+
+      <section class="card" id="typography">
+        <h2>Assignment 3 — Typography end to end</h2>
+        <h3>Heading scale and readable body text</h3>
+        <p>Body line-height is unitless 1.5. Headings use a tighter unitless line-height of 1.15.</p>
+        <p class="truncate" title="Alexandria Christopher Long Trainee Name">
+          Alexandria Christopher Long Trainee Name — alexandria.christopher.trainee@example.com
+        </p>
+        <p class="small">The long trainee text truncates only when its available width is smaller than its content.</p>
+      </section>
+
+      <section class="card">
+        <h2>Assignment 4 — Colour and backgrounds</h2>
+        <p>The hero uses a linear gradient. This smaller badge uses a radial gradient:</p>
+        <span class="radial-badge" aria-label="Radial gradient badge">CSS</span>
+        <p>The button border uses currentColor, so its border follows its text colour without repeating a colour value.</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
