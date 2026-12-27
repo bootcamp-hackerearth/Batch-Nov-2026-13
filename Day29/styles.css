@@ -1,0 +1,19 @@
+:root{--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;--color-bg:#f4f7fb;--color-surface:#fff;--color-text:#17233a;--color-muted:#52617a;--color-primary:#2457c5;--color-border:#dce3ef;--color-on-primary:#fff}
+*,*::before,*::after{box-sizing:border-box}body{margin:0;background:var(--color-bg);color:var(--color-text);font-family:system-ui,sans-serif}a{color:var(--color-primary)}
+/* Assignment 1: row main axis horizontal; cross axis vertical. */
+.nav{display:flex;flex-direction:row;justify-content:space-between;align-items:center;gap:var(--space-4);padding:var(--space-4) var(--space-5);background:var(--color-surface)}.nav-links{display:flex;flex-wrap:wrap;gap:var(--space-4)}
+/* Temporary column: justify-content controls vertical main axis; align-items controls horizontal cross axis. Row restored above. */
+.center-badge{display:flex;justify-content:center;align-items:center;width:var(--space-7);height:var(--space-7);background:var(--color-primary);color:var(--color-on-primary)}
+/* Assignment 2: OLD margin approach (inactive):
+.old-row{display:flex;flex-wrap:wrap}
+.old-row>*:not(:last-child){margin-right:24px}
+Margins remain at wrapping boundaries; gap automatically spaces items without exceptions. */
+.card-row{display:flex;flex-wrap:wrap;gap:var(--space-4)}.card{flex:1 1 240px;min-width:0;padding:var(--space-4);background:var(--color-surface);border:1px solid var(--color-border)}
+/* Standalone full-width row: expected 375px: 1; 768px: 3; 1024px: 4. Derived from 240px basis + 16px gap, not browser measured. */
+/* Assignment 3: visual swap without changing HTML order. Avoid shipping if keyboard focus or reading order becomes confusing. */
+.layout{display:flex;gap:var(--space-4);align-items:flex-start}.sidebar{flex:0 0 200px;order:2;padding:var(--space-4);background:var(--color-surface)}.main{flex:1;min-width:0;order:1}
+/* Above mobile breakpoint sidebar remains 200px; main absorbs width changes. On mobile stacking intentionally overrides fixed width. */
+/* Assignment 4: all spacing and colours use tokens. */
+.hero{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:var(--space-4);padding:var(--space-7) var(--space-4)}.hero h1,.hero p,.card h2,.sidebar h2{margin:0}.hero p{color:var(--color-muted)}.page-content{padding:var(--space-5) var(--space-4)}.sidebar ul{padding-inline-start:var(--space-5)}
+/* Expected 375px issue: sidebar plus main too narrow. Fix: stack and restore logical order. Expected 1024px: two columns. Browser verification still required. */
+@media(max-width:600px){.nav{flex-wrap:wrap}.layout{flex-direction:column}.sidebar,.main{flex:0 1 auto;width:100%;order:initial}}
