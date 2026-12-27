@@ -5,6 +5,7 @@
     --background-color: #f4f6f9;
     --text-color: #333333;
     --footer-color: #173b65;
+    --border-color: #767676;
 }
 
 * {
@@ -16,6 +17,7 @@ body {
     font-family: Arial, sans-serif;
     background-color: var(--background-color);
     color: var(--text-color);
+    line-height: 1.5;
 }
 
 /* Header */
@@ -47,8 +49,7 @@ body {
 /* Main Content */
 .main-content {
     min-height: 65vh;
-    padding-top: 40px;
-    padding-bottom: 40px;
+    padding: 40px 0;
 }
 
 .welcome-section {
@@ -67,6 +68,48 @@ body {
     line-height: 1.6;
 }
 
+/* MRP Form */
+.container h2 {
+    color: var(--primary-color);
+}
+
+.form-label {
+    color: #222222;
+    font-weight: 600;
+}
+
+.form-control,
+.form-select {
+    min-height: 44px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(23, 59, 101, 0.2);
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-primary:hover {
+    background-color: #102c4d;
+    border-color: #102c4d;
+}
+
+/* Keyboard Accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid #e09b00;
+    outline-offset: 3px;
+}
+
 /* Footer */
 .site-footer {
     background-color: var(--footer-color);
@@ -83,6 +126,10 @@ body {
 
     .welcome-section {
         padding: 25px;
+    }
+
+    .container {
+        width: 100%;
     }
 }
 
@@ -120,5 +167,14 @@ body {
     .site-footer {
         font-size: 13px;
         padding: 15px 10px;
+    }
+
+    .container.mt-5 {
+        margin-top: 1.5rem !important;
+    }
+
+    .btn {
+        width: 100%;
+        min-height: 44px;
     }
 }
