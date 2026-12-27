@@ -44,6 +44,10 @@ def create_app():
     @app.route("/")
     def home():
         return render_template("index.html")
+    #MRP page
+    @app.route("/mrp")
+    def mrp_page():
+        return render_template("mrp.html")
 
     return app
 
