@@ -1,0 +1,96 @@
+
+/* General page styling */
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    background-color: #f4f6f8;
+}
+
+h1 {
+    text-align: center;
+    color: #243447;
+}
+
+section {
+    margin-bottom: 35px;
+}
+
+h2 {
+    color: #34495e;
+}
+
+/* Exercise 1: Flexbox Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #243447;
+    color: white;
+    padding: 18px 25px;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+}
+
+
+/* Exercise 2: Wrapping Product Cards */
+.product-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 20px;
+    background-color: #e8edf2;
+}
+
+.product-card {
+    flex: 1 1 180px;
+    min-height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-weight: bold;
+    color: #243447;
+    padding: 15px;
+}
+
+
+/* Exercise 3: Three-column Flexbox Layout */
+.column-container {
+    display: flex;
+    gap: 15px;
+    padding: 20px;
+    background-color: #e8edf2;
+}
+
+.column {
+    flex-grow: 1;
+    min-height: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #dbeafe;
+    border: 1px solid #93c5fd;
+    border-radius: 8px;
+    font-weight: bold;
+    color: #1e3a8a;
+}
+
+.middle-column {
+    flex-grow: 2;
+    background-color: #bfdbfe;
+}
