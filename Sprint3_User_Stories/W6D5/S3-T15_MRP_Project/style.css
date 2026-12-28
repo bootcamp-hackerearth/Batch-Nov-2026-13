@@ -1,0 +1,2 @@
+body{font-family:system-ui,sans-serif;margin:1rem;color:#172033}
+:root{--primary:#174ea6;--space:1rem;--ink:#172033}body{font:16px/1.6 system-ui;color:var(--ink)}.panel{position:relative;padding:var(--space);border:2px solid var(--primary)}
