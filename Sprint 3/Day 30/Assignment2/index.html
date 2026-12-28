@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Day 30 CSS Grid, positioning and responsive design assignment">
+  <title>Assignment 2 — Positioning Patterns</title>
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../day30.js" defer></script>
+</head>
+<body>
+  <div class="page-layout">
+    <header class="site-header">
+  <nav class="site-nav" aria-label="Main navigation">
+    <a class="brand" href="../index.html">Trainee Portal</a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../Assignment1/index.html">Grid</a></li>
+      <li><a href="../Assignment2/index.html">Positioning</a></li>
+      <li><a href="../Assignment3/index.html">Responsive</a></li>
+      <li><a href="../Assignment4/index.html">Lab</a></li>
+      <li><a href="../forms-demo.html">Forms</a></li>
+    </ul>
+  </nav>
+</header>
+    <main class="page-main">
+      <h1>Assignment 2 — Positioning: Three Real Patterns</h1>
+<p class="muted">Scroll this page: the header stays at the top. Use the floating arrow to return to the top, or open the modal below.</p>
+<section class="panel">
+  <h2>Sticky header</h2>
+  <p>The site header uses <code>position: sticky</code> and <code>top: 0</code>. It remains visible as the document scrolls.</p>
+  <p>Scroll down through the sample content to check the sticky behaviour.</p>
+</section>
+<section class="panel" style="margin-top:1rem">
+  <h2>Fixed floating action</h2>
+  <p>The round arrow in the bottom-right corner is fixed to the viewport, not positioned in the normal document flow.</p>
+  <h2>Modal overlay</h2>
+  <p>Open the modal to see a fixed full-screen overlay and a centred dialog.</p>
+  <button type="button" data-modal-open>Open information modal</button>
+</section>
+<section class="panel" style="margin-top:1rem">
+  <h2>More content for scrolling</h2>
+  <p>Positioning affects how elements are placed relative to the viewport or their containing block. Sticky positioning is useful for navigation that should remain accessible during a long page.</p>
+  <p>Keep scrolling. This extra content makes the sticky header and fixed button easy to inspect.</p>
+  <p>When an element uses <code>position: absolute</code>, its nearest positioned ancestor becomes its positioning reference. If every ancestor is static, it may position itself relative to a more distant containing block, often the page.</p>
+</section>
+<div class="modal-overlay" data-modal role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+  <div class="modal-dialog">
+    <h2 id="modal-title">A simple modal</h2>
+    <p>This dialog is centred with Flexbox. The overlay covers the viewport, and the dialog has its own z-index so it is painted above the overlay backdrop.</p>
+    <button class="modal-close" type="button" data-modal-close>Close modal</button>
+  </div>
+</div>
+    </main>
+    <aside class="page-sidebar">
+      <h2>Positioning checklist</h2>
+<ul>
+  <li>Sticky header: <code>top: 0</code></li>
+  <li>Fixed button: bottom/right offsets</li>
+  <li>Overlay: <code>position: fixed; inset: 0</code></li>
+  <li>Dialog: centred with Flexbox</li>
+</ul>
+<p class="muted">The modal layer uses a higher z-index than the floating button while it is open.</p>
+    </aside>
+    <footer class="site-footer">
+      <p>Day 30 — CSS Grid, Positioning & Responsive Design</p>
+    </footer>
+  </div>
+  <button class="floating-action" type="button" data-scroll-top aria-label="Back to top" title="Back to top">↑</button>
+</body>
+</html>

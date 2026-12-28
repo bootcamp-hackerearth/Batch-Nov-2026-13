@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Day 30 CSS Grid, positioning and responsive design assignment">
+  <title>Assignment 3 — Responsive Design</title>
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../day30.js" defer></script>
+</head>
+<body>
+  <div class="page-layout">
+    <header class="site-header">
+  <nav class="site-nav" aria-label="Main navigation">
+    <a class="brand" href="../index.html">Trainee Portal</a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../Assignment1/index.html">Grid</a></li>
+      <li><a href="../Assignment2/index.html">Positioning</a></li>
+      <li><a href="../Assignment3/index.html">Responsive</a></li>
+      <li><a href="../Assignment4/index.html">Lab</a></li>
+      <li><a href="../forms-demo.html">Forms</a></li>
+    </ul>
+  </nav>
+</header>
+    <main class="page-main">
+      <h1>Assignment 3 — Fully Responsive, Four Breakpoints</h1>
+<p class="muted">The layout starts as one column and adds a sidebar column at 768px. At 1024px the content gains more breathing room.</p>
+<section class="panel">
+  <h2>Responsive content cards</h2>
+  <div class="card-grid">
+    <article class="card"><h3>Mobile — 375px</h3><p>One column keeps content readable and avoids a squeezed sidebar.</p></article>
+    <article class="card"><h3>Tablet — 768px</h3><p>The sidebar and main content sit side by side.</p></article>
+    <article class="card"><h3>Desktop — 1024px</h3><p>Wider spacing improves scanning and reading.</p></article>
+    <article class="card"><h3>Large — 1280px</h3><p>The container remains centred with a maximum width.</p></article>
+  </div>
+</section>
+<section class="panel" style="margin-top:1rem">
+  <h2>Breakpoint test plan</h2>
+  <ol>
+    <li>375px — check that the navigation wraps, the content is readable and there is no horizontal overflow.</li>
+    <li>768px — check the two-column page grid and the card grid.</li>
+    <li>1024px — check the wider sidebar and page spacing.</li>
+    <li>1280px — check that the content remains centred and does not stretch too wide.</li>
+  </ol>
+  <p><strong>Responsive fixes included:</strong> the sidebar is placed below the content on small screens instead of forcing a narrow two-column layout; the navigation wraps and switches to a row when sufficient width is available.</p>
+</section>
+    </main>
+    <aside class="page-sidebar">
+      <h2>Responsive notes</h2>
+<p><strong>375px:</strong> one-column page; sidebar follows content.</p>
+<p><strong>768px:</strong> 250px sidebar plus flexible content.</p>
+<p><strong>1024px:</strong> wider sidebar and spacing.</p>
+<p><strong>1280px:</strong> centred max-width container.</p>
+<p class="muted">Use browser DevTools to verify each viewport on your computer.</p>
+    </aside>
+    <footer class="site-footer">
+      <p>Day 30 — CSS Grid, Positioning & Responsive Design</p>
+    </footer>
+  </div>
+  <button class="floating-action" type="button" data-scroll-top aria-label="Back to top" title="Back to top">↑</button>
+</body>
+</html>

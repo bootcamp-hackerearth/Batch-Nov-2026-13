@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Day 30 CSS Grid, positioning and responsive design assignment">
+  <title>Assignment 1 — Grid Page Layout</title>
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../day30.js" defer></script>
+</head>
+<body>
+  <div class="page-layout">
+    <header class="site-header">
+  <nav class="site-nav" aria-label="Main navigation">
+    <a class="brand" href="../index.html">Trainee Portal</a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../Assignment1/index.html">Grid</a></li>
+      <li><a href="../Assignment2/index.html">Positioning</a></li>
+      <li><a href="../Assignment3/index.html">Responsive</a></li>
+      <li><a href="../Assignment4/index.html">Lab</a></li>
+      <li><a href="../forms-demo.html">Forms</a></li>
+    </ul>
+  </nav>
+</header>
+    <main class="page-main">
+      <h1>Assignment 1 — The Real Page Layout, in Grid</h1>
+<p class="muted">The page is arranged with named CSS Grid areas. Resize the browser to see the layout change from one column to two.</p>
+<div class="panel">
+  <h2>Featured learning cards</h2>
+  <div class="card-grid">
+    <article class="card featured-card">
+      <h3>Featured: CSS Grid</h3>
+      <p>Grid gives the page a two-dimensional structure. This card spans two columns on wider screens.</p>
+    </article>
+    <article class="card"><h3>HTML</h3><p>Semantic page structure and accessible content.</p></article>
+    <article class="card"><h3>CSS</h3><p>Design tokens, layout and responsive styling.</p></article>
+    <article class="card"><h3>Python</h3><p>Backend programming fundamentals.</p></article>
+    <article class="card"><h3>Flask</h3><p>Building web applications and APIs.</p></article>
+  </div>
+</div>
+<section class="panel" style="margin-top:1rem">
+  <h2>How the layout works</h2>
+  <p>The mobile layout order is header, content, sidebar, footer. At tablet and desktop widths the sidebar moves beside the content.</p>
+  <p><strong>Grid vs Flexbox:</strong> Grid handles the page's rows and columns; Flexbox aligns the navigation links inside the header.</p>
+</section>
+    </main>
+    <aside class="page-sidebar">
+      <h2>Page regions</h2>
+<ul>
+  <li>Header — navigation</li>
+  <li>Content — learning cards</li>
+  <li>Sidebar — quick notes</li>
+  <li>Footer — page information</li>
+</ul>
+<p class="muted">The named areas in the stylesheet act like a simple map of this page.</p>
+    </aside>
+    <footer class="site-footer">
+      <p>Day 30 — CSS Grid, Positioning & Responsive Design</p>
+    </footer>
+  </div>
+  <button class="floating-action" type="button" data-scroll-top aria-label="Back to top" title="Back to top">↑</button>
+</body>
+</html>

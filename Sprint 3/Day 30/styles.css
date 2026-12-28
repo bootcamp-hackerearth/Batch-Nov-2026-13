@@ -1,0 +1,511 @@
+/* =========================================================
+   DAY 30 — COMPLETED CSS
+   Builds on the Day 29 design tokens and Flexbox patterns.
+   Mobile-first: base layout is one column, then expands.
+   ========================================================= */
+
+:root {
+    --color-navy: #172554;
+    --color-teal: #0f766e;
+    --color-white: #ffffff;
+    --color-page: #f1f5f9;
+    --color-text: #1e293b;
+    --color-muted: #64748b;
+    --color-border: #cbd5e1;
+    --color-surface: #ffffff;
+    --color-focus: #f59e0b;
+
+    --space-xs: 0.5rem;
+    --space-sm: 0.75rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2rem;
+    --space-2xl: 3rem;
+
+    --radius: 0.75rem;
+    --shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    --content-width: 1200px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--color-text);
+    background: var(--color-page);
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    color: var(--color-teal);
+    transition: color 0.15s ease;
+}
+
+a:hover {
+    color: var(--color-navy);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button,
+.button {
+    transition: background-color 0.2s ease, color 0.2s ease,
+                transform 0.1s ease, box-shadow 0.2s ease;
+}
+
+button:active,
+.button:active {
+    transform: translateY(1px);
+}
+
+.page-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+        "header"
+        "content"
+        "sidebar"
+        "footer";
+    gap: var(--space-lg);
+    width: min(94%, var(--content-width));
+    margin-inline: auto;
+    min-height: 100vh;
+    padding-block: var(--space-md);
+}
+
+.site-header {
+    grid-area: header;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    align-self: start;
+    padding: var(--space-md) var(--space-lg);
+    color: var(--color-white);
+    background: var(--color-navy);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.site-nav,
+.assignment-nav {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-md);
+}
+
+.brand {
+    margin: 0;
+    color: var(--color-white);
+    font-size: 1.25rem;
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm) var(--space-md);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links a,
+.site-header a {
+    color: var(--color-white);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.nav-links a:hover,
+.site-header a:hover {
+    color: #99f6e4;
+}
+
+.page-main {
+    grid-area: content;
+    min-width: 0;
+    padding: var(--space-lg);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.page-sidebar {
+    grid-area: sidebar;
+    min-width: 0;
+    padding: var(--space-lg);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.site-footer {
+    grid-area: footer;
+    padding: var(--space-lg);
+    text-align: center;
+    color: var(--color-muted);
+}
+
+h1, h2, h3 {
+    line-height: 1.25;
+}
+
+h2 {
+    margin-top: 0;
+}
+
+.hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: var(--space-md);
+    padding: var(--space-xl);
+    color: var(--color-white);
+    background: linear-gradient(135deg, var(--color-navy), var(--color-teal));
+    border-radius: var(--radius);
+}
+
+.hero h2,
+.hero p {
+    margin: 0;
+}
+
+.button,
+button,
+input[type="submit"] {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: var(--space-sm) var(--space-lg);
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--color-teal);
+    color: var(--color-white);
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.button:hover,
+button:hover,
+input[type="submit"]:hover {
+    background: var(--color-navy);
+    color: var(--color-white);
+    box-shadow: var(--shadow);
+}
+
+.panel,
+.card {
+    padding: var(--space-lg);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.card h3 {
+    margin-top: 0;
+    color: var(--color-navy);
+}
+
+.muted {
+    color: var(--color-muted);
+}
+
+/* Assignment 1: auto-fit makes cards reflow without a media query. */
+.card-grid,
+.card-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--space-md);
+}
+
+.card-grid > *,
+.card-row > * {
+    min-width: 0;
+}
+
+/* Keep the featured card to one column on narrow screens.
+   At wider widths it spans two tracks, then the grid reflows around it. */
+.featured-card {
+    border: 2px solid var(--color-teal);
+    background: #f0fdfa;
+}
+
+@media (min-width: 1024px) {
+    .featured-card {
+        grid-column: span 2;
+    }
+}
+
+/* Assignment 1 reflection:
+   The quoted grid-template-areas strings read like a small map of the page.
+   A reader can see the mobile order immediately: header, content, sidebar, footer.
+   Grid controls the two-dimensional page; Flexbox remains useful inside the nav. */
+
+/* Assignment 2: fixed action button. */
+.floating-action {
+    position: fixed;
+    right: var(--space-lg);
+    bottom: var(--space-lg);
+    z-index: 300;
+    width: 3.25rem;
+    height: 3.25rem;
+    padding: 0;
+    border-radius: 50%;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.25);
+}
+
+/* Modal parent creates the overlay layer; dialog is positioned above its
+   backdrop within that layer. The dialog needs its own z-index so its content
+   is painted above the overlay surface. */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: var(--space-lg);
+    background: rgba(15, 23, 42, 0.72);
+}
+
+.modal-overlay.is-open {
+    display: flex;
+}
+
+.modal-dialog {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 32rem);
+    padding: var(--space-xl);
+    background: var(--color-surface);
+    border-radius: var(--radius);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.3);
+}
+
+.modal-dialog h2 {
+    margin-top: 0;
+}
+
+.modal-close {
+    margin-top: var(--space-md);
+}
+
+/* Stretch z-index exercise, documented:
+   Before: .floating-action z-index: 300 and modal overlay z-index: 200 meant
+   the floating action could appear above the open modal.
+   After: modal overlay z-index: 500; floating action z-index: 300, so the
+   modal is intentionally above the floating control while it is open. */
+
+/* Assignment 3: mobile-first base is already one column above.
+   At 375px, the nav stacks and the sidebar follows the main content.
+   This avoids squeezing a 250px sidebar beside a narrow content column. */
+@media (min-width: 640px) {
+    .site-nav,
+    .assignment-nav {
+        flex-direction: row;
+        align-items: center;
+    }
+}
+
+@media (min-width: 768px) {
+    .page-layout {
+        grid-template-columns: 250px minmax(0, 1fr);
+        grid-template-areas:
+            "header header"
+            "sidebar content"
+            "footer footer";
+        gap: var(--space-lg);
+    }
+
+    .site-nav,
+    .assignment-nav {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .hero {
+        align-items: center;
+        text-align: center;
+    }
+}
+
+@media (min-width: 1024px) {
+    .page-layout {
+        grid-template-columns: 270px minmax(0, 1fr);
+        gap: var(--space-xl);
+        padding-block: var(--space-lg);
+    }
+
+    .page-main,
+    .page-sidebar {
+        padding: var(--space-xl);
+    }
+}
+
+@media (min-width: 1280px) {
+    .page-layout {
+        width: min(92%, var(--content-width));
+    }
+
+    .site-header {
+        padding-inline: var(--space-xl);
+    }
+}
+
+/* Assignment 3 stretch: swap token values only; component rules stay unchanged. */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --color-page: #0f172a;
+        --color-text: #e2e8f0;
+        --color-muted: #94a3b8;
+        --color-surface: #1e293b;
+        --color-border: #475569;
+        --color-white: #f8fafc;
+        --color-navy: #0b1225;
+        --color-teal: #0f766e;
+        --color-focus: #fbbf24;
+        --shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    }
+
+    .featured-card {
+        background: #123b3a;
+    }
+
+    .hero {
+        color: #f8fafc;
+    }
+}
+
+/* Assignment 4: consistent form styling using the existing design tokens. */
+.form-grid {
+    display: grid;
+    gap: var(--space-md);
+}
+
+.form-field {
+    display: grid;
+    gap: var(--space-xs);
+}
+
+.form-field label,
+fieldset legend {
+    color: var(--color-text);
+    font-weight: 700;
+}
+
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: var(--space-sm) var(--space-md);
+    color: var(--color-text);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 0.5rem;
+}
+
+textarea {
+    min-height: 8rem;
+    resize: vertical;
+}
+
+fieldset {
+    display: grid;
+    gap: var(--space-sm);
+    margin: 0;
+    padding: var(--space-md);
+    border: 1px solid var(--color-border);
+    border-radius: 0.5rem;
+}
+
+.choice-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+}
+
+.choice-row label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-weight: 400;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+    accent-color: var(--color-teal);
+    width: 1rem;
+    height: 1rem;
+}
+
+.form-help {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 0.9rem;
+}
+
+/* Subtle stretch animation: each card fades in without changing layout. */
+@keyframes card-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card-grid > .card {
+    animation: card-fade-in 0.45s ease both;
+}
+
+.card-grid > .card:nth-child(2) { animation-delay: 0.06s; }
+.card-grid > .card:nth-child(3) { animation-delay: 0.12s; }
+.card-grid > .card:nth-child(4) { animation-delay: 0.18s; }
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 30 — Form Styling Demo</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="day30.js" defer></script>
+</head>
+<body>
+  <div class="page-layout">
+    <header class="site-header">
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="brand" href="index.html">Trainee Portal</a>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="Assignment4/index.html">Finished Lab</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main class="page-main">
+      <h1>Consistent Form Controls</h1>
+      <p class="muted">This demonstration includes common form controls styled with the Day 28 design tokens. Use Tab to confirm the focus outline is visible.</p>
+      <form class="form-grid" action="#" method="get">
+        <div class="form-field">
+          <label for="trainee-name">Full name</label>
+          <input id="trainee-name" name="trainee-name" type="text" placeholder="Enter your name" required>
+        </div>
+        <div class="form-field">
+          <label for="trainee-email">Email address</label>
+          <input id="trainee-email" name="trainee-email" type="email" placeholder="name@example.com" required>
+        </div>
+        <div class="form-field">
+          <label for="learning-track">Learning track</label>
+          <select id="learning-track" name="learning-track" required>
+            <option value="">Choose a track</option>
+            <option>Python Full-Stack</option>
+            <option>Frontend Development</option>
+            <option>Backend Development</option>
+          </select>
+        </div>
+        <fieldset>
+          <legend>Preferred learning mode</legend>
+          <div class="choice-row">
+            <label><input type="radio" name="mode" value="classroom"> Classroom</label>
+            <label><input type="radio" name="mode" value="online"> Online</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Interests</legend>
+          <div class="choice-row">
+            <label><input type="checkbox" name="interest" value="html"> HTML</label>
+            <label><input type="checkbox" name="interest" value="css"> CSS</label>
+            <label><input type="checkbox" name="interest" value="python"> Python</label>
+          </div>
+        </fieldset>
+        <div class="form-field">
+          <label for="comments">Comments</label>
+          <textarea id="comments" name="comments" placeholder="Write a short message"></textarea>
+          <p class="form-help">All fields keep the same spacing, border, surface and focus treatment.</p>
+        </div>
+        <div><button type="submit">Submit demonstration</button></div>
+      </form>
+    </main>
+    <aside class="page-sidebar">
+      <h2>Keyboard check</h2>
+      <ol>
+        <li>Click the page background.</li>
+        <li>Press Tab repeatedly.</li>
+        <li>Confirm every link, input, select, checkbox, radio and button has a clear outline.</li>
+      </ol>
+    </aside>
+    <footer class="site-footer"><p>Day 30 — Form styling and accessibility</p></footer>
+  </div>
+  <button class="floating-action" type="button" data-scroll-top aria-label="Back to top" title="Back to top">↑</button>
+</body>
+</html>

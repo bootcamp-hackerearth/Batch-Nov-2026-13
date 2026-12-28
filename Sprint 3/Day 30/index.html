@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Day 30 completed CSS assignments">
+  <title>Day 30 — Trainee Portal</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="day30.js" defer></script>
+</head>
+<body>
+  <div class="page-layout">
+    <header class="site-header">
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="brand" href="index.html">Trainee Portal</a>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="Assignment1/index.html">Grid</a></li>
+          <li><a href="Assignment2/index.html">Positioning</a></li>
+          <li><a href="Assignment3/index.html">Responsive</a></li>
+          <li><a href="Assignment4/index.html">Finished Lab</a></li>
+          <li><a href="forms-demo.html">Forms</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main class="page-main">
+      <section class="hero">
+        <h1>Welcome to the Trainee Portal</h1>
+        <p>Day 30 brings the page together with CSS Grid, positioning, responsive design and smooth interactions.</p>
+        <a class="button" href="Assignment4/index.html">Explore the finished lab</a>
+      </section>
+      <section aria-labelledby="overview-heading">
+        <h2 id="overview-heading">What you can explore</h2>
+        <div class="card-grid">
+          <article class="card featured-card">
+            <h3>CSS Grid layout</h3>
+            <p>Named page regions create a clear header, content, sidebar and footer structure.</p>
+            <a href="Assignment1/index.html">Open Assignment 1</a>
+          </article>
+          <article class="card">
+            <h3>Positioning</h3>
+            <p>See the sticky header, fixed action button and working modal.</p>
+            <a href="Assignment2/index.html">Open Assignment 2</a>
+          </article>
+          <article class="card">
+            <h3>Responsive design</h3>
+            <p>Mobile-first layout rules expand at the programme breakpoints.</p>
+            <a href="Assignment3/index.html">Open Assignment 3</a>
+          </article>
+          <article class="card">
+            <h3>Forms and transitions</h3>
+            <p>Form controls use the design tokens and retain visible keyboard focus.</p>
+            <a href="forms-demo.html">Open form demo</a>
+          </article>
+        </div>
+      </section>
+    </main>
+    <aside class="page-sidebar">
+      <h2>Learning notes</h2>
+      <p><strong>Grid:</strong> two-dimensional page layout.</p>
+      <p><strong>Flexbox:</strong> one-dimensional navigation alignment.</p>
+      <p><strong>Mobile-first:</strong> one column first, then add columns as space allows.</p>
+    </aside>
+    <footer class="site-footer"><p>Day 30 — CSS Grid, Positioning & Responsive Design</p></footer>
+  </div>
+  <button class="floating-action" type="button" data-scroll-top aria-label="Back to top" title="Back to top">↑</button>
+</body>
+</html>
