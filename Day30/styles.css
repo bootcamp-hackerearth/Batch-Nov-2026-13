@@ -1,0 +1,39 @@
+/* Assignment 1: mobile-first named grid */
+:root { --space: 1rem; --small: .5rem; --bg: #f2f5f9; --surface: #fff; --ink: #17283d; --accent: #124d91; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 1rem/1.5 system-ui,sans-serif; }
+.layout { display: grid; grid-template-areas: 'header' 'content' 'sidebar' 'footer'; grid-template-columns: minmax(0,1fr); gap: var(--space); }
+header { grid-area: header; background: var(--accent); color: white; padding: var(--space); }
+main { grid-area: content; min-width: 0; padding: var(--space); }
+aside { grid-area: sidebar; padding: var(--space); background: var(--surface); }
+footer { grid-area: footer; padding: var(--space); text-align: center; }
+nav { display: flex; flex-wrap: wrap; gap: var(--space); }
+a { color: var(--accent); }
+header a { color: white; }
+aside a { display: block; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap: var(--space); }
+article { min-width: 0; background: var(--surface); padding: var(--space); overflow-wrap: anywhere; }
+/* Assignment 2: positioning */
+header { position: sticky; top: 0; z-index: 10; }
+.fab { position: fixed; bottom: 1rem; right: 1rem; z-index: 20; border-radius: 50%; width: 3rem; height: 3rem; }
+.overlay { position: fixed; inset: 0; background: rgb(0 0 0 / .55); display: flex; align-items: center; justify-content: center; z-index: 30; padding: var(--space); }
+.overlay[hidden] { display: none; }
+/* The modal's own z-index puts it above the overlay backdrop in the same stacking context. */
+.modal { position: relative; z-index: 1; background: var(--surface); padding: var(--space); width: min(100%, 32rem); }
+/* Assignment 3: mobile first. Prevent card tracks and navigation from forcing horizontal overflow at 375px. */
+@media (min-width: 768px) { .layout { grid-template-areas: 'header header' 'content sidebar' 'footer footer'; grid-template-columns: minmax(0,1fr) 12rem; } }
+/* At 768px, use flexible content rather than fixed content width to avoid squeezing cards. */
+@media (min-width: 1024px) { .layout { grid-template-columns: minmax(0,1fr) 16rem; } }
+@media (min-width: 1280px) { .layout { grid-template-columns: minmax(0,1fr) 20rem; } }
+/* Assignment 4: consistent controls and specific transitions */
+form { display: grid; gap: var(--small); max-width: 32rem; }
+input,select,textarea,button { font: inherit; padding: .65rem; }
+input,select,textarea { width: 100%; border: 1px solid #52677e; border-radius: .25rem; background: var(--surface); color: var(--ink); }
+label { font-weight: 600; }
+button { background: var(--accent); color: white; border: 0; cursor: pointer; }
+:focus-visible { outline: 3px solid #e18b00; outline-offset: 3px; }
+button { transition: background-color .2s, color .2s, box-shadow .2s; }
+a { transition: color .2s, background-color .2s, text-decoration-color .2s; }
+button:hover { background: #092f5c; }
+a:hover { text-decoration-thickness: .15em; }
+@media (prefers-reduced-motion: reduce) { button,a { transition: none; } }
