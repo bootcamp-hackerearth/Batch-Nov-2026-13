@@ -45,6 +45,33 @@ body {
     color: #ffffff;
     text-decoration: underline;
 }
+/* Dashboard Flexbox Layout */
+.dashboard-cards {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+}
+
+.dashboard-cards > div {
+    display: flex;
+}
+
+.dashboard-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.dashboard-card .card-body {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.dashboard-card .btn {
+    margin-top: auto;
+    align-self: flex-start;
+}
 
 /* Main Content */
 .main-content {
