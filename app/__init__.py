@@ -23,6 +23,10 @@ def create_app(test_config=None):
     # Import all models so SQLAlchemy knows about every table
     from app import models
 
+    # Register Frontend Pages
+    from app.routes.pages import pages_bp
+    app.register_blueprint(pages_bp)
+
     # Register Items API
     from app.routes.items import items_bp
     app.register_blueprint(items_bp)
