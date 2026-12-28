@@ -1,62 +1,62 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Trainee Gradebook Management Application">
+
     <title>Trainee Gradebook - Home</title>
 
     <link rel="stylesheet" href="style.css">
-
 </head>
 
 <body>
 
-    <!-- Accessibility: First focusable element -->
+    <!-- Accessibility -->
     <a href="#main-content" class="skip-link">
         Skip to main content
     </a>
 
-    <!-- Assignment 1: Flexbox Navbar -->
-    <header class="site-header">
+    <!-- Main Grid Layout -->
+    <div class="page-layout day30-grid-page">
 
-        <h1>Trainee Gradebook</h1>
+        <!-- Header -->
+        <header class="site-header">
 
-        <nav aria-label="Main navigation">
-            <div class="nav-links">
-                <a href="index.html" aria-current="page">Home</a>
-                <a href="trainees.html">Trainees</a>
-                <a href="trainee-create.html">Add Trainee</a>
-            </div>
-        </nav>
+            <h1>Trainee Gradebook</h1>
 
-    </header>
+            <nav aria-label="Main navigation">
 
-    <!-- Assignment 4: Centred Hero -->
-    <section class="home-hero">
+                <div class="nav-links">
 
-        <div class="home-badge" aria-hidden="true">
-            TG
-        </div>
+                    <a href="index.html" aria-current="page">
+                        Home
+                    </a>
 
-        <h2>Welcome to Trainee Gradebook</h2>
+                    <a href="trainees.html">
+                        Trainees
+                    </a>
 
-        <p>
-            Manage trainee details, batches, and scores
-            efficiently in one place.
-        </p>
+                    <a href="trainee-create.html">
+                        Add Trainee
+                    </a>
 
-        <div class="hero-actions">
-            <a href="trainees.html">View Trainees</a>
-            <a href="trainee-create.html">Register New Trainee</a>
-        </div>
+                </div>
 
-    </section>
+            </nav>
 
-    <!-- Assignment 3: Sidebar + Main Layout -->
-    <div class="home-layout">
+        </header>
 
-        <aside class="home-sidebar">
+
+        <!-- Sidebar -->
+        <aside class="home-sidebar sidebar">
+
             <h2>Quick Navigation</h2>
 
             <p>
@@ -68,63 +68,161 @@
             </p>
 
             <p>
-                <a href="trainee-create.html">Add Trainee</a>
+                <a href="trainee-create.html">
+                    Add Trainee
+                </a>
             </p>
+
         </aside>
 
-        <main id="main-content" class="home-main" tabindex="-1">
 
-            <h2>Dashboard</h2>
+        <!-- Main Content -->
+        <main id="main-content"
+              class="home-main"
+              tabindex="-1">
 
-            <p>
-                Welcome to the Trainee Gradebook application.
-                This application helps manage trainee details,
-                batches, and scores.
-            </p>
+            <!-- Hero Section -->
+            <section class="home-hero">
 
-            <!-- Assignment 2: Flexbox Card Row -->
-            <section class="home-card-row">
+                <div class="home-badge" aria-hidden="true">
+                    TG
+                </div>
 
-                <article class="home-card">
-                    <h3>Trainee Management</h3>
-                    <p>
-                        View and manage trainee information.
-                    </p>
-                    <a href="trainees.html">View Trainees</a>
-                </article>
+                <h2>Welcome to Trainee Gradebook</h2>
 
-                <article class="home-card">
-                    <h3>New Registration</h3>
-                    <p>
-                        Register a new trainee in the system.
-                    </p>
-                    <a href="trainee-create.html">
-                        Add Trainee
-                    </a>
-                </article>
+                <p>
+                    Manage trainee details, batches, and scores
+                    efficiently in one place.
+                </p>
 
-                <article class="home-card">
-                    <h3>Gradebook</h3>
-                    <p>
-                        Manage trainee batches and scores.
-                    </p>
+                <div class="hero-actions">
+
                     <a href="trainees.html">
-                        Explore Records
+                        View Trainees
                     </a>
-                </article>
+
+                    <a href="trainee-create.html">
+                        Register New Trainee
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- Dashboard -->
+            <section class="dashboard-section">
+
+                <h2>Dashboard</h2>
+
+                <p>
+                    Welcome to the Trainee Gradebook application.
+                    This application helps manage trainee details,
+                    batches, and scores.
+                </p>
+
+
+                <!-- CSS Grid Card Layout -->
+                <div class="home-card-row card-grid">
+
+                    <article class="home-card">
+
+                        <h3>Trainee Management</h3>
+
+                        <p>
+                            View and manage trainee information.
+                        </p>
+
+                        <a href="trainees.html">
+                            View Trainees
+                        </a>
+
+                    </article>
+
+
+                    <article class="home-card featured-card">
+
+                        <h3>New Registration</h3>
+
+                        <p>
+                            Register a new trainee in the system.
+                        </p>
+
+                        <a href="trainee-create.html">
+                            Add Trainee
+                        </a>
+
+                    </article>
+
+
+                    <article class="home-card">
+
+                        <h3>Gradebook</h3>
+
+                        <p>
+                            Manage trainee batches and scores.
+                        </p>
+
+                        <a href="trainees.html">
+                            Explore Records
+                        </a>
+
+                    </article>
+
+                </div>
 
             </section>
 
         </main>
 
+
+        <!-- Footer -->
+        <footer class="site-footer">
+
+            <p>About Trainee Gradebook</p>
+
+            <p>UST ELEVATE</p>
+
+            <p>&copy; 2026 Trainee Gradebook</p>
+
+        </footer>
+
     </div>
 
-    <!-- Assignment 4 Stretch: Flexbox Footer -->
-    <footer class="site-footer">
-        <p>About Trainee Gradebook</p>
-        <p>UST ELEVATE</p>
-        <p>&copy; 2026 Trainee Gradebook</p>
-    </footer>
+
+    <!-- Fixed Floating Action Button -->
+    <a href="#day30-modal"
+       class="day30-fab"
+       aria-label="Open information modal">
+
+        +
+
+    </a>
+
+
+    <!-- Modal Overlay -->
+    <div class="day30-modal" id="day30-modal">
+
+        <div class="modal-content"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="modal-title">
+
+            <h2 id="modal-title">UST ELEVATE</h2>
+
+            <p>
+                Welcome to the Trainee Management Portal.
+            </p>
+
+            <a href="#"
+               class="modal-close">
+                Close
+            </a>
+
+        </div>
+
+    </div>
 
 </body>
+
 </html>
