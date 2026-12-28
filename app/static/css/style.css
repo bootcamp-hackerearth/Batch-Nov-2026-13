@@ -1,0 +1,39 @@
+/* Dashboard responsive improvements */
+
+.dashboard-card {
+    height: 100%;
+    border: 1px solid #d7dee5;
+    border-top: 4px solid var(--primary-color);
+    border-radius: 12px;
+}
+
+.dashboard-card .card-body {
+    padding: 1.25rem;
+}
+
+.card-label {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.dashboard-count {
+    font-size: clamp(2rem, 4vw, 2.5rem);
+    font-weight: 700;
+    color: var(--primary-color);
+    overflow-wrap: anywhere;
+}
+
+/* Mobile screens */
+@media (max-width: 575.98px) {
+    .dashboard-card .card-body {
+        padding: 1rem;
+    }
+}
+
+/* Tablet screens */
+@media (min-width: 576px) and (max-width: 991.98px) {
+    .dashboard-count {
+        font-size: 2.2rem;
+    }
+}
