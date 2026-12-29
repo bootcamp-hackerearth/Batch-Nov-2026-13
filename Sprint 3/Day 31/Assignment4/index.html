@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Day 31 Bootstrap 5 Trainee Portal assignment">
+<title>Day 31 – Assignment 4: Bootstrap Sizing, Display and Flex</title>
+<!-- Project CSS first, as required by the assignment. -->
+<link rel="stylesheet" href="../styles.css">
+<!-- Bootstrap CSS second. -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head><body>
+<header class="site-header"><nav class="site-nav container d-flex justify-content-between align-items-center flex-wrap gap-3 py-3" aria-label="Main navigation"><a class="brand fs-5" href="../index.html">Trainee Portal</a><ul class="nav-links d-flex flex-wrap gap-3"><li><a href="../Assignment1/index.html">Assignment 1</a></li><li><a href="../Assignment2/index.html">Assignment 2</a></li><li><a href="../Assignment3/index.html">Assignment 3</a></li><li><a href="../Assignment4/index.html" aria-current="page">Assignment 4</a></li></ul></nav></header>
+
+<main class="page-shell container py-4">
+<section class="panel p-3 mb-4">
+<!-- Rebuilt Day 29 navbar: d-flex = display:flex; justify-content-between and align-items-center replace the exact .site-nav declarations. -->
+<nav class="d-flex justify-content-between align-items-center flex-wrap gap-3" aria-label="Example trainee navigation"><span class="h4 mb-0">Training Dashboard</span><div class="d-flex align-items-center gap-3"><a href="#overview">Overview</a><a href="#resources">Resources</a></div></nav>
+<p class="small muted mt-3 mb-0">DevTools computed values: display:flex; justify-content:space-between; align-items:center.</p></section>
+<!-- d-none hides by default; d-md-flex displays the search row from 768px upwards. -->
+<section class="panel p-3 mb-4 d-none d-md-flex align-items-center gap-3" aria-label="Desktop quick search"><label for="quick-search" class="fw-bold mb-0">Quick search</label><input id="quick-search" class="form-control" type="search" placeholder="Search trainees"><button class="btn btn-primary" type="button">Search</button></section>
+<p class="small muted">The search row is hidden on mobile and appears from the md breakpoint (768px).</p>
+<!-- min-vh-100 replaces the Day 29 CSS declaration min-height:100vh. -->
+<section class="hero-panel min-vh-100 d-flex flex-column justify-content-center align-items-center text-center p-4 mb-4"><p class="text-uppercase fw-bold">UST Elevate</p><h1 class="display-3 fw-bold">Learn by building</h1><p class="lead">A responsive trainee portal made with Bootstrap 5.</p><a class="btn btn-light btn-lg" href="#overview">Explore the dashboard</a></section>
+<section id="overview" class="panel p-4 mb-4"><h2 class="h3">Trainee portal banner</h2><!-- w-100 replaces width:100%; max-width:100%. --><img class="w-100 demo-image" src="../assets/trainee-portal-banner.svg" alt="Illustrated trainee portal banner with the words Learn. Build. Grow."></section>
+<!-- Stretch: Bootstrap row/col suits this card row. Custom CSS Grid is preferable for a true two-dimensional page skeleton. -->
+<section class="panel p-4 mb-4"><h2 class="h3">Layout comparison</h2><h3 class="h5 mt-3">Bootstrap row / col</h3><div class="row g-3"><div class="col-12 col-md-4"><div class="border rounded p-3 h-100">Header</div></div><div class="col-12 col-md-4"><div class="border rounded p-3 h-100">Main content</div></div><div class="col-12 col-md-4"><div class="border rounded p-3 h-100">Sidebar</div></div></div><h3 class="h5 mt-4">Custom CSS Grid</h3><div class="custom-grid-demo"><div>Header</div><div>Main content</div><div>Sidebar</div></div></section>
+</main>
+<style>.custom-grid-demo{display:grid;grid-template-columns:1fr 2fr 1fr;gap:1rem}.custom-grid-demo>div{border:1px solid #cbd5e1;border-radius:.5rem;padding:1rem;background:#fff}@media(max-width:767.98px){.custom-grid-demo{grid-template-columns:1fr}}</style>
+<footer class="site-footer text-center py-4 mt-5"><p class="mb-0">Day 31 · Bootstrap 5 · Assignment 4</p></footer><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script></body></html>

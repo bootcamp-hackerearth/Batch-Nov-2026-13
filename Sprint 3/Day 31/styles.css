@@ -1,0 +1,21 @@
+:root {
+  --color-navy:#172554; --color-teal:#0f766e; --color-white:#fff;
+  --color-page:#f1f5f9; --color-text:#1e293b; --color-muted:#64748b;
+  --color-border:#cbd5e1; --space-xs:.5rem; --space-sm:.75rem;
+  --space-md:1rem; --space-lg:1.5rem; --space-xl:2rem; --radius:.75rem;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;line-height:1.6;color:var(--color-text);background:var(--color-page)}
+.site-header{background:var(--color-navy);color:#fff}
+.site-nav{max-width:1140px;margin-inline:auto}
+.brand{color:#fff;text-decoration:none;font-weight:700}
+.nav-links{list-style:none;margin:0;padding:0}
+.nav-links a{color:#fff;text-decoration:none;font-weight:600}
+.nav-links a:hover,.nav-links a:focus{text-decoration:underline}
+.page-shell{max-width:1140px;margin-inline:auto}
+.panel,.trainee-card{background:#fff;border:1px solid var(--color-border);border-radius:var(--radius);box-shadow:0 4px 14px rgba(15,23,42,.07)}
+.hero-panel{color:#fff;background:linear-gradient(135deg,var(--color-navy),var(--color-teal));border-radius:var(--radius)}
+.muted{color:var(--color-muted)}
+.site-footer{color:var(--color-muted)}
+.demo-image{display:block;max-width:100%;height:auto;border-radius:.75rem}
+@media(max-width:575.98px){.page-shell{padding-inline:1rem}}
