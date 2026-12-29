@@ -28,13 +28,64 @@
     </header>
 
     <main id="main-content">
-        <h2>Dashboard</h2>
-        <p>Welcome to the Material Requirements Planning System.</p>
+
+        <section class="dashboard-heading">
+            <div>
+                <h2>Dashboard</h2>
+                <p>Welcome to the Material Requirements Planning System.</p>
+            </div>
+
+            <button type="button" id="theme-toggle"
+                    aria-pressed="false">
+                Switch to Dark Mode
+            </button>
+        </section>
+
+        <section aria-labelledby="summary-heading">
+            <h3 id="summary-heading">Summary Overview</h3>
+
+            <div class="dashboard-grid">
+
+                <article class="card">
+                    <h4>Items</h4>
+                    <p class="summary-value">0</p>
+                </article>
+
+                <article class="card">
+                    <h4>BOM Lines</h4>
+                    <p class="summary-value">0</p>
+                </article>
+
+                <article class="card">
+                    <h4>MPS Lines</h4>
+                    <p class="summary-value">0</p>
+                </article>
+
+                <article class="card">
+                    <h4>Inventory Rows</h4>
+                    <p class="summary-value">0</p>
+                </article>
+
+                <article class="card">
+                    <h4>Latest MRP Run</h4>
+                    <p class="summary-value">No runs yet</p>
+                </article>
+
+                <article class="card">
+                    <h4>Open Exceptions</h4>
+                    <p class="summary-value">0</p>
+                </article>
+
+            </div>
+        </section>
+
     </main>
 
     <footer>
         <p>&copy; 2026 MFG-CP-01 MRP. All rights reserved.</p>
     </footer>
+
+    <script src="../js/theme.js"></script>
 
 </body>
 </html>
