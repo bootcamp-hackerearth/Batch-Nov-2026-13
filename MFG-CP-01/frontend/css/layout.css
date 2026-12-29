@@ -20,8 +20,8 @@ body {
     font-family: Arial, Helvetica, sans-serif;
     font-size: 1rem;
     line-height: 1.5;
-    color: #212529;
-    background-color: #f8f9fa;
+    color: var(--text-color, #212529);
+    background-color: var(--bg-color, #f8f9fa);
 }
 
 /* 3. Heading Styles */
@@ -52,20 +52,46 @@ h4 {
     font-size: 1.25rem;
 }
 
-/* 4. Header and Navigation - Flexbox */
+/* =====================================
+   4. MRP Page Frame - CSS Grid
+   ===================================== */
+
+body {
+    min-height: 100vh;
+    display: grid;
+    grid-template-areas:
+        "header"
+        "nav"
+        "main"
+        "footer";
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr auto;
+}
+
+/* Header */
 header {
+    grid-area: header;
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
     gap: 1rem;
     padding: 1rem 1.5rem;
-    background-color: #212529;
+    background-color: var(--header-bg, #212529);
     color: #ffffff;
 }
 
 header h1 {
     margin-bottom: 0;
+}
+
+/* Navigation */
+nav {
+    grid-area: nav;
+}
+
+header nav {
+    margin-left: auto;
 }
 
 nav ul {
@@ -104,6 +130,7 @@ nav a:focus {
 
 /* 6. Main Content */
 main {
+    grid-area: main;
     width: min(100% - 2rem, 75rem);
     margin: 2rem auto;
     min-height: 60vh;
@@ -113,8 +140,9 @@ main {
 .card {
     padding: 1.25rem;
     margin-bottom: 1.5rem;
-    background-color: #ffffff;
-    border: 1px solid #dee2e6;
+    background-color: var(--card-bg, #ffffff);
+    color: var(--text-color, #212529);
+    border: 1px solid var(--border-color, #dee2e6);
     border-radius: 0.5rem;
 }
 
@@ -128,7 +156,7 @@ main {
 table {
     width: 100%;
     border-collapse: collapse;
-    background-color: #ffffff;
+    background-color: var(--card-bg, #ffffff);
 }
 
 caption {
@@ -140,7 +168,7 @@ caption {
 th,
 td {
     padding: 0.75rem;
-    border: 1px solid #dee2e6;
+    border: 1px solid var(--border-color, #dee2e6);
     text-align: left;
 }
 
@@ -153,8 +181,9 @@ th {
 form {
     padding: 1.25rem;
     margin-bottom: 1.5rem;
-    background-color: #ffffff;
-    border: 1px solid #dee2e6;
+    background-color: var(--card-bg, #ffffff);
+    color: var(--text-color, #212529);
+    border: 1px solid var(--border-color, #dee2e6);
     border-radius: 0.5rem;
 }
 
@@ -237,8 +266,9 @@ button:hover {
 
 /* 11. Footer */
 footer {
+    grid-area: footer;
     padding: 1rem;
-    background-color: #212529;
+    background-color: var(--header-bg, #212529);
     color: #ffffff;
     text-align: center;
 }
@@ -248,7 +278,7 @@ footer p {
 }
 
 /* =====================================
-   Dashboard Grid and Theme
+   12. Dashboard Theme
    ===================================== */
 
 /* Light Theme - Default */
@@ -271,33 +301,6 @@ footer p {
     --accent-color: #6ea8fe;
 }
 
-/* Apply Theme Variables */
-body {
-    background-color: var(--bg-color);
-    color: var(--text-color);
-}
-
-header,
-footer {
-    background-color: var(--header-bg);
-}
-
-.card,
-form,
-table {
-    background-color: var(--card-bg);
-    color: var(--text-color);
-}
-
-.card {
-    border-color: var(--border-color);
-}
-
-th,
-td {
-    border-color: var(--border-color);
-}
-
 /* Dashboard Heading */
 .dashboard-heading {
     display: flex;
@@ -308,17 +311,25 @@ td {
     margin-bottom: 2rem;
 }
 
-/* Dashboard Cards - Flexbox */
+/* =====================================
+   13. Dashboard Tiles - CSS Grid
+   ===================================== */
+
 .dashboard-grid {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 1.5rem;
 }
 
 .dashboard-grid .card {
-    flex: 1 1 250px;
-    margin-bottom: 0;
+    min-width: 0;
     min-height: 9rem;
+    margin-bottom: 0;
+}
+
+/* Last Run - Full Width Panel */
+.dashboard-grid .last-run {
+    grid-column: 1 / -1;
 }
 
 /* Dashboard Summary Values */
