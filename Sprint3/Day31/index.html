@@ -1,0 +1,430 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Trainee Gradebook Management Application">
+
+    <title>Trainee Gradebook - Home</title>
+
+    <!-- Custom CSS loads first -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Bootstrap 5.3.9 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          crossorigin="anonymous">
+</head>
+
+<body>
+
+    <!-- Accessibility -->
+    <a href="#main-content" class="skip-link">
+        Skip to main content
+    </a>
+
+    <div class="page-layout">
+
+        <!-- Assignment 4: Bootstrap Flexbox Navbar -->
+        <!--
+            Day 29 CSS equivalent:
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            Bootstrap utilities now provide these layout properties.
+        -->
+        <header class="site-header d-flex justify-content-between align-items-center">
+
+            <h1>Trainee Gradebook</h1>
+
+            <nav aria-label="Main navigation">
+                <div class="nav-links d-flex align-items-center">
+
+                    <a href="index.html" aria-current="page">Home</a>
+
+                    <a href="trainees.html">Trainees</a>
+
+                    <a href="trainee-create.html">Add Trainee</a>
+
+                </div>
+            </nav>
+
+            <!-- Assignment 4: Hidden on mobile, visible from md breakpoint -->
+            <div class="d-none d-md-flex align-items-center gap-2">
+                <a href="#main-content">Help</a>
+                <a href="#day30-modal">Information</a>
+            </div>
+
+        </header>
+
+        <!-- Bootstrap Grid Layout -->
+        <div class="container-fluid">
+
+            <div class="row g-4 align-items-start">
+
+                <!-- Assignment 3: p-4 replaces 24px padding; bg-white replaces white background -->
+                <aside class="home-sidebar sidebar col-12 col-md-4 p-4 bg-white">
+
+                    <h2>Quick Navigation</h2>
+
+                    <!-- Assignment 2: list-unstyled removes default list styling -->
+                    <ul class="list-unstyled">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="trainees.html">Trainees</a></li>
+                        <li><a href="trainee-create.html">Add Trainee</a></li>
+                    </ul>
+
+                </aside>
+
+                <!-- Assignment 3: p-3 replaces original 16px padding -->
+                <main id="main-content"
+                      class="home-main col-12 col-md-8 p-3"
+                      tabindex="-1">
+
+                    <!-- Assignment 4: min-vh-100 makes hero at least viewport height -->
+                    <section class="home-hero min-vh-100">
+
+                        <div class="home-badge" aria-hidden="true">
+                            TG
+                        </div>
+
+                        <!-- Assignment 2: display-4 utility -->
+                        <h1 class="display-4">
+                            Welcome to Trainee Gradebook
+                        </h1>
+
+                        <!-- Assignment 2: lead utility -->
+                        <p class="lead">
+                            Manage trainee details, batches, and scores
+                            efficiently in one place.
+                        </p>
+
+                        <!-- Assignment 4: w-100 makes the image fill its container -->
+                        <img src="https://placehold.co/1200x360/e2e8f0/14213d?text=Trainee+Gradebook"
+                             alt="Trainee Gradebook portal banner"
+                             class="w-100 rounded">
+
+                        <div class="hero-actions">
+
+                            <a href="trainees.html">View Trainees</a>
+
+                            <a href="trainee-create.html">
+                                Register New Trainee
+                            </a>
+
+                        </div>
+
+                    </section>
+
+                    <!-- Dashboard -->
+                    <section class="dashboard-section">
+
+                        <h2>Dashboard</h2>
+
+                        <!-- Assignment 2: text-uppercase utility -->
+                        <p class="text-uppercase">
+                            Portal Overview
+                        </p>
+
+                        <!-- Assignment 3: Danger message box -->
+                        <div class="border border-danger text-danger p-3 mb-3 rounded"
+                             role="alert">
+
+                            <strong>Important:</strong>
+                            Please verify trainee details before submitting
+                            new registrations.
+
+                        </div>
+
+                        <!-- Assignment 3: Success message box -->
+                        <div class="border border-success text-success p-3 mb-3 rounded"
+                             role="status">
+
+                            <strong>Success:</strong>
+                            Trainee Gradebook portal is ready to use.
+
+                        </div>
+
+                        <!-- Bootstrap offset centers this content on md+ screens -->
+                        <div class="row">
+
+                            <div class="col-12 col-md-8 offset-md-2">
+
+                                <!--
+                                    Assignment 2:
+                                    h4 utility changes visual appearance,
+                                    but this remains a paragraph.
+                                    Semantic heading outline is unchanged.
+                                -->
+                                <p class="h4">
+                                    Trainee Management Overview
+                                </p>
+
+                                <p>
+                                    Welcome to the Trainee Gradebook application.
+                                    This application helps manage trainee details,
+                                    batches, and scores.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Assignment 3: ms-auto inside a flex container -->
+                        <div class="d-flex align-items-center mb-3">
+
+                            <span class="fw-semibold">
+                                Portal Status
+                            </span>
+
+                            <!-- ms-auto pushes this element to the right -->
+                            <span class="ms-auto text-success fw-semibold">
+                                Active
+                            </span>
+
+                        </div>
+
+                        <!-- Existing cards -->
+                        <div class="home-card-row card-grid">
+
+                            <article class="home-card">
+
+                                <h3>Trainee Management</h3>
+
+                                <p>View and manage trainee information.</p>
+
+                                <a href="trainees.html">View Trainees</a>
+
+                            </article>
+
+                            <article class="home-card featured-card">
+
+                                <h3>New Registration</h3>
+
+                                <p>Register a new trainee in the system.</p>
+
+                                <a href="trainee-create.html">Add Trainee</a>
+
+                            </article>
+
+                            <article class="home-card">
+
+                                <h3>Gradebook</h3>
+
+                                <p>Manage trainee batches and scores.</p>
+
+                                <a href="trainees.html">Explore Records</a>
+
+                            </article>
+
+                        </div>
+
+                        <!-- Assignment 2 Stretch: Blockquote -->
+                        <figure class="blockquote mt-4">
+
+                            <blockquote class="blockquote">
+                                <p>
+                                    Learning and continuous improvement
+                                    are the keys to professional growth.
+                                </p>
+                            </blockquote>
+
+                            <figcaption class="blockquote-footer">
+                                Trainee Gradebook Learning Philosophy
+                            </figcaption>
+
+                        </figure>
+
+                        <!-- Assignment 3 Stretch: CSS vs Bootstrap comparison -->
+                        <section class="mt-4">
+
+                            <h3>CSS Variables and Bootstrap Utility Comparison</h3>
+
+                            <div class="table-responsive">
+
+                                <table class="table table-bordered table-striped">
+
+                                    <thead>
+                                        <tr>
+                                            <th>Day 28 CSS</th>
+                                            <th>Original Value</th>
+                                            <th>Bootstrap Utility</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody>
+                                        <tr>
+                                            <td>--space-md</td>
+                                            <td>16px</td>
+                                            <td>p-3</td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>--space-lg</td>
+                                            <td>24px</td>
+                                            <td>p-4</td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>--color-bg</td>
+                                            <td>#ffffff</td>
+                                            <td>bg-white</td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>--color-navy</td>
+                                            <td>#14213d</td>
+                                            <td>bg-dark (closest built-in utility)</td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>color: #ffffff</td>
+                                            <td>White text</td>
+                                            <td>text-white</td>
+                                        </tr>
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+
+                        </section>
+
+                        <!-- Assignment 4 Stretch: Bootstrap Grid layout -->
+                        <section class="mt-4">
+
+                            <h3>Bootstrap Grid Layout</h3>
+
+                            <p>
+                                This example uses Bootstrap row and column
+                                utilities to create a responsive three-column layout.
+                            </p>
+
+                            <div class="row g-3">
+
+                                <div class="col-12 col-md-4">
+                                    <div class="comparison-item">
+                                        Bootstrap Column 1
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-md-4">
+                                    <div class="comparison-item">
+                                        Bootstrap Column 2
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-md-4">
+                                    <div class="comparison-item">
+                                        Bootstrap Column 3
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </section>
+
+                        <!-- Assignment 4 Stretch: Custom CSS Grid layout -->
+                        <section class="mt-4">
+
+                            <h3>Custom CSS Grid Layout</h3>
+
+                            <p>
+                                This example uses the custom CSS Grid implementation
+                                defined in style.css.
+                            </p>
+
+                            <div class="day31-custom-grid">
+
+                                <div class="comparison-item">
+                                    Custom Grid 1
+                                </div>
+
+                                <div class="comparison-item">
+                                    Custom Grid 2
+                                </div>
+
+                                <div class="comparison-item">
+                                    Custom Grid 3
+                                </div>
+
+                            </div>
+
+                        </section>
+
+                    </section>
+
+                    <!--
+                        Assignment 3 Reflection:
+                        Bootstrap utilities reduce custom CSS and speed up
+                        common styling. However, too many utility classes
+                        can make HTML harder to read. Custom CSS remains
+                        useful for unique designs and complex layouts.
+
+                        Assignment 4 Reflection:
+                        Bootstrap utilities can be verified in DevTools.
+                        The navbar should compute to display:flex,
+                        justify-content:space-between and align-items:center.
+                        These computed values prove that the utility classes
+                        apply the intended Flexbox styles.
+
+                        Grid comparison:
+                        Bootstrap Grid is convenient for standard responsive
+                        columns. Custom CSS Grid is useful when a layout
+                        needs more control over named areas and placement.
+                    -->
+
+                </main>
+
+            </div>
+
+        </div>
+
+        <!-- Assignment 3: p-4, bg-dark and text-white replace original footer styling -->
+        <footer class="site-footer p-4 bg-dark text-white">
+
+            <p>About Trainee Gradebook</p>
+
+            <p>UST ELEVATE</p>
+
+            <p>&copy; 2026 Trainee Gradebook</p>
+
+        </footer>
+
+    </div>
+
+    <!-- Floating Action Button -->
+    <a href="#day30-modal"
+       class="day30-fab"
+       aria-label="Open information modal">
+        +
+    </a>
+
+    <!-- Modal Overlay -->
+    <div class="day30-modal" id="day30-modal">
+
+        <div class="modal-content"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="modal-title">
+
+            <h2 id="modal-title">UST ELEVATE</h2>
+
+            <p>Welcome to the Trainee Management Portal.</p>
+
+            <a href="#" class="modal-close">Close</a>
+
+        </div>
+
+    </div>
+
+    <!-- Bootstrap JavaScript Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+            crossorigin="anonymous"></script>
+
+</body>
+
+</html>
