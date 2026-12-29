@@ -8,8 +8,10 @@
 </head>
 <body>
 
+    <!-- Skip Navigation -->
     <a href="#main-content" class="skip-link">Skip to main content</a>
 
+    <!-- Header -->
     <header>
         <h1>MFG-CP-01 MRP</h1>
 
@@ -19,16 +21,83 @@
                 <li><a href="items.html">Items</a></li>
                 <li><a href="bom.html">BOM</a></li>
                 <li><a href="mps.html">MPS</a></li>
-                <li><a href="mrp_run.html" aria-current="page">MRP Run</a></li>
+                <li>
+                    <a href="mrp_run.html" aria-current="page">MRP Run</a>
+                </li>
             </ul>
         </nav>
     </header>
 
+    <!-- Main Content -->
     <main id="main-content">
+
         <h2>MRP Run</h2>
         <p>Run material requirements planning for production.</p>
+
+        <section aria-labelledby="mrp-form-heading">
+
+            <h3 id="mrp-form-heading">Start New MRP Run</h3>
+
+            <!-- Error Summary -->
+            <div
+                id="error-summary"
+                role="alert"
+                aria-live="assertive"
+                tabindex="-1"
+                hidden
+            >
+                <h4>Please correct the following errors:</h4>
+                <ul id="error-list"></ul>
+            </div>
+
+            <!-- MRP Run Form -->
+            <form action="#" method="post">
+
+                <!-- Horizon Weeks -->
+                <div>
+                    <label for="horizon_weeks">Horizon Weeks</label>
+
+                    <input
+                        type="number"
+                        id="horizon_weeks"
+                        name="horizon_weeks"
+                        min="1"
+                        step="1"
+                        value="26"
+                        required
+                    >
+
+                    <p>
+                        Enter a positive whole number of weeks
+                        for material requirements planning.
+                    </p>
+                </div>
+
+                <!-- MRP Mode -->
+                <div>
+                    <label for="mode">MRP Run Mode</label>
+
+                    <select
+                        id="mode"
+                        name="mode"
+                        required
+                    >
+                        <option value="">Select MRP mode</option>
+                        <option value="full">Full</option>
+                        <option value="net_change">Net Change</option>
+                    </select>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit">Run MRP</button>
+
+            </form>
+
+        </section>
+
     </main>
 
+    <!-- Footer -->
     <footer>
         <p>&copy; 2026 MFG-CP-01 MRP. All rights reserved.</p>
     </footer>
