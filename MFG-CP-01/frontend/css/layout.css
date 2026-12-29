@@ -1,3 +1,4 @@
+
 /* =====================================
    MFG-CP-01 MRP - Shared Layout Styles
    ===================================== */
@@ -51,15 +52,20 @@ h4 {
     font-size: 1.25rem;
 }
 
-/* 4. Header and Navigation */
+/* 4. Header and Navigation - Flexbox */
 header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
     padding: 1rem 1.5rem;
     background-color: #212529;
     color: #ffffff;
 }
 
 header h1 {
-    margin-bottom: 1rem;
+    margin-bottom: 0;
 }
 
 nav ul {
@@ -240,6 +246,7 @@ footer {
 footer p {
     margin: 0;
 }
+
 /* =====================================
    Dashboard Grid and Theme
    ===================================== */
@@ -301,37 +308,22 @@ td {
     margin-bottom: 2rem;
 }
 
-/* Dashboard Grid */
+/* Dashboard Cards - Flexbox */
 .dashboard-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    display: flex;
+    flex-wrap: wrap;
     gap: 1.5rem;
 }
 
 .dashboard-grid .card {
+    flex: 1 1 250px;
     margin-bottom: 0;
     min-height: 9rem;
 }
 
+/* Dashboard Summary Values */
 .summary-value {
     font-size: 1.75rem;
     font-weight: bold;
     color: var(--accent-color);
-}
-
-/* Responsive Dashboard */
-@media (max-width: 768px) {
-    .dashboard-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 480px) {
-    .dashboard-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .dashboard-heading {
-        align-items: flex-start;
-    }
 }
