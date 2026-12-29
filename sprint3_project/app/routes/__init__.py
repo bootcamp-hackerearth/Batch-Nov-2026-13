@@ -34,3 +34,8 @@ def dashboard():
 @pages_bp.route("/mrp/run")
 def mrp_run_page():
     return render_template("mrp_run.html")
+
+
+@pages_bp.route("/items")
+def items_page():
+    return render_template("items.html")

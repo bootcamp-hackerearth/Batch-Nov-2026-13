@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | MFG-CP-01 MRP</title>
+    <link rel="stylesheet" href="../css/layout.css">
+</head>
+<body>
+
+    <a href="#main-content" class="skip-link">
+        Skip to main content
+    </a>
+
+    <div class="page-layout">
+
+        <header class="site-header">
+            <h1>MFG-CP-01 MRP</h1>
+        </header>
+
+        <nav class="main-nav" aria-label="Main navigation">
+            <a href="dashboard.html" aria-current="page">Dashboard</a>
+            <a href="items.html">Items</a>
+            <a href="bom.html">BOM</a>
+            <a href="mps.html">MPS</a>
+            <a href="mrp_run.html">MRP Run</a>
+        </nav>
+
+        <main id="main-content" tabindex="-1">
+
+            <section class="dashboard-page">
+
+                <div class="dashboard-heading">
+                    <div>
+                        <h2>MRP Dashboard</h2>
+                        <p>Overview of Material Requirements Planning.</p>
+                    </div>
+
+                    <button
+                        type="button"
+                        id="theme-toggle"
+                        aria-label="Switch to dark theme"
+                        aria-pressed="false">
+                        Dark Mode
+                    </button>
+                </div>
+
+                <section class="dashboard-grid" aria-label="MRP Summary">
+
+                    <article class="dashboard-card">
+                        <h3>Items</h3>
+                        <p class="card-value" id="items-count">120</p>
+                        <p>Total item master records</p>
+                    </article>
+
+                    <article class="dashboard-card">
+                        <h3>BOM Lines</h3>
+                        <p class="card-value" id="bom-count">85</p>
+                        <p>Total bill of material lines</p>
+                    </article>
+
+                    <article class="dashboard-card">
+                        <h3>MPS Lines</h3>
+                        <p class="card-value" id="mps-count">64</p>
+                        <p>Master production schedule lines</p>
+                    </article>
+
+                    <article class="dashboard-card">
+                        <h3>Inventory Rows</h3>
+                        <p class="card-value" id="inventory-count">95</p>
+                        <p>Available inventory records</p>
+                    </article>
+
+                    <article class="dashboard-card">
+                        <h3>Latest MRP Run</h3>
+                        <p class="card-value" id="latest-run">MRP-001</p>
+                        <p>Latest planning run</p>
+                    </article>
+
+                    <article class="dashboard-card">
+                        <h3>Open Exceptions</h3>
+                        <p class="card-value" id="exceptions-count">8</p>
+                        <p>Exceptions requiring attention</p>
+                    </article>
+
+                </section>
+
+                <section class="last-run-panel">
+                    <h3>Last Run Details</h3>
+
+                    <p>
+                        <strong>Run Number:</strong>
+                        <span id="run-number">MRP-001</span>
+                    </p>
+
+                    <p>
+                        <strong>Status:</strong>
+                        <span id="run-status">Complete</span>
+                    </p>
+
+                    <p>
+                        <strong>Mode:</strong>
+                        <span id="run-mode">Full Run</span>
+                    </p>
+
+                    <p>
+                        <strong>Planning Horizon:</strong>
+                        <span id="run-horizon">12</span> Weeks
+                    </p>
+                </section>
+
+            </section>
+
+        </main>
+
+        <footer class="site-footer">
+            <p>&copy; 2026 MFG-CP-01 MRP. All rights reserved.</p>
+        </footer>
+
+    </div>
+
+    <script src="../js/dashboard.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Items Management | MFG-CP-01 MRP</title>
+    <link rel="stylesheet" href="../css/layout.css">
+</head>
+<body>
+
+    <a href="#main-content" class="skip-link">
+        Skip to main content
+    </a>
+
+    <div class="page-layout">
+
+        <header class="site-header">
+            <h1>MFG-CP-01 MRP</h1>
+        </header>
+
+        <nav class="main-nav" aria-label="Main navigation">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="items.html" aria-current="page">Items</a>
+            <a href="bom.html">BOM</a>
+            <a href="mps.html">MPS</a>
+            <a href="mrp_run.html">MRP Run</a>
+        </nav>
+
+        <main id="main-content" tabindex="-1">
+
+            <section class="items-page">
+
+                <h2>Items Management</h2>
+                <p>View and manage item master records.</p>
+
+                <section class="card">
+                    <h3>Item Master Table</h3>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <caption>List of available MRP items</caption>
+
+                            <thead>
+                                <tr>
+                                    <th scope="col">Item ID</th>
+                                    <th scope="col">Description</th>
+                                    <th scope="col">Make / Buy</th>
+                                    <th scope="col">Lot Size Rule</th>
+                                    <th scope="col">Lead Time (Days)</th>
+                                    <th scope="col">Safety Stock</th>
+                                    <th scope="col">Unit Cost</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr>
+                                    <td>ITEM001</td>
+                                    <td>Raw Material A</td>
+                                    <td>BUY</td>
+                                    <td>L4L</td>
+                                    <td>7</td>
+                                    <td>10</td>
+                                    <td>25.00</td>
+                                </tr>
+
+                                <tr>
+                                    <td>ITEM002</td>
+                                    <td>Finished Product B</td>
+                                    <td>MAKE</td>
+                                    <td>FOQ</td>
+                                    <td>14</td>
+                                    <td>5</td>
+                                    <td>150.00</td>
+                                </tr>
+
+                                <tr>
+                                    <td>ITEM003</td>
+                                    <td>Component C</td>
+                                    <td>BUY</td>
+                                    <td>POQ</td>
+                                    <td>5</td>
+                                    <td>20</td>
+                                    <td>12.50</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="card">
+
+                    <h3>Edit Item</h3>
+                    <p>Update the details of an existing item.</p>
+
+                    <form action="#" method="post">
+
+                        <div class="form-group">
+                            <label for="item_id">Item ID</label>
+                            <input
+                                type="text"
+                                id="item_id"
+                                name="item_id"
+                                value="ITEM001"
+                                readonly>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="description">Description</label>
+                            <input
+                                type="text"
+                                id="description"
+                                name="description"
+                                value="Raw Material A"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="make_or_buy">Make or Buy</label>
+                            <select id="make_or_buy" name="make_or_buy" required>
+                                <option value="MAKE">MAKE</option>
+                                <option value="BUY" selected>BUY</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="lot_size_rule">Lot Size Rule</label>
+                            <select id="lot_size_rule" name="lot_size_rule" required>
+                                <option value="L4L" selected>Lot for Lot (L4L)</option>
+                                <option value="FOQ">Fixed Order Quantity (FOQ)</option>
+                                <option value="POQ">Period Order Quantity (POQ)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="foq_qty">Fixed Order Quantity</label>
+                            <input
+                                type="number"
+                                id="foq_qty"
+                                name="foq_qty"
+                                min="0"
+                                step="0.01">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="poq_periods">POQ Periods</label>
+                            <input
+                                type="number"
+                                id="poq_periods"
+                                name="poq_periods"
+                                min="1"
+                                step="1">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="lead_time_days">Lead Time (Days)</label>
+                            <input
+                                type="number"
+                                id="lead_time_days"
+                                name="lead_time_days"
+                                min="0"
+                                max="365"
+                                step="1"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="safety_stock">Safety Stock</label>
+                            <input
+                                type="number"
+                                id="safety_stock"
+                                name="safety_stock"
+                                min="0"
+                                step="0.01">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="moq">Minimum Order Quantity</label>
+                            <input
+                                type="number"
+                                id="moq"
+                                name="moq"
+                                min="0"
+                                step="0.01">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="unit_cost">Unit Cost</label>
+                            <input
+                                type="number"
+                                id="unit_cost"
+                                name="unit_cost"
+                                min="0"
+                                step="0.01">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="low_level_code">Low Level Code</label>
+                            <input
+                                type="number"
+                                id="low_level_code"
+                                name="low_level_code"
+                                min="0"
+                                step="1">
+                        </div>
+
+                        <button type="submit">Update Item</button>
+
+                    </form>
+
+                </section>
+
+            </section>
+
+        </main>
+
+        <footer class="site-footer">
+            <p>&copy; 2026 MFG-CP-01 MRP. All rights reserved.</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>

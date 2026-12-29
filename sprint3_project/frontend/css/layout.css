@@ -1,0 +1,466 @@
+
+/* ========================================
+   1. Global styles and theme variables
+======================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #0d6efd;
+    --dark-color: #212529;
+    --light-color: #f8f9fa;
+    --text-color: #333333;
+    --white-color: #ffffff;
+    --border-color: #dee2e6;
+
+    --page-bg: #f8f9fa;
+    --card-bg: #ffffff;
+    --heading-color: #212529;
+    --muted-color: #666666;
+
+    --font-small: 0.875rem;
+    --font-normal: 1rem;
+    --font-medium: 1.25rem;
+    --font-large: 1.75rem;
+    --font-xlarge: 2rem;
+}
+
+/* Dark theme */
+
+[data-theme="dark"] {
+    --primary-color: #8bb9ff;
+    --dark-color: #e9ecef;
+    --light-color: #343a40;
+    --text-color: #f8f9fa;
+    --white-color: #212529;
+    --border-color: #495057;
+
+    --page-bg: #212529;
+    --card-bg: #343a40;
+    --heading-color: #ffffff;
+    --muted-color: #ced4da;
+}
+
+/* ========================================
+   2. Typography and body
+======================================== */
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    font-size: var(--font-normal);
+    line-height: 1.6;
+    background-color: var(--page-bg);
+    color: var(--text-color);
+}
+
+h1 {
+    font-size: var(--font-large);
+}
+
+h2 {
+    font-size: var(--font-medium);
+}
+
+h3 {
+    font-size: var(--font-normal);
+}
+
+p {
+    margin-top: 0;
+}
+
+/* ========================================
+   3. Page layout using CSS Grid
+======================================== */
+
+.page-layout {
+    display: grid;
+    grid-template-areas:
+        "header"
+        "nav"
+        "main"
+        "footer";
+    grid-template-rows: auto auto 1fr auto;
+    min-height: 100vh;
+}
+
+.site-header {
+    grid-area: header;
+    background-color: var(--dark-color);
+    color: var(--white-color);
+    padding: 1rem 2rem;
+}
+
+.site-header h1 {
+    margin: 0;
+}
+
+main {
+    grid-area: main;
+    min-width: 0;
+    min-height: 60vh;
+    padding: 2rem;
+}
+
+.site-footer {
+    grid-area: footer;
+    background-color: var(--dark-color);
+    color: var(--white-color);
+    text-align: center;
+    padding: 1rem;
+}
+
+.site-footer p {
+    margin: 0;
+}
+
+/* ========================================
+   4. Navigation using Flexbox
+======================================== */
+
+.main-nav {
+    grid-area: nav;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1rem 2rem;
+    background-color: var(--primary-color);
+}
+
+.main-nav a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.main-nav a:hover {
+    text-decoration: underline;
+}
+
+.main-nav a:focus {
+    outline: 2px solid #ffffff;
+    outline-offset: 4px;
+}
+
+/* ========================================
+   5. Skip navigation link
+======================================== */
+
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 1rem;
+    z-index: 1000;
+    padding: 0.75rem;
+    background-color: var(--card-bg);
+    color: var(--heading-color);
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
+/* ========================================
+   6. Cards and sections
+======================================== */
+
+.card {
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+}
+
+.card h3 {
+    margin-top: 0;
+    color: var(--heading-color);
+}
+
+/* ========================================
+   7. Tables
+======================================== */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 650px;
+    margin-top: 1rem;
+    border-collapse: collapse;
+}
+
+caption {
+    padding: 0.75rem;
+    text-align: left;
+    font-weight: bold;
+}
+
+th,
+td {
+    padding: 0.875rem;
+    border: 1px solid var(--border-color);
+    text-align: left;
+}
+
+th {
+    background-color: var(--light-color);
+    color: var(--heading-color);
+    font-weight: bold;
+}
+
+/* ========================================
+   8. Forms and form controls
+======================================== */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+}
+
+label {
+    font-weight: bold;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.25rem;
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    font-size: var(--font-normal);
+}
+
+input:focus,
+select:focus {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+input:disabled,
+select:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+input[readonly] {
+    background-color: var(--light-color);
+}
+
+.form-group small {
+    color: var(--muted-color);
+    font-size: var(--font-small);
+}
+
+/* ========================================
+   9. Buttons
+======================================== */
+
+button {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 0.25rem;
+    background-color: var(--primary-color);
+    color: #ffffff;
+    font-size: var(--font-normal);
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+button:focus {
+    outline: 3px solid var(--heading-color);
+    outline-offset: 3px;
+}
+
+/* ========================================
+   10. Alerts and error summaries
+======================================== */
+
+.alert {
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid #dc3545;
+    border-radius: 0.375rem;
+    background-color: #f8d7da;
+    color: #842029;
+}
+
+.alert h4 {
+    margin-top: 0;
+}
+
+.alert ul {
+    margin-bottom: 0;
+}
+
+.alert[hidden] {
+    display: none;
+}
+
+.alert:not([hidden]) {
+    display: block;
+}
+
+/* ========================================
+   11. Dashboard heading
+======================================== */
+
+.dashboard-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.dashboard-heading h2 {
+    margin-bottom: 0.25rem;
+    color: var(--heading-color);
+}
+
+.dashboard-heading p {
+    color: var(--muted-color);
+}
+
+/* ========================================
+   12. Dashboard cards using CSS Grid
+======================================== */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+}
+
+.dashboard-card {
+    padding: 1.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+}
+
+.dashboard-card h3 {
+    margin-top: 0;
+    color: var(--heading-color);
+}
+
+.card-value {
+    margin: 0.75rem 0;
+    color: var(--primary-color);
+    font-size: var(--font-xlarge);
+    font-weight: bold;
+}
+
+.dashboard-card p:last-child {
+    color: var(--muted-color);
+}
+
+/* ========================================
+   13. Last MRP run panel
+======================================== */
+
+.last-run-panel {
+    width: 100%;
+    margin-top: 2rem;
+    padding: 1.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+    background-color: var(--card-bg);
+    color: var(--text-color);
+}
+
+.last-run-panel h3 {
+    margin-top: 0;
+    color: var(--heading-color);
+}
+
+/* ========================================
+   14. MRP and Items page layout
+======================================== */
+
+.mrp-page,
+.items-page {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.mrp-page h2,
+.items-page h2 {
+    color: var(--heading-color);
+}
+
+/* ========================================
+   15. Responsive design
+======================================== */
+
+@media (max-width: 768px) {
+    .site-header,
+    .main-nav,
+    main {
+        padding: 1rem;
+    }
+
+    .main-nav {
+        justify-content: flex-start;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .site-header h1 {
+        font-size: var(--font-medium);
+    }
+
+    .main-nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+    }
+
+    main {
+        padding: 1rem;
+    }
+
+    .dashboard-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-card,
+    .last-run-panel,
+    .card {
+        padding: 1rem;
+    }
+
+    .mrp-page,
+    .items-page {
+        width: 100%;
+    }
+}

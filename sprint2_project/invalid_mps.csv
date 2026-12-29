@@ -1,4 +1,0 @@
-item_id,week_start,quantity,source
-INVALID001,2027-01-04,20,production
-BIKE001,2027-01-04,-5,production
-BIKE001,wrong-date,10,production
