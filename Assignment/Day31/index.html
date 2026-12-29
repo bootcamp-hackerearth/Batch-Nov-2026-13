@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Day 31 Bootstrap Lab</title>
+<!-- Own CSS first, Bootstrap second -->
+<link rel="stylesheet" href="styles.css"><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"></head><body>
+<!-- A4: replaces Day29 .nav display:flex; justify-content:space-between; align-items:center -->
+<nav class="project-nav d-flex justify-content-between align-items-center flex-wrap gap-3 p-3" aria-label="Main"><strong>My Project</strong><div class="d-flex flex-wrap gap-3"><a href="#home">Home</a><a href="#cards">Cards</a><a href="#layout">Layout</a></div><form class="d-none d-md-flex" role="search"><input class="form-control" type="search" placeholder="Search" aria-label="Search"></form></nav>
+<header id="home" class="hero min-vh-100 d-flex flex-column justify-content-center align-items-center text-center p-4"><h1 class="display-3">Flexbox project</h1><p class="lead">One complete responsive layout.</p><a href="#layout" class="btn btn-light mt-3">Explore layout</a><img src="layout.svg" class="w-100 hero-image mt-4" alt="Sidebar and cards layout illustration"></header>
+<main id="layout" class="container py-4">
+<!-- A1: stacks below 768px; 4/8 columns at md+ -->
+<div class="row g-3"><aside class="col-12 col-md-4"><div class="surface h-100 p-3"><h2>Sidebar</h2><ul class="list-unstyled"><li><a href="#cards">View cards</a></li></ul></div></aside><section class="col-12 col-md-8"><div class="surface h-100 p-3"><h2>Assignment 4 — Cards</h2>
+<!-- A2: summary label visually h4, not a new document section -->
+<p class="h4">Project overview</p><span class="text-uppercase small">Active projects</span><div id="cards" class="row g-3 mt-1"><div class="col-12 col-sm-6"><article class="surface border rounded p-3">Card 1</article></div><div class="col-12 col-sm-6"><article class="surface border rounded p-3">Card 2</article></div><div class="col-12 col-sm-6"><article class="surface border rounded p-3">Card 3</article></div><div class="col-12 col-sm-6"><article class="surface border rounded p-3">Card 4</article></div></div></div></section></div>
+<!-- A1: 2 + 8 + 2 grid columns, no empty siblings -->
+<div class="row mt-4"><div class="col-12 col-md-8 offset-md-2 surface border rounded p-3"><h2 class="h4">Centred column</h2><p class="mb-0">Eight columns wide with equal two-column space on each side at md and above.</p></div></div>
+<section class="surface rounded p-3 mt-4"><h2 class="h4">Colour and spacing utilities</h2>
+<!-- A3 replacement 1: Day28 .card { padding: var(--space-lg); } where --space-lg:1.5rem; p-4 = 1.5rem -->
+<!-- A3 replacement 2: Day28 .card { margin-block: var(--space-lg); } where --space-lg:1.5rem; my-4 = 1.5rem -->
+<!-- A3 replacement 3: Day29 .card { border:1px solid var(--color-border); } Bootstrap border retains colour through --bs-border-color -->
+<div class="surface p-4 my-4 border" style="--bs-border-color: var(--color-border)">
+<!-- A3: no .alert component -->
+<div class="text-success border border-success p-3 rounded mb-3" role="status">Project layout is ready for review.</div><div class="text-danger border border-danger p-3 rounded">Check unresolved issues before submission.</div>
+<!-- A3: ms-auto consumes free space and pushes link to inline end -->
+<div class="d-flex align-items-center gap-3 mt-3"><span>Last review</span><a class="btn btn-primary ms-auto" href="#home">Back to top</a></div></div></section></main><footer class="container py-4 text-center">Day 31 Bootstrap Lab</footer><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script></body></html>

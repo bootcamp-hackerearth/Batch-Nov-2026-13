@@ -1,0 +1,8 @@
+/* Day 28 design tokens retained; Bootstrap owns layout utilities. */
+:root{--font-family:Arial,Helvetica,sans-serif;--color-navy:#17324d;--color-blue:#2f6690;--color-teal:#3a7d7a;--color-cream:#f5f1e8;--color-white:#fff;--color-ink:#24313b;--color-border:#dce3ef}
+body{font-family:var(--font-family);color:var(--color-ink);background:var(--color-cream)}
+.project-nav{background:var(--color-white)}
+.project-nav a{color:var(--color-blue)}
+.hero{color:var(--color-white);background:linear-gradient(120deg,var(--color-navy),var(--color-blue))}
+.hero-image{max-width:480px;height:auto}
+.surface{background:var(--color-white)}
