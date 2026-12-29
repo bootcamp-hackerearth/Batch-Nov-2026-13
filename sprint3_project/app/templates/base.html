@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -30,7 +31,18 @@
 
         <nav aria-label="Main navigation">
             <ul>
-                <li><a href="/">Dashboard</a></li>
+                <li>
+                    <a href="{{ url_for('pages.dashboard') }}">
+                        Dashboard
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{{ url_for('pages.mrp_run_page') }}">
+                        MRP Run
+                    </a>
+                </li>
+
                 <li><a href="#items">Items</a></li>
                 <li><a href="#bom">BOM</a></li>
                 <li><a href="#mps">MPS</a></li>
@@ -153,3 +165,4 @@
 
 </body>
 </html>
+```

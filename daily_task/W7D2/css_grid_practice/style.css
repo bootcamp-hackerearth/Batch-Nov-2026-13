@@ -1,0 +1,110 @@
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    background-color: #f4f6f8;
+}
+
+h1 {
+    text-align: center;
+    color: #243447;
+}
+
+h2 {
+    color: #34495e;
+}
+
+.three-column-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    gap: 20px;
+    padding: 20px;
+    background-color: #e8edf2;
+}
+
+.grid-item {
+    background-color: #bfdbfe;
+    border: 1px solid #93c5fd;
+    border-radius: 8px;
+    padding: 40px 10px;
+    text-align: center;
+    font-weight: bold;
+    color: #1e3a8a;
+}
+
+
+/* Exercise 2: Dashboard using Grid Areas */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    grid-template-rows: auto 300px auto;
+
+    grid-template-areas:
+        "header header"
+        "sidebar main"
+        "footer footer";
+
+    gap: 15px;
+    padding: 20px;
+    background-color: #e8edf2;
+}
+
+.dashboard-header {
+    grid-area: header;
+    background-color: #243447;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+.dashboard-sidebar {
+    grid-area: sidebar;
+    background-color: #bfdbfe;
+    padding: 25px;
+}
+
+.dashboard-main {
+    grid-area: main;
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    padding: 25px;
+}
+
+.dashboard-footer {
+    grid-area: footer;
+    background-color: #34495e;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+
+/* Exercise 3: Responsive Image Gallery */
+
+.image-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    padding: 20px;
+    background-color: #e8edf2;
+}
+
+.gallery-item {
+    background-color: white;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    overflow: hidden;
+    text-align: center;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.gallery-item h3 {
+    padding: 10px;
+    color: #243447;
+}
