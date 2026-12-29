@@ -4,31 +4,211 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BOM | MFG-CP-01 MRP</title>
+    <title>Items | MFG-CP-01 MRP</title>
 </head>
 <body>
 
-    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <!-- Skip Navigation Link -->
+    <a href="#main-content" class="skip-link">
+        Skip to main content
+    </a>
 
+    <!-- Header -->
     <header>
         <h1>MFG-CP-01 MRP</h1>
 
         <nav aria-label="Main navigation">
             <ul>
                 <li><a href="dashboard.html">Dashboard</a></li>
-                <li><a href="items.html">Items</a></li>
-                <li><a href="bom.html" aria-current="page">BOM</a></li>
+                <li><a href="items.html" aria-current="page">Items</a></li>
+                <li><a href="bom.html">BOM</a></li>
                 <li><a href="mps.html">MPS</a></li>
                 <li><a href="mrp_run.html">MRP Run</a></li>
             </ul>
         </nav>
     </header>
 
+    <!-- Main Content -->
     <main id="main-content">
-        <h2>Bill of Materials (BOM)</h2>
-        <p>View and manage product component information.</p>
+
+        <h2>Item Master</h2>
+        <p>View and manage item master information.</p>
+
+        <!-- Items Table -->
+        <section aria-labelledby="items-heading">
+
+            <h3 id="items-heading">Items List</h3>
+
+            <div class="table-scroll">
+
+                <table>
+                    <caption>Available items in the MRP system</caption>
+
+                    <thead>
+                        <tr>
+                            <th scope="col">Item ID</th>
+                            <th scope="col">Description</th>
+                            <th scope="col">Make or Buy</th>
+                            <th scope="col">Lot Size Rule</th>
+                            <th scope="col">Lead Time (Days)</th>
+                            <th scope="col">Safety Stock</th>
+                            <th scope="col">MOQ</th>
+                            <th scope="col">Unit Cost</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>ITEM001</td>
+                            <td>Raw Material A</td>
+                            <td>buy</td>
+                            <td>L4L</td>
+                            <td>5</td>
+                            <td>10</td>
+                            <td>20</td>
+                            <td>100.00</td>
+                        </tr>
+
+                        <tr>
+                            <td>ITEM002</td>
+                            <td>Finished Product B</td>
+                            <td>make</td>
+                            <td>FOQ</td>
+                            <td>10</td>
+                            <td>15</td>
+                            <td>50</td>
+                            <td>250.00</td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+        </section>
+
+        <!-- Edit Item Form -->
+        <section aria-labelledby="edit-item-heading">
+
+            <h3 id="edit-item-heading">Edit Item</h3>
+
+            <form action="#" method="post">
+
+                <div>
+                    <label for="item_id">Item ID:</label>
+                    <input
+                        type="text"
+                        id="item_id"
+                        name="item_id"
+                        required
+                        maxlength="255"
+                        placeholder="Enter item ID">
+                </div>
+
+                <div>
+                    <label for="description">Description:</label>
+                    <input
+                        type="text"
+                        id="description"
+                        name="description"
+                        placeholder="Enter item description">
+                </div>
+
+                <div>
+                    <label for="make_or_buy">Make or Buy:</label>
+                    <select id="make_or_buy" name="make_or_buy" required>
+                        <option value="">Select option</option>
+                        <option value="make">Make</option>
+                        <option value="buy">Buy</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="lot_size_rule">Lot Size Rule:</label>
+                    <select id="lot_size_rule" name="lot_size_rule" required>
+                        <option value="">Select rule</option>
+                        <option value="L4L">L4L</option>
+                        <option value="FOQ">FOQ</option>
+                        <option value="POQ">POQ</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="foq_qty">FOQ Quantity:</label>
+                    <input
+                        type="number"
+                        id="foq_qty"
+                        name="foq_qty"
+                        min="0.01"
+                        step="0.01"
+                        placeholder="Enter FOQ quantity">
+                </div>
+
+                <div>
+                    <label for="poq_periods">POQ Periods:</label>
+                    <input
+                        type="number"
+                        id="poq_periods"
+                        name="poq_periods"
+                        min="1"
+                        step="1"
+                        placeholder="Enter POQ periods">
+                </div>
+
+                <div>
+                    <label for="lead_time_days">Lead Time (Days):</label>
+                    <input
+                        type="number"
+                        id="lead_time_days"
+                        name="lead_time_days"
+                        min="0"
+                        max="365"
+                        step="1"
+                        required
+                        placeholder="0 to 365">
+                </div>
+
+                <div>
+                    <label for="safety_stock">Safety Stock:</label>
+                    <input
+                        type="number"
+                        id="safety_stock"
+                        name="safety_stock"
+                        min="0"
+                        step="0.01"
+                        placeholder="Enter safety stock">
+                </div>
+
+                <div>
+                    <label for="moq">Minimum Order Quantity (MOQ):</label>
+                    <input
+                        type="number"
+                        id="moq"
+                        name="moq"
+                        min="0"
+                        step="0.01"
+                        placeholder="Enter MOQ">
+                </div>
+
+                <div>
+                    <label for="unit_cost">Unit Cost:</label>
+                    <input
+                        type="number"
+                        id="unit_cost"
+                        name="unit_cost"
+                        min="0"
+                        step="0.01"
+                        placeholder="Enter unit cost">
+                </div>
+
+                <button type="submit">Save Item</button>
+
+            </form>
+
+        </section>
+
     </main>
 
+    <!-- Footer -->
     <footer>
         <p>&copy; 2026 MFG-CP-01 MRP. All rights reserved.</p>
     </footer>
