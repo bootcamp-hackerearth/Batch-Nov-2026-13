@@ -1,0 +1,124 @@
+
+/* General Styling */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    color: #222;
+}
+
+h1 {
+    text-align: center;
+    color: #263b5e;
+    margin-bottom: 35px;
+}
+
+section {
+    background-color: white;
+    padding: 20px;
+    margin-bottom: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+h2 {
+    color: #34495e;
+    margin-bottom: 20px;
+}
+
+/* 1. Three Column Grid */
+.three-column-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    gap: 15px;
+}
+
+.grid-box {
+    background-color: #dce9ff;
+    padding: 35px 15px;
+    text-align: center;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+/* 2. Dashboard Grid Areas */
+.dashboard {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    grid-template-rows: 70px 250px 60px;
+    grid-template-areas:
+        "header header"
+        "sidebar main"
+        "footer footer";
+    gap: 12px;
+}
+
+.dashboard-header {
+    grid-area: header;
+    background-color: #34495e;
+    color: white;
+}
+
+.dashboard-sidebar {
+    grid-area: sidebar;
+    background-color: #d6e4f0;
+}
+
+.dashboard-main {
+    grid-area: main;
+    background-color: #e8f5e9;
+}
+
+.dashboard-footer {
+    grid-area: footer;
+    background-color: #34495e;
+    color: white;
+}
+
+.dashboard-header,
+.dashboard-sidebar,
+.dashboard-main,
+.dashboard-footer {
+    padding: 20px;
+    border-radius: 8px;
+}
+
+/* 3. Responsive Image Gallery */
+.image-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+}
+
+.gallery-item {
+    min-height: 140px;
+    background-color: #d5e8e2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+    font-weight: bold;
+    color: #245747;
+}
+
+/* Responsive Dashboard */
+@media (max-width: 600px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        grid-template-areas:
+            "header"
+            "sidebar"
+            "main"
+            "footer";
+    }
+
+    .three-column-grid {
+        grid-template-columns: 1fr;
+    }
+}
