@@ -1,4 +1,3 @@
-
 /* ========================================
    1. Dashboard theme toggle
 ======================================== */
@@ -72,7 +71,29 @@ function updateValue(elementId, value) {
 
 
 /* ========================================
-   4. Load all dashboard fixtures
+   4. Load Items from the database API
+======================================== */
+
+async function loadItemsFromAPI() {
+    try {
+        const response = await fetch("/api/v1/items");
+
+        if (!response.ok) {
+            throw new Error("Unable to retrieve items from the API");
+        }
+
+        const itemsData = await response.json();
+
+        updateValue("items-count", itemsData.count);
+
+    } catch (error) {
+        console.error("Items API error:", error);
+    }
+}
+
+
+/* ========================================
+   5. Load all dashboard fixtures
 ======================================== */
 
 async function loadDashboardData() {
@@ -123,7 +144,11 @@ async function loadDashboardData() {
 
 
 /* ========================================
-   5. Initialize dashboard
+   6. Initialize dashboard
 ======================================== */
 
+// Load actual Items count from the database
+loadItemsFromAPI();
+
+// Load remaining dashboard fixture data
 loadDashboardData();

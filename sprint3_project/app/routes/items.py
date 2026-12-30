@@ -5,13 +5,45 @@ from app.models import Item
 items_bp = Blueprint("items", __name__)
 
 
+def serialize_item(item):
+    """Convert an Item database record into JSON-friendly data."""
+    return {
+        "item_id": item.item_id,
+        "description": item.description,
+        "make_or_buy": item.make_or_buy,
+        "lot_size_rule": item.lot_size_rule,
+        "foq_qty": float(item.foq_qty) if item.foq_qty is not None else None,
+        "poq_periods": item.poq_periods,
+        "lead_time_days": item.lead_time_days,
+        "safety_stock": float(item.safety_stock) if item.safety_stock is not None else None,
+        "moq": float(item.moq) if item.moq is not None else None,
+        "unit_cost": float(item.unit_cost) if item.unit_cost is not None else None,
+        "low_level_code": item.low_level_code
+    }
+
+
+# GET: Retrieve all items
+@items_bp.route("/api/v1/items", methods=["GET"])
+def get_items():
+
+    items = Item.query.order_by(Item.item_id).all()
+
+    return jsonify({
+        "count": len(items),
+        "items": [serialize_item(item) for item in items]
+    }), 200
+
+
+# PUT: Create or update an item
 @items_bp.route("/api/v1/items/<string:item_id>", methods=["PUT"])
 def update_item(item_id):
 
     data = request.get_json()
 
     if not data:
-        return jsonify({"error": "Request body must contain JSON data"}), 400
+        return jsonify({
+            "error": "Request body must contain JSON data"
+        }), 400
 
     # Validate lot_size_rule
     valid_lot_size_rules = ["L4L", "FOQ", "POQ"]
@@ -63,17 +95,5 @@ def update_item(item_id):
     db.session.commit()
 
     return jsonify({
-        "item": {
-            "item_id": item.item_id,
-            "description": item.description,
-            "make_or_buy": item.make_or_buy,
-            "lot_size_rule": item.lot_size_rule,
-            "foq_qty": float(item.foq_qty) if item.foq_qty is not None else None,
-            "poq_periods": item.poq_periods,
-            "lead_time_days": item.lead_time_days,
-            "safety_stock": float(item.safety_stock) if item.safety_stock is not None else None,
-            "moq": float(item.moq) if item.moq is not None else None,
-            "unit_cost": float(item.unit_cost) if item.unit_cost is not None else None,
-            "low_level_code": item.low_level_code
-        }
+        "item": serialize_item(item)
     }), 200

@@ -1,3 +1,4 @@
+
 /* ========================================
    1. Global styles and theme variables
 ======================================== */
@@ -8,10 +9,15 @@
 
 :root {
     --primary-color: #0d6efd;
-    --nav-bg: #0d6efd;
+    --nav-bg: #142b4a;
     --nav-text: #ffffff;
+
     --button-bg: #0d6efd;
     --button-text: #ffffff;
+
+    --dashboard-number-color: #0d6efd;
+    --theme-toggle-bg: #142b4a;
+    --theme-toggle-text: #ffffff;
 
     --dark-color: #212529;
     --light-color: #f8f9fa;
@@ -41,8 +47,13 @@
     --primary-color: #8bb9ff;
     --nav-bg: #17365d;
     --nav-text: #ffffff;
+
     --button-bg: #8bb9ff;
     --button-text: #10243a;
+
+    --dashboard-number-color: #63c7ff;
+    --theme-toggle-bg: #8bb9ff;
+    --theme-toggle-text: #10243a;
 
     --dark-color: #343a40;
     --light-color: #495057;
@@ -397,6 +408,13 @@ button:focus-visible {
     outline-offset: 3px;
 }
 
+/* Dashboard theme toggle */
+
+.dashboard-heading button {
+    background-color: var(--theme-toggle-bg);
+    color: var(--theme-toggle-text);
+}
+
 
 /* ========================================
    10. Alerts and error summaries
@@ -490,7 +508,7 @@ button:focus-visible {
 .card-value {
     margin: 0.75rem 0;
 
-    color: var(--primary-color);
+    color: var(--dashboard-number-color);
     font-size: var(--font-xlarge);
     font-weight: bold;
 }
@@ -579,7 +597,7 @@ button:focus-visible {
             "nav main"
             "footer footer";
 
-        grid-template-columns: 200px minmax(0, 1fr);
+        grid-template-columns: 180px minmax(0, 1fr);
         grid-template-rows: auto 1fr auto;
     }
 
