@@ -8,7 +8,13 @@ migrate = Migrate()
 
 
 def create_app(test_config=None):
-    app = Flask(__name__)
+    # Initialize Flask with frontend template and static folders
+    app = Flask(
+        __name__,
+        template_folder="../frontend/pages",
+        static_folder="../frontend",
+        static_url_path="/frontend"
+    )
 
     # Load application configuration
     app.config.from_object("app.config.Config")

@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MPS Management | Material Requirements Planning</title>
+
+    <link rel="stylesheet" href="/frontend/css/layout.css">
+</head>
+
+<body>
+
+    <a href="#main-content" class="skip-link">
+        Skip to main content
+    </a>
+
+    <div class="page-layout">
+
+        <!-- Header -->
+        <header class="site-header">
+            <h1>Material Requirements Planning</h1>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="main-nav" aria-label="Main navigation">
+            <a href="/">Dashboard</a>
+            <a href="/items">Items</a>
+            <a href="/bom">BOM</a>
+            <a href="/mps" aria-current="page">MPS</a>
+            <a href="/mrp/run">MRP Run</a>
+        </nav>
+
+        <!-- Main content -->
+        <main id="main-content" tabindex="-1">
+
+            <section class="mps-page">
+
+                <h2>MPS Management</h2>
+
+                <p>
+                    View and manage Master Production Schedule records.
+                </p>
+
+                <!-- Search -->
+                <div class="search-group">
+
+                    <label for="mps-search">Search MPS</label>
+
+                    <input
+                        type="search"
+                        id="mps-search"
+                        name="mps-search"
+                        placeholder="Search by MPS ID or item ID"
+                        aria-describedby="mps-search-help">
+
+                    <small id="mps-search-help">
+                        Enter an MPS ID or item ID to search.
+                    </small>
+
+                </div>
+
+                <!-- MPS table -->
+                <div class="table-wrapper">
+
+                    <table>
+                        <caption>Master Production Schedule Records</caption>
+
+                        <thead>
+                            <tr>
+                                <th scope="col">MPS ID</th>
+                                <th scope="col">Item ID</th>
+                                <th scope="col">Due Date</th>
+                                <th scope="col">Quantity</th>
+                                <th scope="col">Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>MPS001</td>
+                                <td>ITEM002</td>
+                                <td>2027-01-05</td>
+                                <td>100</td>
+                                <td>Planned</td>
+                            </tr>
+
+                            <tr>
+                                <td>MPS002</td>
+                                <td>ITEM002</td>
+                                <td>2027-01-12</td>
+                                <td>150</td>
+                                <td>Planned</td>
+                            </tr>
+
+                            <tr>
+                                <td>MPS003</td>
+                                <td>ITEM003</td>
+                                <td>2027-01-19</td>
+                                <td>75</td>
+                                <td>Planned</td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- MPS information -->
+                <section class="card">
+
+                    <h3>MPS Information</h3>
+
+                    <p>
+                        These are sample MPS records for frontend
+                        development. Backend integration will be
+                        handled separately.
+                    </p>
+
+                </section>
+
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+            <p>
+                &copy; 2026 Material Requirements Planning.
+                All rights reserved.
+            </p>
+        </footer>
+
+    </div>
+
+</body>
+</html>

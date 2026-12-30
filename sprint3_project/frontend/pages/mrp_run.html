@@ -1,12 +1,14 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MRP Run | MFG-CP-01 MRP</title>
-    <link rel="stylesheet" href="../css/layout.css">
+
+    <title>MRP Run | Material Requirements Planning</title>
+
+    <link rel="stylesheet" href="/frontend/css/layout.css">
 </head>
+
 <body>
 
     <a href="#main-content" class="skip-link">
@@ -15,45 +17,62 @@
 
     <div class="page-layout">
 
+        <!-- Header -->
         <header class="site-header">
-            <h1>MFG-CP-01 MRP</h1>
+            <h1>Material Requirements Planning</h1>
         </header>
 
+        <!-- Navigation -->
         <nav class="main-nav" aria-label="Main navigation">
-            <a href="dashboard.html">Dashboard</a>
-            <a href="items.html">Items</a>
-            <a href="bom.html">BOM</a>
-            <a href="mps.html">MPS</a>
-            <a href="mrp_run.html" aria-current="page">MRP Run</a>
+            <a href="/">Dashboard</a>
+            <a href="/items">Items</a>
+            <a href="/bom">BOM</a>
+            <a href="/mps">MPS</a>
+            <a href="/mrp/run" aria-current="page">MRP Run</a>
         </nav>
 
+        <!-- Main content -->
         <main id="main-content" tabindex="-1">
 
             <section class="mrp-page">
 
-                <h2>Material Requirements Planning</h2>
-                <p>Configure and execute an MRP planning run.</p>
+                <h2>Run Material Requirements Planning</h2>
 
+                <p>
+                    Configure and execute an MRP planning run.
+                </p>
+
+                <!-- Accessible error summary -->
+                <div
+                    id="error-summary"
+                    class="alert"
+                    role="alert"
+                    aria-labelledby="error-heading"
+                    tabindex="-1"
+                    hidden>
+
+                    <h3 id="error-heading">
+                        Please correct the following errors:
+                    </h3>
+
+                    <ul id="error-list">
+                    </ul>
+
+                </div>
+
+                <!-- MRP configuration form -->
                 <section class="card">
 
                     <h3>MRP Run Configuration</h3>
 
-                    <div
-                        id="error-summary"
-                        class="alert"
-                        role="alert"
-                        aria-live="assertive"
-                        tabindex="-1"
-                        hidden>
-
-                        <h4>Please correct the following errors:</h4>
-                        <ul id="error-list"></ul>
-
-                    </div>
-
-                    <form action="#" method="post">
+                    <form
+                        id="mrp-run-form"
+                        class="mrp-run-form"
+                        action="#"
+                        method="get">
 
                         <div class="form-group">
+
                             <label for="horizon_weeks">
                                 Planning Horizon (Weeks)
                             </label>
@@ -65,28 +84,64 @@
                                 min="1"
                                 max="52"
                                 step="1"
+                                value="12"
+                                inputmode="numeric"
                                 required
-                                placeholder="Enter planning horizon"
                                 aria-describedby="horizon-help">
 
                             <small id="horizon-help">
-                                Enter a planning horizon between 1 and 52 weeks.
+                                Enter a whole number between 1 and 52 weeks.
                             </small>
+
                         </div>
 
                         <div class="form-group">
-                            <label for="mode">MRP Execution Mode</label>
 
-                            <select id="mode" name="mode" required>
-                                <option value="">Select execution mode</option>
+                            <label for="mode">
+                                Planning Mode
+                            </label>
+
+                            <select
+                                id="mode"
+                                name="mode"
+                                required
+                                aria-describedby="mode-help">
+
+                                <option value="">Select planning mode</option>
                                 <option value="full">Full Run</option>
                                 <option value="net_change">Net Change</option>
+
                             </select>
+
+                            <small id="mode-help">
+                                Select Full Run or Net Change.
+                            </small>
+
                         </div>
 
-                        <button type="submit">Run MRP</button>
+                        <button type="submit">
+                            Run MRP
+                        </button>
 
                     </form>
+
+                </section>
+
+                <!-- MRP information -->
+                <section class="card">
+
+                    <h3>MRP Run Information</h3>
+
+                    <p>
+                        Configure the planning horizon and planning mode
+                        before executing an MRP run.
+                    </p>
+
+                    <p>
+                        The form is currently a frontend interface.
+                        API submission using fetch() will be implemented
+                        in W8D4.
+                    </p>
 
                 </section>
 
@@ -94,8 +149,12 @@
 
         </main>
 
+        <!-- Footer -->
         <footer class="site-footer">
-            <p>&copy; 2026 MFG-CP-01 MRP. All rights reserved.</p>
+            <p>
+                &copy; 2026 Material Requirements Planning.
+                All rights reserved.
+            </p>
         </footer>
 
     </div>

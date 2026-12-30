@@ -1,12 +1,14 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard | MFG-CP-01 MRP</title>
-    <link rel="stylesheet" href="../css/layout.css">
+
+    <title>Dashboard | Material Requirements Planning</title>
+
+    <link rel="stylesheet" href="/frontend/css/layout.css">
 </head>
+
 <body>
 
     <a href="#main-content" class="skip-link">
@@ -15,26 +17,32 @@
 
     <div class="page-layout">
 
+        <!-- Header -->
         <header class="site-header">
-            <h1>MFG-CP-01 MRP</h1>
+            <h1>Material Requirements Planning</h1>
         </header>
 
+        <!-- Navigation -->
         <nav class="main-nav" aria-label="Main navigation">
-            <a href="dashboard.html" aria-current="page">Dashboard</a>
-            <a href="items.html">Items</a>
-            <a href="bom.html">BOM</a>
-            <a href="mps.html">MPS</a>
-            <a href="mrp_run.html">MRP Run</a>
+            <a href="/" aria-current="page">Dashboard</a>
+            <a href="/items">Items</a>
+            <a href="/bom">BOM</a>
+            <a href="/mps">MPS</a>
+            <a href="/mrp/run">MRP Run</a>
         </nav>
 
+        <!-- Main content -->
         <main id="main-content" tabindex="-1">
 
             <section class="dashboard-page">
 
+                <!-- Dashboard heading and theme toggle -->
                 <div class="dashboard-heading">
                     <div>
                         <h2>MRP Dashboard</h2>
-                        <p>Overview of Material Requirements Planning.</p>
+                        <p>
+                            Overview of Material Requirements Planning.
+                        </p>
                     </div>
 
                     <button
@@ -46,7 +54,9 @@
                     </button>
                 </div>
 
-                <section class="dashboard-grid" aria-label="MRP Summary">
+                <!-- Dashboard summary cards -->
+                <section class="dashboard-card-row"
+                         aria-label="MRP Summary">
 
                     <article class="dashboard-card">
                         <h3>Items</h3>
@@ -86,8 +96,11 @@
 
                 </section>
 
-                <section class="last-run-panel">
-                    <h3>Last Run Details</h3>
+                <!-- Last MRP run details -->
+                <section class="last-run-panel"
+                         aria-labelledby="last-run-heading">
+
+                    <h3 id="last-run-heading">Last Run Details</h3>
 
                     <p>
                         <strong>Run Number:</strong>
@@ -108,19 +121,25 @@
                         <strong>Planning Horizon:</strong>
                         <span id="run-horizon">12</span> Weeks
                     </p>
+
                 </section>
 
             </section>
 
         </main>
 
+        <!-- Footer -->
         <footer class="site-footer">
-            <p>&copy; 2026 MFG-CP-01 MRP. All rights reserved.</p>
+            <p>
+                &copy; 2026 Material Requirements Planning.
+                All rights reserved.
+            </p>
         </footer>
 
     </div>
 
-    <script src="../js/dashboard.js"></script>
+    <!-- Dashboard JavaScript -->
+    <script src="/frontend/js/dashboard.js"></script>
 
 </body>
 </html>

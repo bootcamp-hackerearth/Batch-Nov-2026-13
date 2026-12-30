@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BOM Management | Material Requirements Planning</title>
+
+    <link rel="stylesheet" href="/frontend/css/layout.css">
+</head>
+
+<body>
+
+    <a href="#main-content" class="skip-link">
+        Skip to main content
+    </a>
+
+    <div class="page-layout">
+
+        <!-- Header -->
+        <header class="site-header">
+            <h1>Material Requirements Planning</h1>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="main-nav" aria-label="Main navigation">
+            <a href="/">Dashboard</a>
+            <a href="/items">Items</a>
+            <a href="/bom" aria-current="page">BOM</a>
+            <a href="/mps">MPS</a>
+            <a href="/mrp/run">MRP Run</a>
+        </nav>
+
+        <!-- Main content -->
+        <main id="main-content" tabindex="-1">
+
+            <section class="bom-page">
+
+                <h2>BOM Management</h2>
+
+                <p>
+                    View and manage Bill of Materials records.
+                </p>
+
+                <!-- Search -->
+                <div class="search-group">
+
+                    <label for="bom-search">Search BOM</label>
+
+                    <input
+                        type="search"
+                        id="bom-search"
+                        name="bom-search"
+                        placeholder="Search by parent or component item"
+                        aria-describedby="bom-search-help">
+
+                    <small id="bom-search-help">
+                        Enter a parent item or component item ID to search.
+                    </small>
+
+                </div>
+
+                <!-- BOM table -->
+                <div class="table-wrapper">
+
+                    <table>
+                        <caption>Bill of Materials Records</caption>
+
+                        <thead>
+                            <tr>
+                                <th scope="col">Parent Item</th>
+                                <th scope="col">Component Item</th>
+                                <th scope="col">Quantity Per</th>
+                                <th scope="col">Effective From</th>
+                                <th scope="col">Effective To</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>ITEM002</td>
+                                <td>ITEM001</td>
+                                <td>2</td>
+                                <td>2026-01-01</td>
+                                <td>--</td>
+                            </tr>
+
+                            <tr>
+                                <td>ITEM003</td>
+                                <td>ITEM001</td>
+                                <td>3</td>
+                                <td>2026-01-01</td>
+                                <td>--</td>
+                            </tr>
+
+                            <tr>
+                                <td>ITEM002</td>
+                                <td>ITEM003</td>
+                                <td>1</td>
+                                <td>2026-01-01</td>
+                                <td>--</td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- BOM information -->
+                <section class="card">
+
+                    <h3>BOM Information</h3>
+
+                    <p>
+                        These are sample BOM records for frontend
+                        development. Backend integration will be
+                        handled separately.
+                    </p>
+
+                </section>
+
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+            <p>
+                &copy; 2026 Material Requirements Planning.
+                All rights reserved.
+            </p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
