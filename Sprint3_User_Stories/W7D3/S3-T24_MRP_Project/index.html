@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MFG-CP-01 MRP – Materials</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <h1>MFG-CP-01 MRP</h1>
+    <nav aria-label="Main navigation">
+      <a href="#dashboard">Dashboard</a><a href="#items">Items</a><a href="#bom">BOM</a><a href="#mps">MPS</a><a href="#run">MRP Run</a>
+    </nav>
+  </header>
+  <main id="main">
+    <h2 id="dashboard">Material availability</h2>
+    <p>Example production-floor view</p>
+    <section class="summary" aria-label="Material summary">
+      <article><h3>Available items</h3><p>2</p></article>
+      <article><h3>Items needing attention</h3><p>1</p></article>
+    </section>
+    <section aria-labelledby="items">
+      <h2 id="items">Items</h2>
+      <form action="#items">
+        <label for="search">Search item ID or description</label>
+        <input id="search" name="search" type="search">
+        <button type="submit">Search</button>
+      </form>
+      <div class="table-wrap" role="region" aria-label="Material stock table" tabindex="0">
+        <table>
+          <caption>Example material stock</caption>
+          <thead><tr><th scope="col">Item ID</th><th scope="col">Description</th><th scope="col">Stock</th><th scope="col">Status</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">RM-200</th><td>Wooden Seat</td><td>20</td><td>Available</td></tr>
+            <tr><th scope="row">RM-300</th><td>Screws</td><td>0</td><td>Needs attention</td></tr>
+            <tr><th scope="row">RM-400</th><td>Wooden Legs</td><td>60</td><td>Available</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section aria-labelledby="bom"><h2 id="bom">BOM</h2><p>Review component requirements.</p></section>
+    <section aria-labelledby="mps"><h2 id="mps">MPS</h2><p>Review planned production.</p></section>
+    <section aria-labelledby="run"><h2 id="run">MRP Run</h2><p>Review material requirements and exceptions.</p></section>
+  </main>
+</body>
+</html>
