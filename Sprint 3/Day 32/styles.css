@@ -1,0 +1,37 @@
+:root {
+  --portal-navy: #172554;
+  --portal-teal: #0f766e;
+  --portal-page: #f1f5f9;
+  --portal-text: #1e293b;
+  --portal-muted: #64748b;
+  --portal-border: #cbd5e1;
+  --portal-radius: .8rem;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: var(--portal-text);
+  background: var(--portal-page);
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+.site-header { background: var(--portal-navy); }
+.brand { color: #fff; text-decoration: none; font-weight: 700; }
+.brand:hover, .brand:focus { color: #fff; text-decoration: underline; }
+.page-shell { max-width: 1140px; }
+.portal-panel, .trainee-card {
+  background: #fff;
+  border: 1px solid var(--portal-border);
+  border-radius: var(--portal-radius);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, .06);
+}
+.hero {
+  color: #fff;
+  background: linear-gradient(130deg, var(--portal-navy), var(--portal-teal));
+  border-radius: var(--portal-radius);
+}
+.site-footer { color: var(--portal-muted); }
+.required-note { color: #b02a37; }
+@media (max-width: 575.98px) {
+  .page-shell { padding-inline: 1rem; }
+}
