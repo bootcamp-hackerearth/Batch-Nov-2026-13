@@ -1,0 +1,414 @@
+
+/* ---------------------------------
+   1. Theme Variables
+--------------------------------- */
+
+:root {
+    color-scheme: light;
+
+    --background-color: #f4f6f9;
+    --surface-color: #ffffff;
+    --text-color: #252b36;
+    --muted-color: #687386;
+    --primary-color: #2457a7;
+    --primary-hover: #17427f;
+    --border-color: #dce1e8;
+    --alert-background: #fff0f0;
+    --alert-text: #a32222;
+    --shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --background-color: #171c26;
+    --surface-color: #242c39;
+    --text-color: #edf1f7;
+    --muted-color: #b1bac8;
+    --primary-color: #76a8ff;
+    --primary-hover: #9bc0ff;
+    --border-color: #414b5c;
+    --alert-background: #492a30;
+    --alert-text: #ffb8b8;
+    --shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+
+/* ---------------------------------
+   2. Global Styles
+--------------------------------- */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+.page-container {
+    min-height: 100vh;
+    display: grid;
+    grid-template-areas:
+        "header"
+        "main"
+        "footer";
+    grid-template-rows: auto 1fr auto;
+}
+
+h1 {
+    font-size: 1.75rem;
+    margin: 0;
+}
+
+h2 {
+    font-size: 1.5rem;
+    margin: 0 0 0.5rem;
+}
+
+h3 {
+    font-size: 1.125rem;
+    margin: 0 0 1rem;
+}
+
+p {
+    margin: 0 0 1rem;
+}
+
+a {
+    color: var(--primary-color);
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+
+/* ---------------------------------
+   3. Header and Navigation
+--------------------------------- */
+
+.site-header {
+    grid-area: header;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1.25rem 2rem;
+    background-color: var(--surface-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.site-header h1 {
+    color: var(--primary-color);
+}
+
+.site-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+}
+
+.site-nav a {
+    text-decoration: none;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.site-nav a:hover {
+    color: var(--primary-color);
+    text-decoration: underline;
+}
+
+
+/* ---------------------------------
+   4. Skip Link
+--------------------------------- */
+
+.skip-link {
+    position: absolute;
+    top: -5rem;
+    left: 1rem;
+    z-index: 10;
+    padding: 0.75rem 1rem;
+    background-color: var(--primary-color);
+    color: #ffffff;
+    border-radius: 0.25rem;
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
+
+/* ---------------------------------
+   5. Main and Footer
+--------------------------------- */
+
+main {
+    grid-area: main;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.site-footer {
+    grid-area: footer;
+    padding: 1rem 2rem;
+    text-align: center;
+    background-color: var(--surface-color);
+    border-top: 1px solid var(--border-color);
+    color: var(--muted-color);
+}
+
+.site-footer p {
+    margin: 0;
+}
+
+
+/* ---------------------------------
+   6. Page Headings
+--------------------------------- */
+
+.page-heading {
+    margin-bottom: 1.5rem;
+}
+
+.page-heading p,
+.dashboard-heading p {
+    color: var(--muted-color);
+}
+
+.dashboard-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+
+/* ---------------------------------
+   7. Dashboard Grid and Flexbox
+--------------------------------- */
+
+.dashboard-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+.dashboard-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.card {
+    flex: 1 1 220px;
+    min-width: 0;
+    padding: 1.5rem;
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+    box-shadow: var(--shadow);
+}
+
+.card h3 {
+    margin-bottom: 0.5rem;
+}
+
+.card p {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 0.25rem;
+}
+
+.card span {
+    color: var(--muted-color);
+    font-size: 0.875rem;
+}
+
+.last-run {
+    grid-column: 1 / -1;
+    width: 100%;
+    padding: 1.5rem;
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+    box-shadow: var(--shadow);
+}
+
+
+/* ---------------------------------
+   8. Tables
+--------------------------------- */
+
+.table-container,
+.form-container {
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+    box-shadow: var(--shadow);
+}
+
+.table-scroll {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+caption {
+    padding: 0.75rem;
+    text-align: left;
+    font-weight: 600;
+    color: var(--muted-color);
+}
+
+th,
+td {
+    padding: 0.875rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+th {
+    background-color: var(--background-color);
+    font-weight: 700;
+}
+
+tbody tr:hover {
+    background-color: var(--background-color);
+}
+
+
+/* ---------------------------------
+   9. Forms
+--------------------------------- */
+
+.form-container form {
+    display: grid;
+    gap: 1rem;
+}
+
+.form-group {
+    display: grid;
+    gap: 0.4rem;
+}
+
+label {
+    font-weight: 600;
+}
+
+input,
+select {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.65rem 0.75rem;
+    color: var(--text-color);
+    background-color: var(--background-color);
+    border: 1px solid var(--border-color);
+    border-radius: 0.35rem;
+}
+
+input:focus,
+select:focus,
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+input[aria-invalid="true"] {
+    border-color: var(--alert-text);
+}
+
+button {
+    width: fit-content;
+    padding: 0.7rem 1.25rem;
+    color: #ffffff;
+    background-color: var(--primary-color);
+    border: 0;
+    border-radius: 0.35rem;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+button:hover {
+    background-color: var(--primary-hover);
+}
+
+
+/* ---------------------------------
+   10. Alerts
+--------------------------------- */
+
+.alert {
+    margin-bottom: 1rem;
+    padding: 1rem;
+    color: var(--alert-text);
+    background-color: var(--alert-background);
+    border: 1px solid var(--alert-text);
+    border-radius: 0.35rem;
+}
+
+.alert[hidden] {
+    display: none;
+}
+
+
+/* ---------------------------------
+   11. Responsive Layout
+--------------------------------- */
+
+@media (max-width: 600px) {
+
+    .site-header {
+        align-items: flex-start;
+        padding: 1rem;
+    }
+
+    .site-nav {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    main {
+        padding: 1rem;
+    }
+
+    .dashboard-heading {
+        align-items: flex-start;
+    }
+
+    .table-container,
+    .form-container {
+        padding: 1rem;
+    }
+}

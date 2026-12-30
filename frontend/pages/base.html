@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}MFG-CP-01 MRP{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/layout.css') }}">
+</head>
+
+<body>
+
+    <a href="#main-content" class="skip-link">
+        Skip to content
+    </a>
+
+    <div class="page-container">
+
+        <header class="site-header">
+            <h1>MFG-CP-01 MRP</h1>
+
+            <nav class="site-nav" aria-label="Main navigation">
+                <a href="/">Dashboard</a>
+                <a href="/items">Items</a>
+                <a href="#bom-lines">BOM</a>
+                <a href="#mps-lines">MPS</a>
+                <a href="/mrp">MRP Run</a>
+            </nav>
+        </header>
+
+        <main id="main-content">
+            {% block content %}
+            {% endblock %}
+        </main>
+
+        <footer class="site-footer">
+            <p>MFG-CP-01 MRP</p>
+        </footer>
+
+    </div>
+
+    {% block scripts %}
+    {% endblock %}
+
+</body>
+</html>

@@ -1,0 +1,165 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | MFG-CP-01 MRP{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-heading">
+    <div>
+        <h2>Dashboard</h2>
+        <p>Material Requirements Planning Overview</p>
+    </div>
+
+    <button type="button" id="theme-toggle" aria-pressed="false">
+        Dark Mode
+    </button>
+</section>
+
+<div class="dashboard-layout">
+
+    <section class="dashboard-cards" aria-label="MRP summary cards">
+
+        <article class="card">
+            <h3>Items</h3>
+            <p id="items-count">Loading...</p>
+            <span>Total item records</span>
+        </article>
+
+        <article class="card" id="bom-lines">
+            <h3>BOM Lines</h3>
+            <p id="bom-count">Loading...</p>
+            <span>Total bill of material lines</span>
+        </article>
+
+        <article class="card" id="mps-lines">
+            <h3>MPS Lines</h3>
+            <p id="mps-count">Loading...</p>
+            <span>Total master production schedule lines</span>
+        </article>
+
+        <article class="card">
+            <h3>Inventory Rows</h3>
+            <p id="inventory-count">Loading...</p>
+            <span>Total inventory records</span>
+        </article>
+
+        <article class="card">
+            <h3>Latest MRP Run</h3>
+            <p id="latest-run">Not available</p>
+            <span>Latest planning status</span>
+        </article>
+
+        <article class="card">
+            <h3>Open Exceptions</h3>
+            <p id="exceptions-count">Not available</p>
+            <span>Pending MRP exceptions</span>
+        </article>
+
+    </section>
+
+    <section class="last-run" aria-labelledby="last-run-heading">
+        <h3 id="last-run-heading">Last Run</h3>
+        <p id="last-run-details">
+            No MRP run details available.
+        </p>
+    </section>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // Get item count from the Items API.
+    fetch("{{ url_for('items.get_items') }}")
+        .then(function (response) {
+            if (!response.ok) {
+                throw new Error("Items API is not available");
+            }
+
+            return response.json();
+        })
+        .then(function (data) {
+            const items = data.items || [];
+
+            document.getElementById("items-count").textContent =
+                items.length;
+        })
+        .catch(function () {
+            document.getElementById("items-count").textContent =
+                "Unavailable";
+        });
+
+
+    // Load dashboard counts from practice fixture files.
+    function loadFixture(fileName, elementId) {
+
+        fetch("/static/practice/fixtures/" + fileName)
+            .then(function (response) {
+                if (!response.ok) {
+                    throw new Error("Fixture file is not available");
+                }
+
+                return response.json();
+            })
+            .then(function (data) {
+                const records = data.records || [];
+
+                document.getElementById(elementId).textContent =
+                    records.length;
+            })
+            .catch(function () {
+                document.getElementById(elementId).textContent =
+                    "Unavailable";
+            });
+    }
+
+    loadFixture("bom.json", "bom-count");
+    loadFixture("mps.json", "mps-count");
+    loadFixture("inventory.json", "inventory-count");
+
+
+    // Light and dark theme toggle.
+    const themeButton = document.getElementById("theme-toggle");
+
+    const savedTheme = localStorage.getItem("mrp-theme") || "light";
+
+    document.documentElement.setAttribute("data-theme", savedTheme);
+
+    updateThemeButton(savedTheme);
+
+    themeButton.addEventListener("click", function () {
+
+        const currentTheme =
+            document.documentElement.getAttribute("data-theme");
+
+        const newTheme =
+            currentTheme === "dark" ? "light" : "dark";
+
+        document.documentElement.setAttribute("data-theme", newTheme);
+
+        localStorage.setItem("mrp-theme", newTheme);
+
+        updateThemeButton(newTheme);
+    });
+
+
+    function updateThemeButton(theme) {
+
+        if (theme === "dark") {
+            themeButton.textContent = "Light Mode";
+            themeButton.setAttribute("aria-pressed", "true");
+        } else {
+            themeButton.textContent = "Dark Mode";
+            themeButton.setAttribute("aria-pressed", "false");
+        }
+    }
+
+});
+</script>
+
+{% endblock %}

@@ -1,0 +1,197 @@
+
+{% extends "base.html" %}
+
+{% block title %}Items | MFG-CP-01 MRP{% endblock %}
+
+{% block content %}
+
+<section class="page-heading">
+    <h2>Items</h2>
+    <p>View and edit the material master records.</p>
+</section>
+
+<section class="table-container">
+    <h3>Item Master</h3>
+
+    <div class="table-scroll">
+        <table>
+            <caption>Available items in the MRP system</caption>
+
+            <thead>
+                <tr>
+                    <th scope="col">Item ID</th>
+                    <th scope="col">Description</th>
+                    <th scope="col">Make or Buy</th>
+                    <th scope="col">Lot Size Rule</th>
+                    <th scope="col">Lead Time (Days)</th>
+                    <th scope="col">Unit Cost</th>
+                    <th scope="col">Low Level Code</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>FG-100</td>
+                    <td>Finished Wooden Chair</td>
+                    <td>MAKE</td>
+                    <td>L4L</td>
+                    <td>7</td>
+                    <td>500</td>
+                    <td>0</td>
+                </tr>
+
+                <tr>
+                    <td>RM-200</td>
+                    <td>Wooden Seat</td>
+                    <td>BUY</td>
+                    <td>L4L</td>
+                    <td>5</td>
+                    <td>100</td>
+                    <td>1</td>
+                </tr>
+
+                <tr>
+                    <td>RM-300</td>
+                    <td>Screws</td>
+                    <td>BUY</td>
+                    <td>L4L</td>
+                    <td>2</td>
+                    <td>2</td>
+                    <td>1</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="form-container">
+    <h3>Edit Item</h3>
+
+    <p>
+        Enter an existing Item ID and update its material information.
+    </p>
+
+    <form id="edit-item-form"
+          action="#"
+          method="post">
+
+        <div class="form-group">
+            <label for="item_id">Item ID</label>
+            <input
+                type="text"
+                id="item_id"
+                name="item_id"
+                pattern="[A-Za-z0-9-]+"
+                maxlength="50"
+                required
+                placeholder="Example: FG-100">
+        </div>
+
+        <div class="form-group">
+            <label for="description">Description</label>
+            <input
+                type="text"
+                id="description"
+                name="description"
+                maxlength="255"
+                required>
+        </div>
+
+        <div class="form-group">
+            <label for="make_or_buy">Make or Buy</label>
+            <select id="make_or_buy" name="make_or_buy" required>
+                <option value="">Select option</option>
+                <option value="MAKE">MAKE</option>
+                <option value="BUY">BUY</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="lot_size_rule">Lot Size Rule</label>
+            <select id="lot_size_rule" name="lot_size_rule" required>
+                <option value="">Select rule</option>
+                <option value="L4L">L4L</option>
+                <option value="FOQ">FOQ</option>
+                <option value="POQ">POQ</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="foq_qty">FOQ Quantity</label>
+            <input
+                type="number"
+                id="foq_qty"
+                name="foq_qty"
+                min="0"
+                step="0.01">
+        </div>
+
+        <div class="form-group">
+            <label for="poq_periods">POQ Periods</label>
+            <input
+                type="number"
+                id="poq_periods"
+                name="poq_periods"
+                min="1"
+                step="1">
+        </div>
+
+        <div class="form-group">
+            <label for="lead_time_days">Lead Time (Days)</label>
+            <input
+                type="number"
+                id="lead_time_days"
+                name="lead_time_days"
+                min="0"
+                max="365"
+                step="1"
+                required>
+        </div>
+
+        <div class="form-group">
+            <label for="safety_stock">Safety Stock</label>
+            <input
+                type="number"
+                id="safety_stock"
+                name="safety_stock"
+                min="0"
+                step="0.01">
+        </div>
+
+        <div class="form-group">
+            <label for="moq">Minimum Order Quantity</label>
+            <input
+                type="number"
+                id="moq"
+                name="moq"
+                min="0"
+                step="0.01">
+        </div>
+
+        <div class="form-group">
+            <label for="unit_cost">Unit Cost</label>
+            <input
+                type="number"
+                id="unit_cost"
+                name="unit_cost"
+                min="0"
+                step="0.01"
+                required>
+        </div>
+
+        <div class="form-group">
+            <label for="low_level_code">Low Level Code</label>
+            <input
+                type="number"
+                id="low_level_code"
+                name="low_level_code"
+                min="0"
+                step="1">
+        </div>
+
+        <button type="submit">Update Item</button>
+
+    </form>
+</section>
+
+{% endblock %}

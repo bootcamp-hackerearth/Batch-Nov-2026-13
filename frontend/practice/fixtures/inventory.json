@@ -1,0 +1,23 @@
+
+{
+    "records": [
+        {
+            "item_id": "FG-100",
+            "on_hand": 10,
+            "scheduled_receipts": [],
+            "as_of": "2026-12-21T00:00:00"
+        },
+        {
+            "item_id": "RM-200",
+            "on_hand": 50,
+            "scheduled_receipts": [],
+            "as_of": "2026-12-21T00:00:00"
+        },
+        {
+            "item_id": "RM-300",
+            "on_hand": 500,
+            "scheduled_receipts": [],
+            "as_of": "2026-12-21T00:00:00"
+        }
+    ]
+}

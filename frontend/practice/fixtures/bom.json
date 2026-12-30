@@ -1,0 +1,17 @@
+
+{
+    "records": [
+        {
+            "parent_item": "FG-100",
+            "component_item": "RM-200",
+            "qty_per": 1,
+            "scrap_percent": 5
+        },
+        {
+            "parent_item": "FG-100",
+            "component_item": "RM-300",
+            "qty_per": 16,
+            "scrap_percent": 0
+        }
+    ]
+}

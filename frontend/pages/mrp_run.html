@@ -1,0 +1,138 @@
+
+{% extends "base.html" %}
+
+{% block title %}MRP Run | MFG-CP-01 MRP{% endblock %}
+
+{% block content %}
+
+<section class="page-heading">
+    <h2>MRP Run</h2>
+    <p>
+        Start Material Requirements Planning for the selected
+        planning horizon.
+    </p>
+</section>
+
+<section class="form-container">
+
+    <h3>Planning Configuration</h3>
+
+    <div
+        id="error-summary"
+        class="alert"
+        role="alert"
+        aria-live="assertive"
+        tabindex="-1"
+        hidden>
+
+        <h3>Please correct the following errors:</h3>
+        <ul id="error-list"></ul>
+
+    </div>
+
+    <form id="mrp-form"
+          action="{{ url_for('pages.mrp') }}"
+          method="get">
+
+        <div class="form-group">
+            <label for="mode">Planning Mode</label>
+
+            <select id="mode" name="mode" required>
+                <option value="">Select planning mode</option>
+                <option value="full">Full MRP Run</option>
+                <option value="net_change">Net Change MRP Run</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="horizon_weeks">
+                Planning Horizon (Weeks)
+            </label>
+
+            <input
+                type="number"
+                id="horizon_weeks"
+                name="horizon_weeks"
+                min="1"
+                max="52"
+                step="1"
+                required
+                placeholder="Enter 1 to 52 weeks">
+
+            <p>Enter a whole number between 1 and 52 weeks.</p>
+        </div>
+
+        <button type="submit">Run MRP</button>
+
+    </form>
+
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const form = document.getElementById("mrp-form");
+    const errorSummary = document.getElementById("error-summary");
+    const errorList = document.getElementById("error-list");
+
+    const fields = [
+        document.getElementById("mode"),
+        document.getElementById("horizon_weeks")
+    ];
+
+    form.addEventListener("submit", function (event) {
+
+        errorList.innerHTML = "";
+
+        const invalidFields = fields.filter(function (field) {
+            return !field.validity.valid;
+        });
+
+        if (invalidFields.length > 0) {
+
+            event.preventDefault();
+
+            invalidFields.forEach(function (field) {
+
+                const listItem = document.createElement("li");
+
+                listItem.textContent =
+                    field.labels[0].textContent +
+                    ": " +
+                    field.validationMessage;
+
+                errorList.appendChild(listItem);
+            });
+
+            errorSummary.hidden = false;
+            errorSummary.focus();
+
+        } else {
+
+            errorSummary.hidden = true;
+        }
+
+    });
+
+    fields.forEach(function (field) {
+
+        field.addEventListener("input", function () {
+
+            if (field.validity.valid) {
+                field.removeAttribute("aria-invalid");
+            } else {
+                field.setAttribute("aria-invalid", "true");
+            }
+
+        });
+
+    });
+
+});
+</script>
+
+{% endblock %}
