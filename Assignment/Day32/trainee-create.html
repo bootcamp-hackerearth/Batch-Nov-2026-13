@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Create Trainee</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Trainee Management</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu" aria-controls="mainMenu" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="mainMenu"><ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="trainees.html">Trainees</a></li>
+                <li class="nav-item"><a class="nav-link active" aria-current="page" href="trainee-create.html">Create Trainee</a></li>
+            </ul></div>
+        </div>
+    </nav>
+
+    <main class="container py-4">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                <li class="breadcrumb-item"><a href="trainees.html">Trainees</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Create Trainee</li>
+            </ol>
+        </nav>
+        <h1 class="mb-4">Create Trainee</h1>
+
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            Trainee created successfully.
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+
+        <form action="#" method="post">
+            <div class="mb-3">
+                <label for="name" class="form-label">Name</label>
+                <input type="text" class="form-control" id="name" name="name" required>
+            </div>
+            <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" class="form-control" id="email" name="email" required>
+            </div>
+            <div class="mb-3">
+                <label for="score" class="form-label">Score</label>
+                <input type="number" class="form-control is-invalid" id="score" name="score" min="0" max="100" required>
+                <div class="invalid-feedback">The score was rejected by the server. Please enter a score between 0 and 100.</div>
+            </div>
+            <div class="mb-3">
+                <label for="joined" class="form-label">Joined Date</label>
+                <input type="date" class="form-control" id="joined" name="joined" required>
+            </div>
+            <div class="mb-3">
+                <label for="batch" class="form-label">Batch</label>
+                <select class="form-select" id="batch" name="batch" required>
+                    <option value="">Choose a batch</option>
+                    <option value="A">Batch A</option>
+                    <option value="B">Batch B</option>
+                </select>
+            </div>
+            <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" id="confirmDetails" required>
+                <label class="form-check-label" for="confirmDetails">I have checked the trainee details.</label>
+            </div>
+            <button type="submit" class="btn btn-primary">Create Trainee</button>
+            <a href="trainees.html" class="btn btn-secondary">Cancel</a>
+        </form>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
