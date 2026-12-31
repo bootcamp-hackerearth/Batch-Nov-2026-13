@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,6 +7,14 @@
 
     <title>Dashboard | Material Requirements Planning</title>
 
+    <!-- Bootstrap 5 CSS -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+        crossorigin="anonymous">
+
+    <!-- Custom CSS -->
     <link rel="stylesheet" href="/frontend/css/layout.css">
 </head>
 
@@ -15,128 +24,181 @@
         Skip to main content
     </a>
 
-    <div class="page-layout">
+    <div class="container-fluid p-0">
 
         <!-- Header -->
         <header class="site-header">
-            <h1>Material Requirements Planning</h1>
+            <div class="container-fluid">
+                <h1>Material Requirements Planning</h1>
+            </div>
         </header>
 
         <!-- Navigation -->
-        <nav class="main-nav" aria-label="Main navigation">
+        <nav class="main-nav d-flex flex-wrap gap-3 px-3 py-3"
+             aria-label="Main navigation">
+
             <a href="/" aria-current="page">Dashboard</a>
             <a href="/items">Items</a>
             <a href="/bom">BOM</a>
             <a href="/mps">MPS</a>
             <a href="/mrp/run">MRP Run</a>
+
         </nav>
 
         <!-- Main content -->
         <main id="main-content" tabindex="-1">
 
-            <section class="dashboard-page">
+            <div class="container-fluid py-4 px-3 px-md-4">
 
-                <!-- Dashboard heading and theme toggle -->
-                <div class="dashboard-heading">
-                    <div>
-                        <h2>MRP Dashboard</h2>
-                        <p>
-                            Overview of Material Requirements Planning.
-                        </p>
+                <section class="dashboard-page">
+
+                    <!-- Dashboard heading and theme toggle -->
+                    <div class="dashboard-heading d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+
+                        <div>
+                            <h2>MRP Dashboard</h2>
+                            <p>
+                                Overview of Material Requirements Planning.
+                            </p>
+                        </div>
+
+                        <button
+                            type="button"
+                            id="theme-toggle"
+                            class="btn"
+                            aria-label="Switch to dark theme"
+                            aria-pressed="false">
+                            Dark Mode
+                        </button>
+
                     </div>
 
-                    <button
-                        type="button"
-                        id="theme-toggle"
-                        aria-label="Switch to dark theme"
-                        aria-pressed="false">
-                        Dark Mode
-                    </button>
-                </div>
+                    <!-- Dashboard summary cards -->
+                    <section class="row g-3"
+                             aria-label="MRP Summary">
 
-                <!-- Dashboard summary cards -->
-                <section class="dashboard-card-row"
-                         aria-label="MRP Summary">
+                        <article class="col-12 col-sm-6 col-xl-4">
+                            <div class="dashboard-card card h-100">
+                                <div class="card-body">
+                                    <h3>Items</h3>
+                                    <p class="card-value" id="items-count">120</p>
+                                    <p>Total item master records</p>
+                                </div>
+                            </div>
+                        </article>
 
-                    <article class="dashboard-card">
-                        <h3>Items</h3>
-                        <p class="card-value" id="items-count">120</p>
-                        <p>Total item master records</p>
-                    </article>
+                        <article class="col-12 col-sm-6 col-xl-4">
+                            <div class="dashboard-card card h-100">
+                                <div class="card-body">
+                                    <h3>BOM Lines</h3>
+                                    <p class="card-value" id="bom-count">85</p>
+                                    <p>Total bill of material lines</p>
+                                </div>
+                            </div>
+                        </article>
 
-                    <article class="dashboard-card">
-                        <h3>BOM Lines</h3>
-                        <p class="card-value" id="bom-count">85</p>
-                        <p>Total bill of material lines</p>
-                    </article>
+                        <article class="col-12 col-sm-6 col-xl-4">
+                            <div class="dashboard-card card h-100">
+                                <div class="card-body">
+                                    <h3>MPS Lines</h3>
+                                    <p class="card-value" id="mps-count">64</p>
+                                    <p>Master production schedule lines</p>
+                                </div>
+                            </div>
+                        </article>
 
-                    <article class="dashboard-card">
-                        <h3>MPS Lines</h3>
-                        <p class="card-value" id="mps-count">64</p>
-                        <p>Master production schedule lines</p>
-                    </article>
+                        <article class="col-12 col-sm-6 col-xl-4">
+                            <div class="dashboard-card card h-100">
+                                <div class="card-body">
+                                    <h3>Inventory Rows</h3>
+                                    <p class="card-value" id="inventory-count">95</p>
+                                    <p>Available inventory records</p>
+                                </div>
+                            </div>
+                        </article>
 
-                    <article class="dashboard-card">
-                        <h3>Inventory Rows</h3>
-                        <p class="card-value" id="inventory-count">95</p>
-                        <p>Available inventory records</p>
-                    </article>
+                        <article class="col-12 col-sm-6 col-xl-4">
+                            <div class="dashboard-card card h-100">
+                                <div class="card-body">
+                                    <h3>Latest MRP Run</h3>
+                                    <p class="card-value" id="latest-run">MRP-001</p>
+                                    <p>Latest planning run</p>
+                                </div>
+                            </div>
+                        </article>
 
-                    <article class="dashboard-card">
-                        <h3>Latest MRP Run</h3>
-                        <p class="card-value" id="latest-run">MRP-001</p>
-                        <p>Latest planning run</p>
-                    </article>
+                        <article class="col-12 col-sm-6 col-xl-4">
+                            <div class="dashboard-card card h-100">
+                                <div class="card-body">
+                                    <h3>Open Exceptions</h3>
+                                    <p class="card-value" id="exceptions-count">8</p>
+                                    <p>Exceptions requiring attention</p>
+                                </div>
+                            </div>
+                        </article>
 
-                    <article class="dashboard-card">
-                        <h3>Open Exceptions</h3>
-                        <p class="card-value" id="exceptions-count">8</p>
-                        <p>Exceptions requiring attention</p>
-                    </article>
+                    </section>
+
+                    <!-- Last MRP run details -->
+                    <section class="last-run-panel mt-4"
+                             aria-labelledby="last-run-heading">
+
+                        <h3 id="last-run-heading">Last Run Details</h3>
+
+                        <div class="row g-3">
+
+                            <div class="col-12 col-md-6">
+                                <p>
+                                    <strong>Run Number:</strong>
+                                    <span id="run-number">MRP-001</span>
+                                </p>
+                            </div>
+
+                            <div class="col-12 col-md-6">
+                                <p>
+                                    <strong>Status:</strong>
+                                    <span id="run-status">Complete</span>
+                                </p>
+                            </div>
+
+                            <div class="col-12 col-md-6">
+                                <p>
+                                    <strong>Mode:</strong>
+                                    <span id="run-mode">Full Run</span>
+                                </p>
+                            </div>
+
+                            <div class="col-12 col-md-6">
+                                <p>
+                                    <strong>Planning Horizon:</strong>
+                                    <span id="run-horizon">12</span> Weeks
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </section>
 
                 </section>
 
-                <!-- Last MRP run details -->
-                <section class="last-run-panel"
-                         aria-labelledby="last-run-heading">
-
-                    <h3 id="last-run-heading">Last Run Details</h3>
-
-                    <p>
-                        <strong>Run Number:</strong>
-                        <span id="run-number">MRP-001</span>
-                    </p>
-
-                    <p>
-                        <strong>Status:</strong>
-                        <span id="run-status">Complete</span>
-                    </p>
-
-                    <p>
-                        <strong>Mode:</strong>
-                        <span id="run-mode">Full Run</span>
-                    </p>
-
-                    <p>
-                        <strong>Planning Horizon:</strong>
-                        <span id="run-horizon">12</span> Weeks
-                    </p>
-
-                </section>
-
-            </section>
+            </div>
 
         </main>
 
         <!-- Footer -->
         <footer class="site-footer">
-            <p>
-                &copy; 2026 Material Requirements Planning.
-                All rights reserved.
-            </p>
+            <div class="container-fluid">
+                <p>
+                    &copy; 2026 Material Requirements Planning.
+                    All rights reserved.
+                </p>
+            </div>
         </footer>
 
     </div>
+
+    <!-- Bootstrap 5 JavaScript -->
+    <script src="/frontend/js/dashboard.js"></script>
 
     <!-- Dashboard JavaScript -->
     <script src="/frontend/js/dashboard.js"></script>

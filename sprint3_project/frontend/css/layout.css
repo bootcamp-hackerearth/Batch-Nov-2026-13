@@ -35,10 +35,6 @@
     --font-medium: 1.25rem;
     --font-large: 1.75rem;
     --font-xlarge: 2rem;
-
-    --spacing-small: 0.5rem;
-    --spacing-normal: 1rem;
-    --spacing-large: 1.5rem;
 }
 
 /* Dark theme */
@@ -117,28 +113,10 @@ img {
 
 
 /* ========================================
-   3. Mobile-first page layout
+   3. Header, main and footer
 ======================================== */
 
-.page-layout {
-    display: grid;
-
-    grid-template-areas:
-        "header"
-        "nav"
-        "main"
-        "footer";
-
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto auto 1fr auto;
-
-    min-height: 100vh;
-    width: 100%;
-    min-width: 0;
-}
-
 .site-header {
-    grid-area: header;
     background-color: var(--dark-color);
     color: var(--white-color);
     padding: 1rem;
@@ -147,17 +125,16 @@ img {
 
 .site-header h1 {
     margin: 0;
+    max-width: 100%;
+    overflow-wrap: break-word;
 }
 
 main {
-    grid-area: main;
     min-width: 0;
     min-height: 60vh;
-    padding: 1rem;
 }
 
 .site-footer {
-    grid-area: footer;
     background-color: var(--dark-color);
     color: var(--white-color);
     text-align: center;
@@ -170,12 +147,10 @@ main {
 
 
 /* ========================================
-   4. Navigation using Flexbox
+   4. Navigation
 ======================================== */
 
 .main-nav {
-    grid-area: nav;
-
     display: flex;
     justify-content: flex-start;
     align-items: center;
@@ -232,74 +207,60 @@ main {
 
 
 /* ========================================
-   6. Cards and sections
+   6. Bootstrap cards and custom panels
 ======================================== */
 
-.card {
+.card,
+.dashboard-card,
+.last-run-panel {
     background-color: var(--card-bg);
     color: var(--text-color);
-
-    padding: 1rem;
-    margin-bottom: 1.5rem;
-
-    border: 1px solid var(--border-color);
-    border-radius: 0.5rem;
-
-    min-width: 0;
+    border-color: var(--border-color);
 }
 
-.card h3 {
-    margin-top: 0;
+.card h3,
+.dashboard-card h3,
+.last-run-panel h3 {
     color: var(--heading-color);
+}
+
+.bom-page .card,
+.mps-page .card {
+    padding: 1rem;
+}
+
+.mrp-panel {
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    border-color: var(--border-color);
 }
 
 
 /* ========================================
-   7. Responsive tables
+   7. Bootstrap tables
 ======================================== */
 
-.table-wrapper {
-    width: 100%;
-    max-width: 100%;
-
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-
-    margin-bottom: 1.5rem;
-}
-
-table {
-    width: 100%;
-    min-width: 650px;
+.table {
+    --bs-table-bg: var(--card-bg);
+    --bs-table-color: var(--text-color);
+    --bs-table-border-color: var(--border-color);
+    --bs-table-hover-bg: var(--light-color);
+    --bs-table-hover-color: var(--heading-color);
 
     margin-top: 1rem;
-
-    border-collapse: collapse;
-    background-color: var(--card-bg);
 }
 
-caption {
+.table caption {
     padding: 0.75rem;
     text-align: left;
     font-weight: bold;
     color: var(--heading-color);
 }
 
-th,
-td {
-    padding: 0.875rem;
-    border: 1px solid var(--border-color);
-    text-align: left;
-}
-
-th {
+.table thead th {
     background-color: var(--light-color);
     color: var(--heading-color);
     font-weight: bold;
-}
-
-td {
-    color: var(--text-color);
 }
 
 
@@ -307,61 +268,37 @@ td {
    8. Forms and form controls
 ======================================== */
 
-.form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-    margin-bottom: 1rem;
-
-    min-width: 0;
-}
-
 label {
     font-weight: bold;
     color: var(--heading-color);
 }
 
-input,
-select,
-textarea {
-    width: 100%;
-    min-width: 0;
-
-    padding: 0.75rem;
-
-    border: 1px solid var(--border-color);
-    border-radius: 0.25rem;
-
+.form-control,
+.form-select {
     background-color: var(--card-bg);
     color: var(--text-color);
-
-    font-family: inherit;
-    font-size: var(--font-normal);
+    border-color: var(--border-color);
 }
 
-textarea {
-    resize: vertical;
+.form-control:focus,
+.form-select:focus {
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.2);
 }
 
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible {
-    outline: 2px solid var(--primary-color);
-    outline-offset: 2px;
-}
-
-input:disabled,
-select:disabled,
-textarea:disabled {
+.form-control:disabled,
+.form-select:disabled {
     opacity: 0.6;
     cursor: not-allowed;
 }
 
-input[readonly] {
+.form-control[readonly] {
     background-color: var(--light-color);
 }
 
-.form-group small {
+.form-text {
     color: var(--muted-color);
     font-size: var(--font-small);
 }
@@ -369,7 +306,6 @@ input[readonly] {
 .search-group {
     width: 100%;
     max-width: 450px;
-    margin-bottom: 1.5rem;
 }
 
 .search-group small {
@@ -404,6 +340,26 @@ button:hover {
 }
 
 button:focus-visible {
+    outline: 3px solid var(--primary-color);
+    outline-offset: 3px;
+}
+
+/* Bootstrap primary button theme */
+
+.btn-primary {
+    background-color: var(--button-bg);
+    border-color: var(--button-bg);
+    color: var(--button-text);
+}
+
+.btn-primary:hover {
+    background-color: var(--button-bg);
+    border-color: var(--button-bg);
+    color: var(--button-text);
+    opacity: 0.9;
+}
+
+.btn-primary:focus-visible {
     outline: 3px solid var(--primary-color);
     outline-offset: 3px;
 }
@@ -454,16 +410,6 @@ button:focus-visible {
    11. Dashboard heading
 ======================================== */
 
-.dashboard-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-
-    gap: 1rem;
-    margin-bottom: 2rem;
-}
-
 .dashboard-heading h2 {
     margin-bottom: 0.25rem;
     color: var(--heading-color);
@@ -476,20 +422,10 @@ button:focus-visible {
 
 /* ========================================
    12. Dashboard cards
-   Mobile-first Flexbox layout
 ======================================== */
 
-.dashboard-card-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.5rem;
-}
-
 .dashboard-card {
-    flex: 1 1 220px;
     min-width: 0;
-
-    padding: 1.5rem;
 
     border: 1px solid var(--border-color);
     border-radius: 0.5rem;
@@ -498,11 +434,6 @@ button:focus-visible {
     color: var(--text-color);
 
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
-}
-
-.dashboard-card h3 {
-    margin-top: 0;
-    color: var(--heading-color);
 }
 
 .card-value {
@@ -526,19 +457,14 @@ button:focus-visible {
     width: 100%;
     min-width: 0;
 
-    margin-top: 2rem;
     padding: 1.5rem;
 
     border: 1px solid var(--border-color);
     border-radius: 0.5rem;
-
-    background-color: var(--card-bg);
-    color: var(--text-color);
 }
 
 .last-run-panel h3 {
     margin-top: 0;
-    color: var(--heading-color);
 }
 
 
@@ -567,112 +493,94 @@ button:focus-visible {
 
 
 /* ========================================
-   15. Responsive form layouts
-   Mobile: one column
+   15. Mobile responsive adjustments
 ======================================== */
 
-.item-form,
-.mrp-run-form {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0 1.5rem;
-}
+@media (max-width: 576px) {
 
-.item-form button,
-.mrp-run-form button {
-    width: 100%;
-    margin-top: 0.5rem;
-}
+    /* Prevent horizontal overflow */
 
-
-/* ========================================
-   16. Tablet breakpoint: 768px
-======================================== */
-
-@media (min-width: 768px) {
-
-    .page-layout {
-        grid-template-areas:
-            "header header"
-            "nav main"
-            "footer footer";
-
-        grid-template-columns: 180px minmax(0, 1fr);
-        grid-template-rows: auto 1fr auto;
+    html,
+    body {
+        width: 100%;
+        max-width: 100%;
     }
+
+    /* Application header */
 
     .site-header {
-        padding: 1rem 2rem;
+        width: 100%;
+        padding: 1rem;
+        min-width: 0;
     }
 
-    .main-nav {
-        flex-direction: column;
-        align-items: stretch;
-        justify-content: flex-start;
-        flex-wrap: nowrap;
+    .site-header h1 {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
 
-        gap: 1.25rem;
-        padding: 1.5rem 1rem;
+        font-size: 1.2rem;
+        line-height: 1.4;
+
+        white-space: normal !important;
+        overflow-wrap: anywhere;
+        word-break: normal;
+    }
+
+    /* Navigation */
+
+    .main-nav {
+        gap: 0.5rem 0.75rem;
+        padding: 1rem;
     }
 
     .main-nav a {
-        padding: 0.5rem;
+        font-size: 1rem;
     }
 
-    main {
-        padding: 2rem;
+    /* Dashboard heading */
+
+    .dashboard-heading {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .dashboard-heading > div {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .dashboard-heading p {
+        overflow-wrap: anywhere;
+    }
+
+    /* Dark mode button */
+
+    .dashboard-heading button {
+        width: auto;
+        max-width: 100%;
+        align-self: flex-start;
+        white-space: normal;
     }
 
     /* Dashboard cards */
 
-    .dashboard-card-row {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1.5rem;
-    }
-
     .dashboard-card {
+        width: 100%;
         min-width: 0;
     }
 
-    /* Two-column forms */
+    /* Last run details */
 
-    .item-form,
-    .mrp-run-form {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .item-form button,
-    .mrp-run-form button {
-        grid-column: 1 / -1;
-        justify-self: start;
-        width: auto;
-    }
-
-    .item-form .form-group,
-    .mrp-run-form .form-group {
-        min-width: 0;
-    }
-}
-
-
-/* ========================================
-   17. Desktop breakpoint: 1280px
-   Three dashboard columns
-======================================== */
-
-@media (min-width: 1280px) {
-
-    .page-layout {
-        grid-template-columns: 220px minmax(0, 1fr);
-    }
-
-    .dashboard-card-row {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .dashboard-card,
     .last-run-panel {
-        padding: 1.5rem;
+        padding: 1rem;
+        overflow-wrap: anywhere;
+    }
+
+    /* Footer */
+
+    .site-footer {
+        overflow-wrap: anywhere;
     }
 }
