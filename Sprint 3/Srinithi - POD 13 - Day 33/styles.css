@@ -1,0 +1,34 @@
+/* Day 33 Assignment 4: Bootstrap theme variables are overridden after Bootstrap CSS. */
+:root {
+  --bs-primary: #0f766e;
+  --bs-primary-rgb: 15, 118, 110;
+  --bs-font-sans-serif: "Segoe UI", Arial, sans-serif;
+  --portal-navy: #172554;
+  --portal-teal: #0f766e;
+  --portal-page: #f1f5f9;
+  --portal-text: #1e293b;
+  --portal-muted: #64748b;
+  --portal-border: #cbd5e1;
+  --portal-radius: .8rem;
+  /* Stretch: two additional Bootstrap token overrides. */
+  --bs-border-radius: .8rem;
+  --bs-body-color: var(--portal-text);
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--portal-text); background: var(--portal-page); font-family: var(--bs-font-sans-serif); line-height: 1.6; }
+.site-header { background: var(--portal-navy); }
+.brand { color: #fff; text-decoration: none; font-weight: 700; }
+.brand:hover, .brand:focus { color: #fff; text-decoration: underline; }
+.page-shell { max-width: 1140px; }
+.portal-panel, .trainee-card { background: #fff; border: 1px solid var(--portal-border); border-radius: var(--portal-radius); box-shadow: 0 4px 14px rgba(15, 23, 42, .06); }
+.hero { color: #fff; background: linear-gradient(130deg, var(--portal-navy), var(--portal-teal)); border-radius: var(--portal-radius); }
+.site-footer { color: var(--portal-muted); }
+.required-note { color: #b02a37; }
+.carousel-banner { max-height: 280px; object-fit: cover; background: #e2e8f0; }
+.carousel-caption { background: rgba(23, 37, 84, .78); border-radius: .5rem; padding: .75rem; }
+.carousel-slide { min-height: 260px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: white; text-align: center; padding: 2rem; }
+.slide-teal { background: linear-gradient(135deg, #0f766e, #134e4a); }
+.slide-navy { background: linear-gradient(135deg, #172554, #334155); }
+.offcanvas .nav-link { color: var(--portal-text); border-radius: .5rem; }
+.offcanvas .nav-link:hover, .offcanvas .nav-link:focus { background: #e2e8f0; }
+@media (max-width: 575.98px) { .page-shell { padding-inline: 1rem; } .carousel-slide { min-height: 220px; } }
