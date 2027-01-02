@@ -129,16 +129,18 @@ nav a[aria-current="page"] {
 /* Main Content */
 main {
     grid-area: main;
-    width: min(100% - 2rem, 75rem);
     margin: 2rem auto;
     min-height: 60vh;
     min-width: 0;
 }
 
+/* Main pages without Bootstrap container */
+main:not(.container) {
+    width: min(100% - 2rem, 75rem);
+}
+
 /* Card Styles */
 .card {
-    padding: 1.25rem;
-    margin-bottom: 1.5rem;
     background-color: var(--card-bg, #ffffff);
     color: var(--text-color, #212529);
     border: 1px solid var(--border-color, #dee2e6);
@@ -149,7 +151,6 @@ main {
 .table-scroll {
     width: 100%;
     overflow-x: auto;
-    margin-bottom: 1.5rem;
 }
 
 .table-scroll table {
@@ -187,7 +188,8 @@ form {
     border-radius: 0.5rem;
 }
 
-form div {
+/* Preserve spacing for forms not using Bootstrap grid */
+form:not(.row) div {
     margin-bottom: 1rem;
 }
 
@@ -237,7 +239,6 @@ button:hover {
 /* Search Field */
 .search-section {
     max-width: 32rem;
-    margin-bottom: 1.5rem;
 }
 
 .search-section input {
@@ -312,27 +313,9 @@ footer p {
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 1rem;
-    margin-bottom: 2rem;
 }
 
-/* Dashboard Grid - Mobile First */
-.dashboard-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.5rem;
-}
-
-.dashboard-grid .card {
-    min-width: 0;
-    min-height: 9rem;
-    margin-bottom: 0;
-}
-
-.dashboard-grid .last-run {
-    grid-column: 1 / -1;
-}
-
+/* Dashboard Summary */
 .summary-value {
     font-size: 1.75rem;
     font-weight: bold;
@@ -360,23 +343,5 @@ footer p {
     nav ul {
         flex-direction: column;
         gap: 0.75rem;
-    }
-
-    main {
-        width: min(100% - 2rem, 75rem);
-    }
-
-    .dashboard-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-/* =====================================
-   Large Desktop - 1280px and above
-   ===================================== */
-
-@media (min-width: 1280px) {
-    .dashboard-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
