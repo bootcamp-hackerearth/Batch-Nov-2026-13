@@ -1,0 +1,185 @@
+
+:root {
+    /* Day 28 design tokens */
+    --color-navy: #1B3A6B;
+    --color-teal: #0F6E56;
+    --color-text: #374151;
+    --color-muted: #6B7280;
+    --color-border: #D1D5DB;
+    --color-bg: #FFFFFF;
+    --color-bg-alt: #F3F4F6;
+    --color-danger: #DC2626;
+    --color-warning: #F59E0B;
+
+    --font-body: 'Segoe UI', Arial, Helvetica, sans-serif;
+    --font-code: 'Courier New', Consolas, monospace;
+    --font-size-base: 1rem;
+
+    /* Bootstrap customisation */
+    --bs-primary: var(--color-teal);
+    --bs-primary-rgb: 15, 110, 86;
+    --bs-secondary: var(--color-navy);
+    --bs-secondary-rgb: 27, 58, 107;
+    --bs-danger: var(--color-danger);
+    --bs-danger-rgb: 220, 38, 38;
+    --bs-font-sans-serif: var(--font-body);
+    --bs-body-font-family: var(--font-body);
+    --bs-body-font-size: var(--font-size-base);
+    --bs-body-color: var(--color-text);
+    --bs-body-bg: var(--color-bg);
+    --bs-border-color: var(--color-border);
+    --bs-border-radius: 0.65rem;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--color-text);
+    background: var(--color-bg-alt);
+    min-height: 100vh;
+}
+
+.navbar {
+    background-color: var(--color-navy) !important;
+}
+
+.navbar .navbar-brand,
+.navbar .nav-link {
+    color: #fff !important;
+}
+
+.navbar .nav-link:hover {
+    color: #BDE8D9 !important;
+}
+
+.page-header {
+    margin-bottom: 1.5rem;
+}
+
+.page-header h1 {
+    color: var(--color-navy);
+    font-weight: 700;
+}
+
+.page-header p {
+    color: var(--color-muted);
+}
+
+.content-card,
+.stat-card {
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: 0.75rem;
+    padding: 1.25rem;
+    height: 100%;
+}
+
+.stat-card h2 {
+    color: var(--color-teal);
+    font-weight: 700;
+}
+
+.stat-label {
+    color: var(--color-muted);
+    font-size: 0.9rem;
+}
+
+.section-title {
+    color: var(--color-navy);
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.table thead th {
+    background: var(--color-navy);
+    color: #fff;
+    white-space: nowrap;
+}
+
+.table-hover tbody tr:hover {
+    background-color: #EAF5F1;
+}
+
+.form-label {
+    font-weight: 600;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--color-teal);
+    box-shadow: 0 0 0 0.2rem rgba(15, 110, 86, 0.15);
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--color-teal);
+    --bs-btn-border-color: var(--color-teal);
+    --bs-btn-hover-bg: #0B5945;
+    --bs-btn-hover-border-color: #0B5945;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--color-teal);
+    --bs-btn-border-color: var(--color-teal);
+    --bs-btn-hover-bg: var(--color-teal);
+    --bs-btn-hover-border-color: var(--color-teal);
+}
+
+.nav-tabs .nav-link {
+    color: var(--color-navy);
+}
+
+.nav-tabs .nav-link.active {
+    color: var(--color-teal);
+    font-weight: 600;
+}
+
+.accordion-button:not(.collapsed) {
+    color: var(--color-teal);
+    background-color: #EAF5F1;
+}
+
+.badge.bg-primary {
+    background-color: var(--color-teal) !important;
+}
+
+.icon-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.dashboard-icon {
+    font-size: 1.8rem;
+    color: var(--color-teal);
+}
+
+footer {
+    color: var(--color-muted);
+    text-align: center;
+    padding: 1.5rem 0;
+    margin-top: 2rem;
+}
+
+.offcanvas {
+    max-width: 300px;
+}
+
+.offcanvas .nav-link {
+    color: var(--color-navy);
+    padding: 0.75rem;
+    border-radius: 0.4rem;
+}
+
+.offcanvas .nav-link:hover {
+    background: #EAF5F1;
+    color: var(--color-teal);
+}
+
+@media (max-width: 576px) {
+    .page-header h1 {
+        font-size: 1.7rem;
+    }
+
+    .content-card {
+        padding: 1rem;
+    }
+}
