@@ -1,0 +1,34 @@
+
+/* Custom styles only where needed */
+
+body {
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+.avatar {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+}
+
+.nav-link {
+    transition: background-color 0.3s ease;
+}
+
+.nav-link:hover {
+    background-color: #495057;
+}
+
+.card {
+    border: none;
+    border-radius: 10px;
+}
+
+main {
+    min-width: 0;
+}
+
+strong {
+    overflow-wrap: anywhere;
+}
