@@ -3,20 +3,30 @@
    MFG-CP-01 MRP - Shared Layout Styles
    ===================================== */
 
-/* 1. Global Box Sizing */
+/* Global Box Sizing */
 *,
 *::before,
 *::after {
     box-sizing: border-box;
 }
 
-/* 2. Root Typography */
+/* Root Typography */
 html {
     font-size: 16px;
 }
 
 body {
     margin: 0;
+    min-height: 100vh;
+    display: grid;
+    grid-template-areas:
+        "header"
+        "nav"
+        "main"
+        "footer";
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr auto;
+
     font-family: Arial, Helvetica, sans-serif;
     font-size: 1rem;
     line-height: 1.5;
@@ -24,7 +34,7 @@ body {
     background-color: var(--bg-color, #f8f9fa);
 }
 
-/* 3. Heading Styles */
+/* Heading Styles */
 h1,
 h2,
 h3,
@@ -52,30 +62,11 @@ h4 {
     font-size: 1.25rem;
 }
 
-/* =====================================
-   4. MRP Page Frame - CSS Grid
-   ===================================== */
-
-body {
-    min-height: 100vh;
-    display: grid;
-    grid-template-areas:
-        "header"
-        "nav"
-        "main"
-        "footer";
-    grid-template-columns: 1fr;
-    grid-template-rows: auto auto 1fr auto;
-}
-
 /* Header */
 header {
     grid-area: header;
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 1rem;
     padding: 1rem 1.5rem;
     background-color: var(--header-bg, #212529);
     color: #ffffff;
@@ -88,14 +79,13 @@ header h1 {
 /* Navigation */
 nav {
     grid-area: nav;
-}
-
-header nav {
-    margin-left: auto;
+    padding: 0.75rem 1rem;
+    background-color: var(--header-bg, #212529);
 }
 
 nav ul {
     display: flex;
+    flex-direction: row;
     flex-wrap: wrap;
     gap: 1rem;
     padding: 0;
@@ -104,8 +94,11 @@ nav ul {
 }
 
 nav a {
+    display: block;
+    padding: 0.5rem;
     color: #ffffff;
     text-decoration: none;
+    border-radius: 0.25rem;
 }
 
 nav a:hover,
@@ -113,7 +106,12 @@ nav a:focus {
     text-decoration: underline;
 }
 
-/* 5. Skip Link */
+nav a[aria-current="page"] {
+    background-color: var(--accent-color, #0d6efd);
+    text-decoration: none;
+}
+
+/* Skip Link */
 .skip-link {
     position: absolute;
     top: -3rem;
@@ -128,15 +126,16 @@ nav a:focus {
     top: 1rem;
 }
 
-/* 6. Main Content */
+/* Main Content */
 main {
     grid-area: main;
     width: min(100% - 2rem, 75rem);
     margin: 2rem auto;
     min-height: 60vh;
+    min-width: 0;
 }
 
-/* 7. Card Styles */
+/* Card Styles */
 .card {
     padding: 1.25rem;
     margin-bottom: 1.5rem;
@@ -146,15 +145,16 @@ main {
     border-radius: 0.5rem;
 }
 
-/* 8. Table Styles */
+/* Table Styles */
 .table-scroll {
     width: 100%;
     overflow-x: auto;
     margin-bottom: 1.5rem;
 }
 
-table {
+.table-scroll table {
     width: 100%;
+    min-width: 800px;
     border-collapse: collapse;
     background-color: var(--card-bg, #ffffff);
 }
@@ -177,7 +177,7 @@ th {
     font-weight: bold;
 }
 
-/* 9. Form and Input Styles */
+/* Form and Input Styles */
 form {
     padding: 1.25rem;
     margin-bottom: 1.5rem;
@@ -234,7 +234,17 @@ button:hover {
     background-color: #0b5ed7;
 }
 
-/* 10. Alert Styles */
+/* Search Field */
+.search-section {
+    max-width: 32rem;
+    margin-bottom: 1.5rem;
+}
+
+.search-section input {
+    max-width: 100%;
+}
+
+/* Alert Styles */
 .alert {
     display: none;
     padding: 1rem;
@@ -264,7 +274,7 @@ button:hover {
     border-color: #badbcc;
 }
 
-/* 11. Footer */
+/* Footer */
 footer {
     grid-area: footer;
     padding: 1rem;
@@ -277,11 +287,7 @@ footer p {
     margin: 0;
 }
 
-/* =====================================
-   12. Dashboard Theme
-   ===================================== */
-
-/* Light Theme - Default */
+/* Theme Variables */
 :root {
     --bg-color: #f8f9fa;
     --text-color: #212529;
@@ -291,7 +297,6 @@ footer p {
     --accent-color: #0d6efd;
 }
 
-/* Dark Theme */
 [data-theme="dark"] {
     --bg-color: #121212;
     --text-color: #f8f9fa;
@@ -311,13 +316,10 @@ footer p {
     margin-bottom: 2rem;
 }
 
-/* =====================================
-   13. Dashboard Tiles - CSS Grid
-   ===================================== */
-
+/* Dashboard Grid - Mobile First */
 .dashboard-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;
 }
 
@@ -327,14 +329,54 @@ footer p {
     margin-bottom: 0;
 }
 
-/* Last Run - Full Width Panel */
 .dashboard-grid .last-run {
     grid-column: 1 / -1;
 }
 
-/* Dashboard Summary Values */
 .summary-value {
     font-size: 1.75rem;
     font-weight: bold;
     color: var(--accent-color);
+}
+
+/* =====================================
+   Tablet and Desktop - 768px and above
+   ===================================== */
+
+@media (min-width: 768px) {
+    body {
+        grid-template-areas:
+            "header header"
+            "nav main"
+            "footer footer";
+        grid-template-columns: 15rem minmax(0, 1fr);
+        grid-template-rows: auto 1fr auto;
+    }
+
+    nav {
+        padding: 1.5rem 1rem;
+    }
+
+    nav ul {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    main {
+        width: min(100% - 2rem, 75rem);
+    }
+
+    .dashboard-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* =====================================
+   Large Desktop - 1280px and above
+   ===================================== */
+
+@media (min-width: 1280px) {
+    .dashboard-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
 }

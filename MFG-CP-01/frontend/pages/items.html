@@ -9,33 +9,40 @@
 </head>
 <body>
 
-    <!-- Skip Navigation Link -->
     <a href="#main-content" class="skip-link">
         Skip to main content
     </a>
 
-    <!-- Header -->
     <header>
         <h1>MFG-CP-01 MRP</h1>
-
-        <nav aria-label="Main navigation">
-            <ul>
-                <li><a href="dashboard.html">Dashboard</a></li>
-                <li><a href="items.html" aria-current="page">Items</a></li>
-                <li><a href="bom.html">BOM</a></li>
-                <li><a href="mps.html">MPS</a></li>
-                <li><a href="mrp_run.html">MRP Run</a></li>
-            </ul>
-        </nav>
     </header>
 
-    <!-- Main Content -->
+    <nav aria-label="Main navigation">
+        <ul>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="items.html" aria-current="page">Items</a></li>
+            <li><a href="bom.html">BOM</a></li>
+            <li><a href="mps.html">MPS</a></li>
+            <li><a href="mrp_run.html">MRP Run</a></li>
+        </ul>
+    </nav>
+
     <main id="main-content">
 
         <h2>Item Master</h2>
         <p>View and manage item master information.</p>
 
-        <!-- Items Table -->
+        <section class="search-section" aria-labelledby="search-heading">
+            <h3 id="search-heading">Search Items</h3>
+
+            <label for="item-search">Search by item ID or description</label>
+            <input
+                type="search"
+                id="item-search"
+                name="item-search"
+                placeholder="Enter item ID or description">
+        </section>
+
         <section aria-labelledby="items-heading">
 
             <h3 id="items-heading">Items List</h3>
@@ -87,7 +94,6 @@
             </div>
         </section>
 
-        <!-- Edit Item Form -->
         <section aria-labelledby="edit-item-heading">
 
             <h3 id="edit-item-heading">Edit Item</h3>
@@ -209,7 +215,6 @@
 
     </main>
 
-    <!-- Footer -->
     <footer>
         <p>&copy; 2026 MFG-CP-01 MRP. All rights reserved.</p>
     </footer>
