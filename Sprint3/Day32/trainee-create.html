@@ -1,0 +1,305 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Trainee - Trainee Management System</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ffffff;
+            color: #000000;
+        }
+
+        :focus-visible {
+            outline: 3px solid #003399;
+            outline-offset: 3px;
+        }
+
+        .skip-link {
+            display: inline-block;
+            padding: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Skip Navigation -->
+    <a href="#main-content" class="skip-link">
+        Skip to main content
+    </a>
+
+    <!-- Navbar -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark"
+             aria-label="Main navigation">
+
+            <div class="container-fluid">
+
+                <a class="navbar-brand" href="index.html">
+                    Trainee Management System
+                </a>
+
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#navMenu"
+                        aria-controls="navMenu"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation">
+
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navMenu">
+
+                    <ul class="navbar-nav ms-auto">
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">
+                                Home
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="trainees.html">
+                                Trainees
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link active"
+                               href="trainee-create.html"
+                               aria-current="page">
+                                Create Trainee
+                            </a>
+                        </li>
+
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="container mt-3">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+                <a href="index.html">Home</a>
+            </li>
+
+            <li class="breadcrumb-item">
+                <a href="trainees.html">Trainees</a>
+            </li>
+
+            <li class="breadcrumb-item active" aria-current="page">
+                Create Trainee
+            </li>
+        </ol>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="main-content" class="container py-4" tabindex="-1">
+
+        <h1 class="mb-4">Create New Trainee</h1>
+
+        <!-- Success Alert -->
+        <div class="alert alert-success alert-dismissible fade show"
+             role="alert">
+
+            Trainee created successfully!
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Close">
+            </button>
+        </div>
+
+        <!-- Trainee Form -->
+        <form action="#" method="post">
+
+            <div class="mb-3">
+
+                <label for="name" class="form-label">
+                    Full Name
+                </label>
+
+                <input type="text"
+                       class="form-control"
+                       id="name"
+                       name="name"
+                       placeholder="Enter trainee name"
+                       required>
+
+            </div>
+
+            <!-- Floating Email Field -->
+            <div class="form-floating mb-3">
+
+                <input type="email"
+                       class="form-control"
+                       id="email"
+                       name="email"
+                       placeholder="name@example.com"
+                       required>
+
+                <label for="email">Email Address</label>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label for="score" class="form-label">
+                    Score
+                </label>
+
+                <input type="number"
+                       class="form-control is-invalid"
+                       id="score"
+                       name="score"
+                       min="0"
+                       max="100"
+                       placeholder="Enter score"
+                       required
+                       aria-describedby="scoreFeedback">
+
+                <div id="scoreFeedback" class="invalid-feedback">
+                    Server rejected the score. Please enter a valid score
+                    between 0 and 100.
+                </div>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label for="batch" class="form-label">
+                    Batch
+                </label>
+
+                <select class="form-select"
+                        id="batch"
+                        name="batch"
+                        required>
+
+                    <option value="">Select Batch</option>
+                    <option value="Batch 1">Batch 1</option>
+                    <option value="Batch 2">Batch 2</option>
+                    <option value="Batch 3">Batch 3</option>
+
+                </select>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label for="joiningDate" class="form-label">
+                    Joining Date
+                </label>
+
+                <input type="date"
+                       class="form-control"
+                       id="joiningDate"
+                       name="joiningDate"
+                       required>
+
+            </div>
+
+            <!-- Input Group -->
+            <div class="mb-3">
+
+                <label for="trainingHours" class="form-label">
+                    Training Hours
+                </label>
+
+                <div class="input-group">
+
+                    <span class="input-group-text" aria-hidden="true">
+                        Hrs
+                    </span>
+
+                    <input type="number"
+                           class="form-control"
+                           id="trainingHours"
+                           name="trainingHours"
+                           placeholder="Enter training hours"
+                           min="1"
+                           required>
+
+                </div>
+
+            </div>
+
+            <!-- Form Check -->
+            <fieldset class="mb-3">
+
+                <legend class="fs-6">
+                    Additional Information
+                </legend>
+
+                <div class="form-check">
+
+                    <input class="form-check-input"
+                           type="checkbox"
+                           id="active"
+                           name="active"
+                           value="yes">
+
+                    <label class="form-check-label" for="active">
+                        Active Trainee
+                    </label>
+
+                </div>
+
+            </fieldset>
+
+            <!-- Buttons -->
+            <button type="submit" class="btn btn-primary">
+                Create Trainee
+            </button>
+
+            <a href="trainees.html" class="btn btn-secondary">
+                Cancel
+            </a>
+
+        </form>
+
+        <!--
+            Reflection:
+
+            1. All form controls retain their label and matching ID.
+            2. Required attributes are preserved for mandatory fields.
+            3. Fieldset and legend group related form information.
+            4. Bootstrap styling does not remove the accessibility features
+               provided by the original HTML form.
+            5. The score field uses is-invalid and invalid-feedback
+               to demonstrate server-side validation rejection.
+            6. The dismissible success alert uses role="alert".
+            7. The floating email field improves form presentation.
+            8. The training hours input group provides a meaningful unit.
+        -->
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-light p-3">
+        <div class="container">
+            <p class="mb-0">&copy; 2026 Trainee Management System</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JavaScript Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+</body>
+</html>
